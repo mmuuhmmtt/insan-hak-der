@@ -58,7 +58,7 @@ export default function HakkimizdaPage() {
                   alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
                   width={717}
                   height={195}
-                  className="h-auto w-full max-w-[400px] object-contain"
+                  className="h-auto w-full max-w-[460px] object-contain"
                 />
               </div>
               <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">

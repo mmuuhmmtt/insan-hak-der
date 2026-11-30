@@ -34,41 +34,41 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[96px] lg:px-8">
+        <div className="mx-auto flex h-[80px] max-w-[1380px] items-center justify-between px-4 sm:h-[88px] sm:px-6 lg:h-[108px] lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeDesktopMenus}
-          className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-3.5"
+          className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-4"
         >
-          <div className="relative h-14 w-14 shrink-0 sm:h-16 sm:w-16 lg:h-[74px] lg:w-[74px] xl:h-[82px] xl:w-[82px]">
+          <div className="relative h-16 w-16 shrink-0 sm:h-[72px] sm:w-[72px] lg:h-[90px] lg:w-[90px] xl:h-[96px] xl:w-[96px]">
             <Image
               src={SITE_CONFIG.logoUrl}
               alt="İnsan Hak Der Logosu"
               fill
-              sizes="(max-width: 1024px) 64px, 82px"
+              sizes="(max-width: 640px) 64px, (max-width: 1024px) 72px, 96px"
               className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
               priority
             />
           </div>
           <div className="leading-none">
-            <span className="font-display block text-lg font-bold tracking-tight sm:text-xl lg:text-[22px] xl:text-[25px]">
+            <span className="font-display block text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[26px] xl:text-[28px]">
               <span className="text-brand-green">İNSAN </span>
               <span className="text-brand-red">HAK </span>
               <span className="text-text-primary">DER</span>
             </span>
-            <span className="mt-1 hidden text-[11px] font-semibold tracking-wide text-text-secondary sm:block lg:text-[13px]">
+            <span className="mt-1 hidden text-xs font-semibold tracking-wide text-text-secondary sm:block lg:text-[14px]">
               İnsan Hakları ve Hizmet Derneği
             </span>
           </div>
         </Link>
 
         {/* Desktop 7-Item Navigation */}
-        <nav aria-label="Ana menü" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Ana menü" className="hidden items-center gap-0.5 xl:gap-1 lg:flex">
           <Link
             href="/"
             onClick={closeDesktopMenus}
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
           >
             ANASAYFA
           </Link>
@@ -90,7 +90,7 @@ export function SiteHeader() {
                 setCorporateOpen((prev) => !prev);
                 setServicesOpen(false);
               }}
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3"
             >
               <span>KURUMSAL</span>
               <ChevronDown
@@ -143,7 +143,7 @@ export function SiteHeader() {
                 setServicesOpen((prev) => !prev);
                 setCorporateOpen(false);
               }}
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3"
             >
               <span>HİZMETLERİMİZ</span>
               <ChevronDown
@@ -227,21 +227,21 @@ export function SiteHeader() {
           <Link
             href="/galeri"
             onClick={closeDesktopMenus}
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
           >
             GALERİ
           </Link>
           <Link
             href="/blog"
             onClick={closeDesktopMenus}
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
           >
             BLOG
           </Link>
           <Link
             href="/iletisim"
             onClick={closeDesktopMenus}
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+            className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
           >
             İLETİŞİM
           </Link>

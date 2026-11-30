@@ -28,7 +28,7 @@ export function SiteFooter() {
                 alt="İnsan Hak Der — İnsan Hakları ve Hizmet Derneği Logosu"
                 width={717}
                 height={195}
-                className="h-auto w-full max-w-[320px] object-contain"
+                className="h-auto w-full max-w-[360px] object-contain"
               />
             </Link>
             <p className="mt-3 font-display text-lg font-bold tracking-tight text-white">
