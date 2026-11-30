@@ -1,9 +1,75 @@
 import type {
   BlogPreviewItem,
   GalleryPhotoItem,
+  HeroSlideItem,
   PermanentWorkItem,
   VideoShowcaseItem,
 } from "@/types/site";
+
+export const HERO_SLIDES: HeroSlideItem[] = [
+  {
+    id: "slide-gazze",
+    badge: "ACİL ÇAĞRI • FİLİSTİN VE GAZZE",
+    badgeTone: "red",
+    title: "İnsani Onuru Koruyan Yardım, Umutla Büyüyen Yarınlar",
+    subtitle:
+      "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
+    primaryCtaLabel: "Bağış Yap (IBAN)",
+    primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
+    secondaryCtaLabel: "Çalışmayı İncele",
+    secondaryCtaHref: "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
+    imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
+    imageAlt:
+      "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
+    objectPositionClass: "object-[center_35%]",
+  },
+  {
+    id: "slide-su-kuyusu",
+    badge: "KALICI ESER • SU KUYUSU ÇALIŞMALARI",
+    badgeTone: "green",
+    title: "Bir Kuyu, Bin Hayat: Kurak Bölgelere Temiz İçme Suyu",
+    subtitle:
+      "Temiz suya erişemeyen köylerde kalıcı su kuyuları açarak hayatları kolaylaştırıyor, hastalıkların önüne geçiyoruz.",
+    primaryCtaLabel: "Su Kuyusu Bağışı",
+    primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
+    secondaryCtaLabel: "Detayları Gör",
+    secondaryCtaHref: "/hizmetlerimiz/su-kuyusu-calismalari",
+    imageUrl:
+      "https://insanhakder.org/wp-content/uploads/2025/05/BIR-KUYU-BIN-HAYAT-scaled-1.png",
+    imageAlt: "Su kuyusu kalıcı eser çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-center",
+  },
+  {
+    id: "slide-yetim",
+    badge: "EĞİTİM & KORUMA • YETİM HAMİLİĞİ",
+    badgeTone: "green",
+    title: "Bir Yetimin Tebessümüne ve Geleceğine Ortak Olun",
+    subtitle:
+      "Yetim evlatlarımızın eğitim, beslenme, giyim ve barınma ihtiyaçlarını düzenli hami desteğiyle karşılıyoruz.",
+    primaryCtaLabel: "Yetim Desteği Ver",
+    primaryCtaHref: "/bagis-yap?tur=yetim-hamiligi",
+    secondaryCtaLabel: "Detayları Gör",
+    secondaryCtaHref: "/hizmetlerimiz/yetim-hamiligi",
+    imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/yetim1.png",
+    imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-[center_30%]",
+  },
+  {
+    id: "slide-kurban",
+    badge: "YARDIM FAALİYETLERİ • KURBAN",
+    badgeTone: "green",
+    title: "Kurban Emanetlerinizi Mazlum Sofralara Ulaştırıyoruz",
+    subtitle:
+      "Vacip, adak, akika ve şükür kurbanlarınızı helal hassasiyetiyle kesip gerçek ihtiyaç sahiplerine teslim ediyoruz.",
+    primaryCtaLabel: "Kurban Bağışı (IBAN)",
+    primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
+    secondaryCtaLabel: "Detayları Gör",
+    secondaryCtaHref: "/hizmetlerimiz/kurban-calismalari",
+    imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/kurban1.png",
+    imageAlt: "Kurban emanetleri dağıtım çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-center",
+  },
+];
 
 export const HERO_DATA = {
   badge: "ACİL ÇAĞRI • FİLİSTİN VE GAZZE",

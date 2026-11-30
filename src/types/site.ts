@@ -93,3 +93,18 @@ export interface VideoShowcaseItem {
   channelUrl: string;
   thumbnailUrl: string;
 }
+
+export interface HeroSlideItem {
+  id: string;
+  badge: string;
+  badgeTone: ServiceAccentTone;
+  title: string;
+  subtitle: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+  imageUrl: string | null;
+  imageAlt: string;
+  objectPositionClass?: string;
+}
