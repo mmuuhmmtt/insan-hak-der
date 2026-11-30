@@ -32,20 +32,20 @@ export default function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* Story + Photo Split */}
+      {/* Corporate Video + Story */}
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <CorporateVideoCard
-                src={CORPORATE_SUMMARY.videoUrl}
-                poster={CORPORATE_SUMMARY.videoPosterUrl}
-                title={CORPORATE_SUMMARY.videoTitle}
-                durationLabel={CORPORATE_SUMMARY.videoDuration}
-              />
-            </div>
+          <div className="mx-auto max-w-4xl">
+            <CorporateVideoCard
+              src={CORPORATE_SUMMARY.videoUrl}
+              poster={CORPORATE_SUMMARY.videoPosterUrl}
+              title={CORPORATE_SUMMARY.videoTitle}
+              durationLabel={CORPORATE_SUMMARY.videoDuration}
+            />
+          </div>
 
-            <div className="space-y-4 lg:col-span-6">
+          <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
               <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-5 py-3 shadow-2xs">
                 <Image
                   src={SITE_CONFIG.bannerLogoUrl}
@@ -55,12 +55,15 @@ export default function HakkimizdaPage() {
                   className="h-auto w-full max-w-[460px] object-contain"
                 />
               </div>
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
+              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-brand-green-text">
                 KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
               </p>
-              <h2 className="font-display text-2xl font-semibold text-text-primary sm:text-[30px]">
+              <h2 className="font-display mt-2 text-2xl font-semibold text-text-primary sm:text-[30px]">
                 Kuruluş Hikâyemiz ve Değerlerimiz
               </h2>
+            </div>
+
+            <div className="space-y-4 lg:col-span-7">
               {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
                 <p
                   key={paragraph}

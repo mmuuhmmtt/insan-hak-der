@@ -9,9 +9,9 @@ export function CorporateTrustSection() {
       id="kurumsal"
       className="border-b border-border-warm bg-surface-warm py-14 lg:py-20"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
             <CorporateVideoCard
               src={CORPORATE_SUMMARY.videoUrl}
               poster={CORPORATE_SUMMARY.videoPosterUrl}
@@ -20,7 +20,7 @@ export function CorporateTrustSection() {
             />
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
               {CORPORATE_SUMMARY.overline}
             </p>

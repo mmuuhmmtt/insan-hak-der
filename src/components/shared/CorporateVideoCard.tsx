@@ -14,7 +14,7 @@ export function CorporateVideoCard({
   durationLabel = "02:35",
 }: CorporateVideoCardProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2.5 shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-md">
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#122617]">
         <video
           src={src}
@@ -23,7 +23,7 @@ export function CorporateVideoCard({
           playsInline
           preload="metadata"
           aria-label={title}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       </div>
       <div className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1 text-xs text-text-secondary">
