@@ -81,6 +81,20 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes hero-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-tab-progress {
+  transform-origin: left center;
+  animation: hero-tab-progress 9.5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

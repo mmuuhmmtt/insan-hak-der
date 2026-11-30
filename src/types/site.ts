@@ -96,10 +96,16 @@ export interface VideoShowcaseItem {
 
 export interface HeroSlideItem {
   id: string;
+  tabTitle: string;
+  tabSubtitle: string;
+  iconKey: ServiceIconKey;
   badge: string;
   badgeTone: ServiceAccentTone;
-  title: string;
+  categoryOverline: string;
+  titleLead: string;
+  titleHighlight: string;
   subtitle: string;
+  donationCode: string;
   primaryCtaLabel: string;
   primaryCtaHref: string;
   secondaryCtaLabel: string;
