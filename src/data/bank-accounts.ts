@@ -44,3 +44,32 @@ export const GENERAL_DONATION_CODES = [
   { code: "FITRE", label: "Fitre" },
   { code: "SADAKA", label: "Sadaka" },
 ] as const;
+
+export const DONATION_POLICY_NOTE = {
+  headline:
+    "Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış yapılamamaktadır.",
+  body: "Bağışlarınızı resmi katılım bankası hesaplarımıza EFT/havale veya iletişim yoluyla (elden) yapabilirsiniz.",
+} as const;
+
+export const DONATION_FAQS: { question: string; answer: string }[] = [
+  {
+    question: "Neden kredi kartı veya POS cihazı ile bağış almıyorsunuz?",
+    answer:
+      "Hassasiyetimiz gereği komisyonlu sanal POS, fiziksel POS ve kredi kartı sistemlerini kullanmıyoruz. Bağışlarınız doğrudan derneğimizin resmi katılım bankası hesaplarına EFT/havale yoluyla veya iletişim kurarak elden teslim edilir.",
+  },
+  {
+    question: "EFT / havale açıklama kısmına ne yazmalıyım, unutursam ne olur?",
+    answer:
+      "Bağışınızın ilgili yardım alanına (örneğin FILISTIN GAZZE, SU KUYUSU, YETIM HAMILIGI, ZEKAT veya GENEL BAGIS) doğru aktarılması için açıklama kodunu yazmanız yeterlidir. İsterseniz sonuna ad-soyad ve telefon numaranızı ekleyebilirsiniz. Açıklama yazmayı unutursanız dekont bilginizle telefon (0 312 231 45 45) veya e-posta üzerinden bize ulaşarak teyit ettirebilirsiniz.",
+  },
+  {
+    question: "Yurt dışından SWIFT veya döviz hesabına nasıl bağış yapabilirim?",
+    answer:
+      "Vakıf Katılım ve Albaraka Türk hesaplarımızda TL'ye ek olarak Dolar (USD) ve Euro (EUR) IBAN'ları bulunmaktadır. Yurt dışından uluslararası transferlerde Kuveyt Türk SWIFT kodu (KTEFTRISXXX) veya ilgili döviz IBAN numaralarımızı kullanabilirsiniz.",
+  },
+  {
+    question: "Elden bağış yapmak veya makbuz/dekont teyidi almak için nasıl ulaşabilirim?",
+    answer:
+      "GMK Bulvarı 55/3 Maltepe / Ankara adresindeki Genel Merkezimizi ziyaret edebilir ya da 0 312 231 45 45 numaralı telefon ve İletişim sayfamız üzerinden bize ulaşarak elden bağış veya dekont teyidi alabilirsiniz.",
+  },
+];

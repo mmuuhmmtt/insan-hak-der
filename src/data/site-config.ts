@@ -32,5 +32,4 @@ export const SITE_CONFIG = {
     },
   ],
   copyrightYear: 2026,
-  autoPaymentEnabled: false,
 } as const;

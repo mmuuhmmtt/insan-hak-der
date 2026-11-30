@@ -270,7 +270,7 @@ export function QuickIbanSection() {
           })}
         </div>
 
-        {/* Auto-payment notice */}
+        {/* Donation Policy Notice */}
         <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-border-warm bg-white px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-2.5">
             <Info
@@ -279,11 +279,17 @@ export function QuickIbanSection() {
             />
             <p className="text-xs leading-relaxed text-text-secondary sm:text-sm">
               <strong className="text-text-primary">
-                Düzenli / Otomatik Ödeme Talimatı:
+                Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
+                yapılamamaktadır.
               </strong>{" "}
-              Mobil bankacılığınızdan aylık düzenli havale talimatı verebilir;
-              dernek otomatik ödeme altyapısı detayları için bizimle iletişime
-              geçebilirsiniz.
+              Bağışlarınızı EFT/havale veya{" "}
+              <Link
+                href="/iletisim"
+                className="font-semibold text-brand-green-text underline-offset-2 hover:underline"
+              >
+                iletişim yoluyla
+              </Link>{" "}
+              yapabilirsiniz.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-green-text">
