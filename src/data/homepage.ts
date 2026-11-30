@@ -115,7 +115,7 @@ export const BLOG_PREVIEWS: BlogPreviewItem[] = [
     publishedDate: "26 Mayıs 2025",
     excerpt:
       "Kuşatma ve insani kriz altındaki Gazze halkına gıda, temiz su ve acil ihtiyaç desteği ulaştırmaya devam ediyoruz.",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin1-1000x500.png",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.jpg",
     imageAlt: "Gazze İçin El Ele haber kapak görseli – İnsan Hak-Der",
   },
   {
