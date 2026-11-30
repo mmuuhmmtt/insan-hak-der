@@ -2,12 +2,14 @@ import { Film } from "lucide-react";
 
 interface CorporateVideoCardProps {
   src: string;
+  poster?: string;
   title?: string;
   durationLabel?: string;
 }
 
 export function CorporateVideoCard({
   src,
+  poster,
   title = "İnsan Hak-Der Kurumsal Tanıtım Videosu",
   durationLabel = "02:35",
 }: CorporateVideoCardProps) {
@@ -15,7 +17,8 @@ export function CorporateVideoCard({
     <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2.5 shadow-sm">
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#122617]">
         <video
-          src={`${src}#t=2`}
+          src={src}
+          poster={poster}
           controls
           playsInline
           preload="metadata"

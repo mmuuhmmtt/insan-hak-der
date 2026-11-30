@@ -39,6 +39,7 @@ export default function HakkimizdaPage() {
             <div className="lg:col-span-6">
               <CorporateVideoCard
                 src={CORPORATE_SUMMARY.videoUrl}
+                poster={CORPORATE_SUMMARY.videoPosterUrl}
                 title={CORPORATE_SUMMARY.videoTitle}
                 durationLabel={CORPORATE_SUMMARY.videoDuration}
               />

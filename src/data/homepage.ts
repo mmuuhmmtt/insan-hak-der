@@ -94,6 +94,7 @@ export const CORPORATE_SUMMARY = {
   description:
     "Kökleri 1993 yılında Ankara'da başlatılan gönüllü yardım çalışmalarına dayanan İnsan Hakları ve Hizmet Derneği, 2006 yılındaki resmi kuruluşundan bu yana mazlum coğrafyalara ayrım gözetmeksizin insani yardım ve hak savunuculuğu ulaştırmaktadır.",
   videoUrl: "/videos/kurumsaltanitim.mp4",
+  videoPosterUrl: "/images/kurumsal-video-kapak.jpg",
   videoTitle: "İnsan Hak Der Kurumsal Tanıtım Videosu",
   videoDuration: "02:35",
   imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/bizkimiz.png",
