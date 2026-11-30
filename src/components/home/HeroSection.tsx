@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -21,7 +21,6 @@ export function HeroSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const totalSlides = HERO_SLIDES.length;
   const activeSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0];
@@ -35,21 +34,6 @@ export function HeroSection() {
 
     return () => window.clearInterval(timer);
   }, [isPaused, isHovered, totalSlides]);
-
-  function togglePlayback() {
-    setIsPaused((prev) => {
-      const nextPaused = !prev;
-      const video = videoRef.current;
-      if (video) {
-        if (nextPaused) {
-          video.pause();
-        } else {
-          void video.play();
-        }
-      }
-      return nextPaused;
-    });
-  }
 
   function goToPrev() {
     setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
@@ -68,28 +52,13 @@ export function HeroSection() {
       aria-label="Öne çıkan insani yardım kampanyaları"
       className="border-b border-border-warm bg-surface-warm"
     >
-      {/* Full-Width Showcase Video + Slider */}
+      {/* Full-Width Showcase Slider */}
       <div
         className="relative h-[460px] w-full overflow-hidden bg-[#122617] sm:h-[510px] lg:h-[560px]"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Background Ambient Loop Video (1600x900 16:9) */}
-        {HERO_DATA.heroVideoUrl ? (
-          <video
-            ref={videoRef}
-            src={HERO_DATA.heroVideoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
-        ) : null}
-
-        {/* Optional Per-Slide Image Layer + Contrast Scrim */}
+        {/* Background Slides */}
         {HERO_SLIDES.map((slide, index) => {
           const isCurrent = index === activeIndex;
           const hasImage =
@@ -103,15 +72,14 @@ export function HeroSection() {
                 isCurrent ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              {!HERO_DATA.heroVideoUrl ? (
-                <div
-                  className={`absolute inset-0 ${
-                    slide.badgeTone === "red"
-                      ? "bg-gradient-to-br from-[#2a1012] via-[#1c2b1f] to-[#0f2314]"
-                      : "bg-gradient-to-br from-[#14351c] via-[#1b4626] to-[#0d2012]"
-                  }`}
-                />
-              ) : null}
+              {/* Brand Fallback Gradient Backdrop */}
+              <div
+                className={`absolute inset-0 ${
+                  slide.badgeTone === "red"
+                    ? "bg-gradient-to-br from-[#2a1012] via-[#1c2b1f] to-[#0f2314]"
+                    : "bg-gradient-to-br from-[#14351c] via-[#1b4626] to-[#0d2012]"
+                }`}
+              />
 
               {hasImage && slide.imageUrl ? (
                 <Image
@@ -242,8 +210,8 @@ export function HeroSection() {
             </span>
             <button
               type="button"
-              onClick={togglePlayback}
-              aria-label={isPaused ? "Oynatmayı başlat" : "Oynatmayı duraklat"}
+              onClick={() => setIsPaused((prev) => !prev)}
+              aria-label={isPaused ? "Slayt geçişini başlat" : "Slayt geçişini duraklat"}
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65 cursor-pointer"
             >
               {isPaused ? (

@@ -79,10 +79,9 @@ export const HERO_DATA = {
   primaryCtaHref: "/bagis-yap",
   secondaryCtaLabel: "Çalışmalarımızı İncele",
   secondaryCtaHref: "#hizmetlerimiz",
-  heroVideoUrl: "/videos/hero-ornek.mp4",
   heroImageUrl: null,
   heroImageAlt:
-    "İnsan Hak-Der saha çalışmaları vitrin videosu",
+    "İnsan Hak-Der saha çalışmaları vitrin görseli",
   trustCaption: "Resmi katılım bankası hesaplarımızla doğrudan ve güvenli destek",
   urgentStripText:
     "Gazze Acil İnsani Yardım Seferberliği devam ediyor. Gıda, temiz su ve sağlık desteğinizi IBAN ile ulaştırabilirsiniz.",
