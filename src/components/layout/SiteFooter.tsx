@@ -21,14 +21,14 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
-              className="inline-block overflow-hidden rounded-xl bg-white px-3 py-2 shadow-xs"
+              className="inline-block overflow-hidden rounded-xl bg-white px-3.5 py-2.5 shadow-sm"
             >
               <Image
                 src={SITE_CONFIG.bannerLogoUrl}
                 alt="İnsan Hak-Der — İnsan Hakları ve Hizmet Derneği Logosu"
                 width={717}
                 height={195}
-                className="h-auto w-full max-w-[240px] object-contain"
+                className="h-auto w-full max-w-[280px] object-contain"
               />
             </Link>
             <p className="mt-3 font-display text-lg font-bold tracking-tight text-white">

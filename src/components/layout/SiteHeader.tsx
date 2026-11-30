@@ -34,28 +34,30 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[60px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeDesktopMenus}
-          className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+          className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-3.5"
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border-warm bg-white p-0.5 lg:h-12 lg:w-12">
+          <div className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14 lg:h-[66px] lg:w-[66px]">
             <Image
               src={SITE_CONFIG.logoUrl}
               alt="İnsan Hak-Der Logosu"
               fill
-              sizes="48px"
-              className="object-contain p-0.5"
+              sizes="(max-width: 1024px) 56px, 66px"
+              className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
               priority
             />
           </div>
-          <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-text-primary lg:text-lg">
-              İNSAN HAK-DER
+          <div className="leading-none">
+            <span className="font-display block text-lg font-bold tracking-tight sm:text-xl lg:text-[23px]">
+              <span className="text-brand-green">İNSAN </span>
+              <span className="text-brand-red">HAK-</span>
+              <span className="text-text-primary">DER</span>
             </span>
-            <span className="hidden text-[11px] font-medium text-text-muted sm:block">
+            <span className="mt-1 hidden text-[11px] font-semibold tracking-wide text-text-secondary sm:block lg:text-[13px]">
               İnsan Hakları ve Hizmet Derneği
             </span>
           </div>
