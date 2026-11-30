@@ -41,12 +41,12 @@ export function SiteHeader() {
           onClick={closeDesktopMenus}
           className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
         >
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-border-warm bg-surface-warm p-1 lg:h-11 lg:w-11">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border-warm bg-white p-0.5 lg:h-12 lg:w-12">
             <Image
               src={SITE_CONFIG.logoUrl}
               alt="İnsan Hak-Der Logosu"
               fill
-              sizes="44px"
+              sizes="48px"
               className="object-contain p-0.5"
               priority
             />

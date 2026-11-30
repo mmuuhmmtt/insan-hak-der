@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { SERVICE_CATEGORIES } from "@/data/services";
@@ -18,10 +19,22 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand */}
           <div>
-            <p className="font-display text-xl font-bold tracking-tight text-white">
+            <Link
+              href="/"
+              className="inline-block overflow-hidden rounded-xl bg-white px-3 py-2 shadow-xs"
+            >
+              <Image
+                src={SITE_CONFIG.bannerLogoUrl}
+                alt="İnsan Hak-Der — İnsan Hakları ve Hizmet Derneği Logosu"
+                width={717}
+                height={195}
+                className="h-auto w-full max-w-[240px] object-contain"
+              />
+            </Link>
+            <p className="mt-3 font-display text-lg font-bold tracking-tight text-white">
               İnsan Hak-Der
             </p>
-            <p className="mt-1 text-xs font-medium text-emerald-300">
+            <p className="mt-0.5 text-xs font-medium text-emerald-300">
               {SITE_CONFIG.fullName}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-neutral-300">

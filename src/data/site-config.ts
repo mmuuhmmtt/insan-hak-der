@@ -2,7 +2,8 @@ export const SITE_CONFIG = {
   shortName: "İnsan Hak-Der",
   fullName: "İnsan Hakları ve Hizmet Derneği",
   slogan: "İnsani onuru koruyan yardım, umutla büyüyen yarınlar",
-  logoUrl: "https://insanhakder.org/wp-content/uploads/2025/05/Artboard-1-8.png",
+  logoUrl: "/images/logo/insan-hak-der-amblem.png",
+  bannerLogoUrl: "/images/logo/insan-hak-der-yatay-logo.jpg",
   contact: {
     phoneDisplay: "0 312 231 45 45",
     phoneHref: "tel:+903122314545",

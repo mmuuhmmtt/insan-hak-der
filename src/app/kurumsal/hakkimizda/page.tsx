@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, HeartHandshake, ShieldCheck } from "lucide-react";
 import { CORPORATE_ABOUT } from "@/data/corporate";
 import { CORPORATE_SUMMARY } from "@/data/homepage";
+import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
@@ -50,6 +52,15 @@ export default function HakkimizdaPage() {
             </div>
 
             <div className="space-y-4 lg:col-span-7">
+              <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-4 py-2.5 shadow-2xs">
+                <Image
+                  src={SITE_CONFIG.bannerLogoUrl}
+                  alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
+                  width={717}
+                  height={195}
+                  className="h-auto w-full max-w-[320px] object-contain"
+                />
+              </div>
               <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
                 KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
               </p>
