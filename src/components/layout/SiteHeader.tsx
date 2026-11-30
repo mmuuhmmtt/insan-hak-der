@@ -1,0 +1,427 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronDown, HeartHandshake, Menu, Phone, X } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site-config";
+import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
+
+export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [corporateOpen, setCorporateOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileCorpOpen, setMobileCorpOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setCorporateOpen(false);
+        setServicesOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function closeDesktopMenus() {
+    setCorporateOpen(false);
+    setServicesOpen(false);
+  }
+
+  return (
+    <>
+      <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[60px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-8">
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          onClick={closeDesktopMenus}
+          className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+        >
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-border-warm bg-surface-warm p-1 lg:h-11 lg:w-11">
+            <Image
+              src={SITE_CONFIG.logoUrl}
+              alt="İnsan Hak-Der Logosu"
+              fill
+              sizes="44px"
+              className="object-contain p-0.5"
+              priority
+            />
+          </div>
+          <div className="leading-tight">
+            <span className="block text-base font-bold tracking-tight text-text-primary lg:text-lg">
+              İNSAN HAK-DER
+            </span>
+            <span className="hidden text-[11px] font-medium text-text-muted sm:block">
+              İnsan Hakları ve Hizmet Derneği
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop 7-Item Navigation */}
+        <nav aria-label="Ana menü" className="hidden items-center gap-1 lg:flex">
+          <Link
+            href="/"
+            onClick={closeDesktopMenus}
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+          >
+            ANASAYFA
+          </Link>
+
+          {/* KURUMSAL Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => {
+              setCorporateOpen(true);
+              setServicesOpen(false);
+            }}
+            onMouseLeave={() => setCorporateOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={corporateOpen}
+              aria-controls="desktop-corporate-menu"
+              onClick={() => {
+                setCorporateOpen((prev) => !prev);
+                setServicesOpen(false);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer"
+            >
+              <span>KURUMSAL</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  corporateOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {corporateOpen ? (
+              <div
+                id="desktop-corporate-menu"
+                className="absolute top-full left-0 w-56 pt-2"
+              >
+                <div className="rounded-xl border border-border-subtle bg-white p-2 shadow-lg">
+                  <Link
+                    href="/kurumsal/hakkimizda"
+                    onClick={closeDesktopMenus}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-text-primary hover:bg-brand-green-soft hover:text-brand-green-text"
+                  >
+                    Hakkımızda
+                  </Link>
+                  <Link
+                    href="/kurumsal/yonetim-kurulu"
+                    onClick={closeDesktopMenus}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-text-primary hover:bg-brand-green-soft hover:text-brand-green-text"
+                  >
+                    Yönetim Kurulu
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {/* HİZMETLERİMİZ 4-Group Mega Menu (19 Categories) */}
+          <div
+            className="static"
+            onMouseEnter={() => {
+              setServicesOpen(true);
+              setCorporateOpen(false);
+            }}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={servicesOpen}
+              aria-controls="desktop-services-megamenu"
+              onClick={() => {
+                setServicesOpen((prev) => !prev);
+                setCorporateOpen(false);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer"
+            >
+              <span>HİZMETLERİMİZ</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  servicesOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {servicesOpen ? (
+              <div
+                id="desktop-services-megamenu"
+                className="absolute top-full left-0 right-0 pt-1"
+              >
+                <div className="mx-auto max-w-[1160px] rounded-2xl border border-border-subtle bg-white p-6 shadow-xl">
+                  <div className="grid grid-cols-4 gap-6">
+                    {SERVICE_GROUPS.map((group) => {
+                      const items = SERVICE_CATEGORIES.filter(
+                        (s) => s.groupId === group.id
+                      );
+                      return (
+                        <div key={group.id}>
+                          <p className="mb-2.5 border-b border-border-subtle pb-2 text-xs font-bold uppercase tracking-wider text-brand-green-text">
+                            {group.label}
+                          </p>
+                          <ul className="space-y-1">
+                            {items.map((item) => (
+                              <li key={item.slug}>
+                                <Link
+                                  href={`/hizmetlerimiz/${item.slug}`}
+                                  onClick={closeDesktopMenus}
+                                  className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-text-secondary transition-colors hover:bg-surface-warm hover:text-text-primary"
+                                >
+                                  <span>{item.title}</span>
+                                  {item.accentTone === "red" ? (
+                                    <span className="rounded-full bg-brand-red-soft px-1.5 py-0.5 text-[10px] font-bold text-brand-red-text">
+                                      ACİL
+                                    </span>
+                                  ) : null}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-brand-red-soft px-4 py-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="rounded-full bg-brand-red px-2.5 py-0.5 text-xs font-bold text-white">
+                        ACİL
+                      </span>
+                      <span className="text-sm font-medium text-brand-red-text">
+                        Filistin ve Gazze Yardımlarına resmi IBAN hesaplarımızla doğrudan destek olabilirsiniz.
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href="/hizmetlerimiz"
+                        onClick={closeDesktopMenus}
+                        className="text-sm font-semibold text-text-primary underline-offset-4 hover:underline"
+                      >
+                        Tüm 19 Hizmeti Gör
+                      </Link>
+                      <Link
+                        href="/bagis-yap?tur=filistin-ve-gazze-yardimlari"
+                        onClick={closeDesktopMenus}
+                        className="rounded-lg bg-brand-red px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-red-hover"
+                      >
+                        Gazze Bağış Bilgisi →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <Link
+            href="/galeri"
+            onClick={closeDesktopMenus}
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+          >
+            GALERİ
+          </Link>
+          <Link
+            href="/blog"
+            onClick={closeDesktopMenus}
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+          >
+            BLOG
+          </Link>
+          <Link
+            href="/iletisim"
+            onClick={closeDesktopMenus}
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text"
+          >
+            İLETİŞİM
+          </Link>
+
+          <Link
+            href="/bagis-yap"
+            onClick={closeDesktopMenus}
+            className="ml-2 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+          >
+            <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+            <span>BAĞIŞ YAP</span>
+          </Link>
+        </nav>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            href="/bagis-yap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-brand-green px-3 py-1.5 text-xs font-semibold text-white"
+          >
+            <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Bağış</span>
+          </Link>
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-subtle bg-white text-text-primary cursor-pointer"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        </div>
+      </header>
+
+      {/* Mobile Accordion Drawer (rendered outside sticky backdrop-blur header so fixed positioning uses full viewport) */}
+      {mobileOpen ? (
+        <div
+          id="mobile-nav-drawer"
+          className="fixed inset-x-0 top-[60px] z-50 h-[calc(100dvh-60px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 lg:hidden"
+        >
+          <nav aria-label="Mobil menü" className="space-y-1 pb-8">
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral"
+            >
+              ANASAYFA
+            </Link>
+
+            {/* Mobile Kurumsal Accordion */}
+            <div>
+              <button
+                type="button"
+                aria-expanded={mobileCorpOpen}
+                onClick={() => setMobileCorpOpen((p) => !p)}
+                className="flex min-h-[46px] w-full items-center justify-between rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral cursor-pointer"
+              >
+                <span>KURUMSAL</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    mobileCorpOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileCorpOpen ? (
+                <div className="ml-3 space-y-1 border-l-2 border-brand-green-soft pl-3">
+                  <Link
+                    href="/kurumsal/hakkimizda"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[44px] items-center text-sm font-medium text-text-secondary"
+                  >
+                    Hakkımızda
+                  </Link>
+                  <Link
+                    href="/kurumsal/yonetim-kurulu"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[44px] items-center text-sm font-medium text-text-secondary"
+                  >
+                    Yönetim Kurulu
+                  </Link>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Mobile Hizmetlerimiz Accordion (19 Categories) */}
+            <div>
+              <button
+                type="button"
+                aria-expanded={mobileServicesOpen}
+                onClick={() => setMobileServicesOpen((p) => !p)}
+                className="flex min-h-[46px] w-full items-center justify-between rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral cursor-pointer"
+              >
+                <span>HİZMETLERİMİZ (19)</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    mobileServicesOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileServicesOpen ? (
+                <div className="ml-3 space-y-3 border-l-2 border-brand-green-soft py-2 pl-3">
+                  {SERVICE_GROUPS.map((group) => (
+                    <div key={group.id}>
+                      <p className="mb-1 text-xs font-bold uppercase tracking-wider text-brand-green-text">
+                        {group.label}
+                      </p>
+                      <div className="space-y-0.5">
+                        {SERVICE_CATEGORIES.filter(
+                          (s) => s.groupId === group.id
+                        ).map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/hizmetlerimiz/${item.slug}`}
+                            onClick={() => setMobileOpen(false)}
+                            className="flex min-h-[40px] items-center justify-between rounded-md px-2 text-sm text-text-secondary hover:bg-surface-warm"
+                          >
+                            <span>{item.title}</span>
+                            {item.accentTone === "red" ? (
+                              <span className="rounded-full bg-brand-red-soft px-2 py-0.5 text-[10px] font-bold text-brand-red-text">
+                                ACİL
+                              </span>
+                            ) : null}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            <Link
+              href="/galeri"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral"
+            >
+              GALERİ
+            </Link>
+            <Link
+              href="/blog"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral"
+            >
+              BLOG
+            </Link>
+            <Link
+              href="/iletisim"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral"
+            >
+              İLETİŞİM
+            </Link>
+
+            <div className="space-y-2.5 pt-4">
+              <Link
+                href="/bagis-yap"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-brand-green px-4 text-base font-semibold text-white"
+              >
+                <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                <span>BAĞIŞ YAP (IBAN BİLGİLERİ)</span>
+              </Link>
+              <a
+                href={SITE_CONFIG.contact.phoneHref}
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface-warm px-4 text-sm font-semibold text-text-primary"
+              >
+                <Phone className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
+                <span>Dernek Telefonu: {SITE_CONFIG.contact.phoneDisplay}</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </>
+  );
+}

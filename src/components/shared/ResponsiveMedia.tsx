@@ -1,0 +1,82 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { ServiceIcon } from "@/components/shared/ServiceIcon";
+import type { ServiceAccentTone, ServiceIconKey } from "@/types/site";
+
+interface ResponsiveMediaProps {
+  src: string | null;
+  alt: string;
+  aspectClass?: string;
+  sizes?: string;
+  priority?: boolean;
+  objectPositionClass?: string;
+  placeholderTitle?: string;
+  placeholderTone?: ServiceAccentTone | "warm";
+  iconKey?: ServiceIconKey;
+  className?: string;
+}
+
+/**
+ * Modular media frame supporting fixed aspect ratios, focal points, and
+ * brand-matched fallback slots until original association photos arrive.
+ */
+export function ResponsiveMedia({
+  src,
+  alt,
+  aspectClass = "aspect-[16/10]",
+  sizes = "(max-width: 768px) 100vw, 33vw",
+  priority = false,
+  objectPositionClass = "object-center",
+  placeholderTitle,
+  placeholderTone = "warm",
+  iconKey = "heart-handshake",
+  className = "",
+}: ResponsiveMediaProps) {
+  const [hasError, setHasError] = useState(false);
+
+  const showPlaceholder = !src || hasError;
+
+  const placeholderBg =
+    placeholderTone === "red"
+      ? "bg-brand-red-soft text-brand-red-text border-brand-red/15"
+      : placeholderTone === "green"
+      ? "bg-brand-green-soft text-brand-green-text border-brand-green-accent/20"
+      : "bg-surface-warm-alt text-text-secondary border-border-warm";
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden ${aspectClass} ${className}`}
+    >
+      {showPlaceholder ? (
+        <div
+          className={`flex h-full w-full flex-col items-center justify-center border p-6 text-center ${placeholderBg}`}
+          aria-hidden="true"
+        >
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/85 shadow-sm">
+            <ServiceIcon iconKey={iconKey} className="h-6 w-6" />
+          </div>
+          {placeholderTitle ? (
+            <span className="max-w-[22ch] text-sm font-semibold tracking-tight">
+              {placeholderTitle}
+            </span>
+          ) : null}
+          <span className="mt-1 text-xs opacity-75">
+            Saha görseli güncellenecektir
+          </span>
+        </div>
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          onError={() => setHasError(true)}
+          className={`object-cover transition-transform duration-300 ${objectPositionClass}`}
+        />
+      )}
+    </div>
+  );
+}
