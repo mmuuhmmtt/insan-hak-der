@@ -1,0 +1,331 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Play, X, ZoomIn } from "lucide-react";
+import {
+  GALLERY_FILTER_CATEGORIES,
+  GALLERY_MEDIA_ITEMS,
+  GALLERY_VIDEO_ITEMS,
+  type GalleryCategoryFilter,
+} from "@/data/gallery";
+import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
+
+type MediaTypeTab = "all" | "photos" | "videos";
+type CategoryFilter = "Tümü" | GalleryCategoryFilter;
+
+export function GalleryPageClient() {
+  const [mediaTab, setMediaTab] = useState<MediaTypeTab>("all");
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryFilter>("Tümü");
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeVideoIds, setActiveVideoIds] = useState<Record<string, boolean>>(
+    {}
+  );
+
+  const filteredPhotos =
+    selectedCategory === "Tümü"
+      ? GALLERY_MEDIA_ITEMS
+      : GALLERY_MEDIA_ITEMS.filter((item) => item.category === selectedCategory);
+
+  useEffect(() => {
+    if (lightboxIndex === null || filteredPhotos.length === 0) return;
+
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % filteredPhotos.length
+        );
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+        );
+      }
+    }
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightboxIndex, filteredPhotos.length]);
+
+  const showPhotos = mediaTab === "all" || mediaTab === "photos";
+  const showVideos = mediaTab === "all" || mediaTab === "videos";
+
+  return (
+    <div className="space-y-10">
+      {/* Top Controls */}
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-white p-4 shadow-2xs lg:flex-row lg:items-center">
+        {/* Media Type Switcher */}
+        <div role="tablist" aria-label="Medya türü" className="flex flex-wrap gap-2">
+          {[
+            { id: "all" as const, label: "Tümü" },
+            {
+              id: "photos" as const,
+              label: `Fotoğraflar (${GALLERY_MEDIA_ITEMS.length})`,
+            },
+            {
+              id: "videos" as const,
+              label: `Videolar (${GALLERY_VIDEO_ITEMS.length})`,
+            },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={mediaTab === tab.id}
+              onClick={() => setMediaTab(tab.id)}
+              className={`min-h-[40px] rounded-lg px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                mediaTab === tab.id
+                  ? "bg-brand-green text-white"
+                  : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Category Filter Pills (for photos) */}
+        {showPhotos ? (
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("Tümü")}
+              className={`min-h-[36px] rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                selectedCategory === "Tümü"
+                  ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
+                  : "border border-border-subtle bg-white text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              Tüm Kategoriler
+            </button>
+            {GALLERY_FILTER_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`min-h-[36px] rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                  selectedCategory === cat
+                    ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
+                    : "border border-border-subtle bg-white text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Photo Grid */}
+      {showPhotos ? (
+        <div>
+          <div className="mb-5 flex items-center justify-between">
+            <h2 className="font-display text-2xl font-semibold text-text-primary">
+              Saha Fotoğrafları
+            </h2>
+            <span className="text-xs font-medium text-text-muted tabular-nums">
+              {filteredPhotos.length} fotoğraf listeleniyor
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredPhotos.map((photo, index) => (
+              <article
+                key={photo.id}
+                className="group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-2xs transition-shadow hover:shadow-md"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`${photo.title} fotoğrafını büyüt`}
+                  className="relative block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+                >
+                  <ResponsiveMedia
+                    src={photo.imageUrl}
+                    alt={photo.alt}
+                    aspectClass="aspect-[4/3]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="group-hover:[&_img]:scale-[1.03]"
+                  />
+                  <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white">
+                    <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-brand-green-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-green-text">
+                      {photo.category}
+                    </span>
+                    <span className="text-[11px] text-text-muted">
+                      {photo.location}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 text-base font-semibold text-text-primary">
+                    {photo.title}
+                  </h3>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Video Facade Grid */}
+      {showVideos ? (
+        <div>
+          <h2 className="font-display mb-5 text-2xl font-semibold text-text-primary">
+            Video Kayıtları ve Medya
+          </h2>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {GALLERY_VIDEO_ITEMS.map((video) => {
+              const isActivated = Boolean(activeVideoIds[video.id]);
+              return (
+                <article
+                  key={video.id}
+                  className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-2xs"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-footer">
+                    {isActivated && video.youtubeId ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    ) : (
+                      <>
+                        <ResponsiveMedia
+                          src={video.thumbnailUrl}
+                          alt={video.title}
+                          aspectClass="aspect-[16/9]"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 p-4">
+                          {video.youtubeId ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setActiveVideoIds((prev) => ({
+                                  ...prev,
+                                  [video.id]: true,
+                                }))
+                              }
+                              aria-label={`${video.title} videosunu oynat`}
+                              className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-red text-white shadow-lg transition-transform hover:scale-105 cursor-pointer"
+                            >
+                              <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+                            </button>
+                          ) : (
+                            <a
+                              href={video.channelUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
+                            >
+                              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                              <span>YouTube Kanalında İzle</span>
+                              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <span className="rounded-full bg-brand-red-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-red-text">
+                      {video.category}
+                    </span>
+                    <h3 className="mt-2.5 text-lg font-semibold text-text-primary">
+                      {video.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                      {video.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Accessible Photo Lightbox */}
+      {lightboxIndex !== null && filteredPhotos[lightboxIndex] ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={filteredPhotos[lightboxIndex].title}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
+              <div>
+                <p className="text-sm font-semibold text-text-primary">
+                  {filteredPhotos[lightboxIndex].title}
+                </p>
+                <p className="text-xs text-text-muted">
+                  {filteredPhotos[lightboxIndex].category} •{" "}
+                  {filteredPhotos[lightboxIndex].location}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Görseli kapat"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle text-text-primary hover:bg-surface-neutral cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative bg-surface-footer">
+              <ResponsiveMedia
+                src={filteredPhotos[lightboxIndex].imageUrl}
+                alt={filteredPhotos[lightboxIndex].alt}
+                aspectClass="aspect-[16/10]"
+                sizes="90vw"
+                objectPositionClass="object-contain"
+              />
+
+              {filteredPhotos.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Önceki fotoğraf"
+                    onClick={() =>
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + filteredPhotos.length) %
+                          filteredPhotos.length
+                      )
+                    }
+                    className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Sonraki fotoğraf"
+                    onClick={() =>
+                      setLightboxIndex((lightboxIndex + 1) % filteredPhotos.length)
+                    }
+                    className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 cursor-pointer"
+                  >
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
