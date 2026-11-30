@@ -106,6 +106,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     iconKey: "sparkles",
     temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/kurban1.png",
     imageAlt: "Kurban çalışmaları emanet dağıtımı – İnsan Hak-Der",
+    isFeatured: true,
   },
 
   // Grup 2: Kalıcı Eser & İmar
@@ -151,6 +152,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     iconKey: "graduation-cap",
     temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
     imageAlt: "Okul, medrese ve külliye imarı kalıcı eseri – İnsan Hak-Der",
+    isFeatured: true,
   },
   {
     slug: "yol-ve-kopru-imari",
@@ -282,6 +284,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     iconKey: "scale",
     temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
     imageAlt: "İnsani diplomasi ve uluslararası ziyaretler – İnsan Hak-Der",
+    isFeatured: true,
   },
   {
     slug: "yurtici-calismalar",

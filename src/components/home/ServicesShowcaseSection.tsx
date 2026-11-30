@@ -8,14 +8,14 @@ import type { ServiceGroupId } from "@/types/site";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 
-type FilterValue = "all" | ServiceGroupId;
+type FilterValue = "featured" | ServiceGroupId;
 
 export function ServicesShowcaseSection() {
-  const [activeGroup, setActiveGroup] = useState<FilterValue>("all");
+  const [activeGroup, setActiveGroup] = useState<FilterValue>("featured");
 
   const visibleServices =
-    activeGroup === "all"
-      ? SERVICE_CATEGORIES
+    activeGroup === "featured"
+      ? SERVICE_CATEGORIES.filter((item) => item.isFeatured)
       : SERVICE_CATEGORIES.filter((item) => item.groupId === activeGroup);
 
   return (
@@ -57,21 +57,18 @@ export function ServicesShowcaseSection() {
           <button
             type="button"
             role="tab"
-            aria-selected={activeGroup === "all"}
-            onClick={() => setActiveGroup("all")}
+            aria-selected={activeGroup === "featured"}
+            onClick={() => setActiveGroup("featured")}
             className={`min-h-[42px] rounded-full px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-              activeGroup === "all"
+              activeGroup === "featured"
                 ? "bg-brand-green text-white shadow-xs"
                 : "border border-border-subtle bg-white text-text-secondary hover:bg-surface-warm hover:text-text-primary"
             }`}
           >
-            Tümü ({SERVICE_CATEGORIES.length})
+            Öne Çıkanlar
           </button>
 
           {SERVICE_GROUPS.map((group) => {
-            const count = SERVICE_CATEGORIES.filter(
-              (item) => item.groupId === group.id
-            ).length;
             const isSelected = activeGroup === group.id;
             return (
               <button
@@ -86,7 +83,7 @@ export function ServicesShowcaseSection() {
                     : "border border-border-subtle bg-white text-text-secondary hover:bg-surface-warm hover:text-text-primary"
                 }`}
               >
-                {group.label} ({count})
+                {group.label}
               </button>
             );
           })}
@@ -154,6 +151,16 @@ export function ServicesShowcaseSection() {
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/hizmetlerimiz"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border-[1.5px] border-brand-green-accent bg-white px-6 text-sm font-semibold text-brand-green-text transition-colors hover:bg-brand-green-soft"
+          >
+            <span>Tüm Hizmet Alanlarını İncele</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

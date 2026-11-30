@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, HeartHandshake, Menu, Phone, X } from "lucide-react";
@@ -13,6 +13,7 @@ export function SiteHeader() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileCorpOpen, setMobileCorpOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -23,10 +24,34 @@ export function SiteHeader() {
       }
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
   }, []);
 
+  function cancelPendingClose() {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  function scheduleMenuClose(target: "corporate" | "services") {
+    cancelPendingClose();
+    closeTimerRef.current = window.setTimeout(() => {
+      if (target === "corporate") {
+        setCorporateOpen(false);
+      } else {
+        setServicesOpen(false);
+      }
+    }, 140);
+  }
+
   function closeDesktopMenus() {
+    cancelPendingClose();
     setCorporateOpen(false);
     setServicesOpen(false);
   }
@@ -75,12 +100,13 @@ export function SiteHeader() {
 
           {/* KURUMSAL Dropdown */}
           <div
-            className="relative"
+            className="relative py-8"
             onMouseEnter={() => {
+              cancelPendingClose();
               setCorporateOpen(true);
               setServicesOpen(false);
             }}
-            onMouseLeave={() => setCorporateOpen(false)}
+            onMouseLeave={() => scheduleMenuClose("corporate")}
           >
             <button
               type="button"
@@ -104,7 +130,7 @@ export function SiteHeader() {
             {corporateOpen ? (
               <div
                 id="desktop-corporate-menu"
-                className="absolute top-full left-0 w-56 pt-2"
+                className="absolute top-full left-0 -mt-2 w-56 pt-2"
               >
                 <div className="rounded-xl border border-border-subtle bg-white p-2 shadow-lg">
                   <Link
@@ -128,12 +154,13 @@ export function SiteHeader() {
 
           {/* HİZMETLERİMİZ 4-Group Mega Menu (19 Categories) */}
           <div
-            className="static"
+            className="static py-8"
             onMouseEnter={() => {
+              cancelPendingClose();
               setServicesOpen(true);
               setCorporateOpen(false);
             }}
-            onMouseLeave={() => setServicesOpen(false)}
+            onMouseLeave={() => scheduleMenuClose("services")}
           >
             <button
               type="button"
@@ -157,7 +184,8 @@ export function SiteHeader() {
             {servicesOpen ? (
               <div
                 id="desktop-services-megamenu"
-                className="absolute top-full left-0 right-0 pt-1"
+                onMouseEnter={cancelPendingClose}
+                className="absolute top-full left-0 right-0 -mt-2 pt-2"
               >
                 <div className="mx-auto max-w-[1160px] rounded-2xl border border-border-subtle bg-white p-6 shadow-xl">
                   <div className="grid grid-cols-4 gap-6">
@@ -287,7 +315,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[60px] z-50 h-[calc(100dvh-60px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 lg:hidden"
+          className="fixed inset-x-0 top-[80px] z-50 h-[calc(100dvh-80px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[88px] sm:h-[calc(100dvh-88px)] lg:hidden"
         >
           <nav aria-label="Mobil menü" className="space-y-1 pb-8">
             <Link
