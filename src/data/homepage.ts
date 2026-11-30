@@ -1,0 +1,141 @@
+import type {
+  BlogPreviewItem,
+  GalleryPhotoItem,
+  PermanentWorkItem,
+  VideoShowcaseItem,
+} from "@/types/site";
+
+export const HERO_DATA = {
+  badge: "ACİL ÇAĞRI • FİLİSTİN VE GAZZE",
+  title: "İnsani Onuru Koruyan Yardım, Umutla Büyüyen Yarınlar",
+  subtitle:
+    "İnsan Hakları ve Hizmet Derneği olarak 19 alanda yurt içi ve yurt dışında acil yardım, kalıcı eser, eğitim ve insani diplomasi çalışmalarını şeffaf biçimde sürdürüyoruz.",
+  primaryCtaLabel: "Bağış Yap (IBAN)",
+  primaryCtaHref: "/bagis-yap",
+  secondaryCtaLabel: "Çalışmalarımızı İncele",
+  secondaryCtaHref: "#hizmetlerimiz",
+  heroImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
+  heroImageAlt:
+    "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
+  trustCaption: "Resmi katılım bankası hesaplarımızla doğrudan ve güvenli destek",
+  urgentStripText:
+    "Gazze Acil İnsani Yardım Seferberliği devam ediyor. Gıda, temiz su ve sağlık desteğinizi IBAN ile ulaştırabilirsiniz.",
+  urgentStripHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
+};
+
+export const CORPORATE_SUMMARY = {
+  overline: "KURUMSAL YOLCULUĞUMUZ",
+  title: "Sahada Güven, Hak Temelli Hizmet",
+  description:
+    "Kökleri 1993 yılında Ankara'da başlatılan gönüllü yardım çalışmalarına dayanan İnsan Hakları ve Hizmet Derneği, 2006 yılındaki resmi kuruluşundan bu yana mazlum coğrafyalara ayrım gözetmeksizin insani yardım ve hak savunuculuğu ulaştırmaktadır.",
+  imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/bizkimiz.png",
+  imageAlt: "İnsan Hak-Der kurumsal saha çalışmaları ve tanıtım görseli",
+  milestones: [
+    { value: "1993", label: "Gönüllü Çalışma Başlangıcı (Ankara)" },
+    { value: "2006", label: "Resmi Dernek Kuruluşu" },
+    { value: "19 Alan", label: "Acil, Kalıcı Eser, Eğitim & Diplomasi" },
+  ],
+};
+
+export const PERMANENT_WORKS: PermanentWorkItem[] = [
+  {
+    slug: "su-kuyusu-calismalari",
+    title: "Hayrı Sevenler Su Kuyuları",
+    region: "Afrika & Asya Kurak Bölgeler",
+    statusText: "Bağışa Açık / Aktif",
+    statusTone: "green",
+    summary:
+      "Temiz içme suyuna erişmekte zorlanan köylere kalıcı su kuyuları açarak salgın hastalıkların önüne geçiyor, günlük yaşamı kolaylaştırıyoruz.",
+    detailNote: "İhtiyaç tespiti, sondaj, inşa ve fotoğraf/video bilgilendirme süreciyle yürütülür.",
+    temporaryImageUrl:
+      "https://insanhakder.org/wp-content/uploads/2025/05/BIR-KUYU-BIN-HAYAT-scaled-1.png",
+    imageAlt: "Su kuyusu kalıcı eser projesi saha fotoğrafı – İnsan Hak-Der",
+    donationCode: "SU KUYUSU",
+  },
+  {
+    slug: "okul-ve-medrese-imari",
+    title: "Aksa Külliyesi, Okul ve Medrese İmarı",
+    region: "Yurt Dışı Eğitim & İbadet Yapıları",
+    statusText: "Bağışa Açık / Aktif",
+    statusTone: "amber",
+    summary:
+      "Çocukların ve gençlerin güvenli bir çatı altında eğitim alabilmesi için kalıcı cami, külliye, okul ve medrese projelerini hayata geçiriyoruz.",
+    detailNote: "Yetimhane imarı ve yol-köprü altyapı çalışmalarıyla birlikte yürütülür.",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
+    imageAlt: "Aksa Cami Külliyesi ve medrese imarı çalışması – İnsan Hak-Der",
+    donationCode: "OKUL MEDRESE IMARI",
+  },
+];
+
+export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
+  {
+    id: "g-1",
+    title: "Su Kuyusu Saha Çalışması",
+    category: "Su Kuyusu",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png",
+    imageAlt: "Su kuyusu çalışmaları sahadan fotoğraf 1 – İnsan Hak-Der",
+  },
+  {
+    id: "g-2",
+    title: "Temiz Suya Erişim Sevinci",
+    category: "Kalıcı Eser",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6425-scaled-1.png",
+    imageAlt: "Su kuyusu çalışmaları sahadan fotoğraf 2 – İnsan Hak-Der",
+  },
+  {
+    id: "g-3",
+    title: "Gazze İnsani Yardım",
+    category: "Filistin & Gazze",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
+    imageAlt: "Filistin ve Gazze yardımları saha karesi – İnsan Hak-Der",
+  },
+  {
+    id: "g-4",
+    title: "Kurban Emanetleri Dağıtımı",
+    category: "Kurban",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/kurban1.png",
+    imageAlt: "Kurban çalışmaları sahadan kare – İnsan Hak-Der",
+  },
+];
+
+export const FEATURED_VIDEO: VideoShowcaseItem = {
+  id: "v-1",
+  title: "İnsan Hak-Der Saha Çalışmaları ve Faaliyetler",
+  subtitle: "Resmi YouTube kanalımızdaki saha kayıtlarını ve programları inceleyin.",
+  youtubeId: "",
+  channelUrl: "https://www.youtube.com/@insanhakder",
+  thumbnailUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
+};
+
+export const BLOG_PREVIEWS: BlogPreviewItem[] = [
+  {
+    slug: "gazze-icin-el-ele",
+    title: "Gazze İçin El Ele: Acil Yardım Seferberliğimiz Sürüyor",
+    category: "Saha Haberleri",
+    publishedDate: "26 Mayıs 2025",
+    excerpt:
+      "Kuşatma ve insani kriz altındaki Gazze halkına gıda, temiz su ve acil ihtiyaç desteği ulaştırmaya devam ediyoruz.",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin1-1000x500.png",
+    imageAlt: "Gazze İçin El Ele haber kapak görseli – İnsan Hak-Der",
+  },
+  {
+    slug: "endonezya-buyukelcisinden-ziyaret",
+    title: "Endonezya Büyükelçisinden Derneğimize İnsani Diplomasi Ziyareti",
+    category: "İnsani Diplomasi",
+    publishedDate: "26 Mayıs 2025",
+    excerpt:
+      "Uluslararası iş birliği, bölgesel yardım koordinasyonu ve mazlum coğrafyalara yönelik ortak projeler ele alındı.",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
+    imageAlt: "Endonezya Büyükelçisi ziyareti – İnsan Hak-Der",
+  },
+  {
+    slug: "stklardan-katliami-durdurun-cagrisi",
+    title: "STK'lardan Ortak İnsani Çağrı ve Medya Buluşmaları",
+    category: "Basında Biz",
+    publishedDate: "26 Mayıs 2025",
+    excerpt:
+      "Sivil toplum kuruluşlarıyla birlikte sivillerin korunması ve kesintisiz insani yardım koridorları için ortak basın açıklaması yapıldı.",
+    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
+    imageAlt: "STK ortak basın açıklaması – İnsan Hak-Der",
+  },
+];

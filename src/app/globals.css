@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-neutral: #f8f9fa;
+  --bg-warm-1: #faf9f6;
+  --bg-warm-2: #f5f3ee;
+  --bg-footer: #141a16;
+
+  --border-subtle: #e5e7eb;
+  --border-warm: #e2ded5;
+
+  --text-primary: #1a1d1f;
+  --text-secondary: #4a525a;
+  --text-muted: #5e666e;
+
+  --brand-green-cta: #246f32;
+  --brand-green-hover: #1e5b29;
+  --brand-green-active: #184920;
+  --brand-green-accent: #2e8b3e;
+  --brand-green-soft: #eaf5ec;
+  --brand-green-text: #1b5726;
+
+  --brand-red: #e01e26;
+  --brand-red-hover: #b8161d;
+  --brand-red-soft: #fdecee;
+  --brand-red-text: #9e141a;
+
+  --status-amber-bg: #fef3c7;
+  --status-amber-text: #8a4b08;
+  --status-done-bg: #e6f0ea;
+  --status-done-text: #244230;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-surface-neutral: var(--bg-neutral);
+  --color-surface-warm: var(--bg-warm-1);
+  --color-surface-warm-alt: var(--bg-warm-2);
+  --color-surface-footer: var(--bg-footer);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-warm: var(--border-warm);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-brand-green: var(--brand-green-cta);
+  --color-brand-green-hover: var(--brand-green-hover);
+  --color-brand-green-accent: var(--brand-green-accent);
+  --color-brand-green-soft: var(--brand-green-soft);
+  --color-brand-green-text: var(--brand-green-text);
+
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hover: var(--brand-red-hover);
+  --color-brand-red-soft: var(--brand-red-soft);
+  --color-brand-red-text: var(--brand-red-text);
+
+  --font-display: var(--font-lora), Georgia, Cambria, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-lora), Georgia, Cambria, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
