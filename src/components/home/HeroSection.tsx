@@ -9,8 +9,6 @@ import {
   ChevronRight,
   HeartHandshake,
   Landmark,
-  Pause,
-  Play,
 } from "lucide-react";
 import { HERO_DATA, HERO_SLIDES } from "@/data/homepage";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -19,7 +17,6 @@ const AUTO_ADVANCE_MS = 9500;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -27,14 +24,14 @@ export function HeroSection() {
   const activeSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0];
 
   useEffect(() => {
-    if (isPaused || isHovered || totalSlides <= 1) return;
+    if (isHovered || totalSlides <= 1) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalSlides);
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, isHovered, totalSlides]);
+  }, [isHovered, totalSlides]);
 
   function goToPrev() {
     setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
@@ -94,9 +91,18 @@ export function HeroSection() {
                     sizes="(max-width: 1380px) 100vw, 1380px"
                     priority={index === 0}
                     onError={() => handleImageError(slide.id)}
+                    style={
+                      isCurrent
+                        ? {
+                            animationPlayState: isHovered
+                              ? "paused"
+                              : "running",
+                          }
+                        : undefined
+                    }
                     className={`object-cover ${
                       slide.objectPositionClass ?? "object-center"
-                    }`}
+                    } ${isCurrent ? "hero-ken-burns" : ""}`}
                   />
                 ) : null}
 
@@ -105,24 +111,6 @@ export function HeroSection() {
               </div>
             );
           })}
-
-          {/* Top-Right Playback Toggle */}
-          <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={
-                isPaused ? "Slayt geçişini başlat" : "Slayt geçişini duraklat"
-              }
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 cursor-pointer"
-            >
-              {isPaused ? (
-                <Play className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
 
           {/* Left / Right Glass Navigation Arrows (Desktop) */}
           <button
@@ -270,8 +258,7 @@ export function HeroSection() {
                     key={`${slide.id}-${activeIndex}`}
                     aria-hidden="true"
                     style={{
-                      animationPlayState:
-                        isPaused || isHovered ? "paused" : "running",
+                      animationPlayState: isHovered ? "paused" : "running",
                     }}
                     className={`hero-tab-progress absolute right-0 bottom-0 left-0 h-[3px] ${
                       slide.badgeTone === "red"

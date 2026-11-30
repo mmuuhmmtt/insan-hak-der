@@ -95,6 +95,20 @@ body {
   animation: hero-tab-progress 9.5s linear forwards;
 }
 
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+
+.hero-ken-burns {
+  animation: hero-ken-burns 9.5s ease-out forwards;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
