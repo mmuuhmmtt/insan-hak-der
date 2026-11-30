@@ -65,7 +65,7 @@ export function SiteFooter() {
                   href="/hizmetlerimiz"
                   className="font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
                 >
-                  Tüm 19 Hizmet Alanı →
+                  Tüm Hizmet Alanları →
                 </Link>
               </li>
             </ul>

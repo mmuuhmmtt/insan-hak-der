@@ -206,7 +206,7 @@ export function SiteHeader() {
                         onClick={closeDesktopMenus}
                         className="text-sm font-semibold text-text-primary underline-offset-4 hover:underline"
                       >
-                        Tüm 19 Hizmeti Gör
+                        Tüm Hizmetleri Gör
                       </Link>
                       <Link
                         href="/bagis-yap?tur=filistin-ve-gazze-yardimlari"
@@ -340,7 +340,7 @@ export function SiteHeader() {
                 onClick={() => setMobileServicesOpen((p) => !p)}
                 className="flex min-h-[46px] w-full items-center justify-between rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral cursor-pointer"
               >
-                <span>HİZMETLERİMİZ (19)</span>
+                <span>HİZMETLERİMİZ</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${
                     mobileServicesOpen ? "rotate-180" : ""

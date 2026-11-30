@@ -9,7 +9,7 @@ export const HERO_DATA = {
   badge: "ACİL ÇAĞRI • FİLİSTİN VE GAZZE",
   title: "İnsani Onuru Koruyan Yardım, Umutla Büyüyen Yarınlar",
   subtitle:
-    "İnsan Hakları ve Hizmet Derneği olarak 19 alanda yurt içi ve yurt dışında acil yardım, kalıcı eser, eğitim ve insani diplomasi çalışmalarını şeffaf biçimde sürdürüyoruz.",
+    "İnsan Hakları ve Hizmet Derneği olarak yurt içi ve yurt dışında acil yardım, kalıcı eser, eğitim ve insani diplomasi çalışmalarını şeffaf biçimde sürdürüyoruz.",
   primaryCtaLabel: "Bağış Yap (IBAN)",
   primaryCtaHref: "/bagis-yap",
   secondaryCtaLabel: "Çalışmalarımızı İncele",
@@ -33,7 +33,7 @@ export const CORPORATE_SUMMARY = {
   milestones: [
     { value: "1993", label: "Gönüllü Çalışma Başlangıcı (Ankara)" },
     { value: "2006", label: "Resmi Dernek Kuruluşu" },
-    { value: "19 Alan", label: "Acil, Kalıcı Eser, Eğitim & Diplomasi" },
+    { value: "Çok Yönlü", label: "Acil, Kalıcı Eser, Eğitim & Diplomasi" },
   ],
 };
 

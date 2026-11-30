@@ -212,7 +212,7 @@ export function ServiceDetailTemplate({
                 href="/hizmetlerimiz"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-brand-green-text hover:underline underline-offset-4"
               >
-                <span>Tüm 19 Hizmet</span>
+                <span>Tüm Hizmetler</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

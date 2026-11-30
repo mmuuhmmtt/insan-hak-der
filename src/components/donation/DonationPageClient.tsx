@@ -206,7 +206,7 @@ export function DonationPageClient() {
                   )
                 )}
               </optgroup>
-              <optgroup label="19 Hizmet Alanımız">
+              <optgroup label="Hizmet Alanlarımız">
                 {PURPOSE_OPTIONS.filter((o) => o.group === "hizmet").map(
                   (opt) => (
                     <option key={opt.key} value={opt.key}>

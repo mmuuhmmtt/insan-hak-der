@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | İnsan Hak-Der",
   },
   description:
-    "İnsan Hakları ve Hizmet Derneği (İnsan Hak-Der); acil yardım, Filistin ve Gazze, su kuyusu, yetim hamiliği, yetimhane ve okul imarı başta olmak üzere 19 alanda insani yardım ve hak savunuculuğu yürütür.",
+    "İnsan Hakları ve Hizmet Derneği (İnsan Hak-Der); acil yardım, Filistin ve Gazze, su kuyusu, yetim hamiliği, yetimhane ve okul imarı başta olmak üzere birçok alanda insani yardım ve hak savunuculuğu yürütür.",
   openGraph: {
     type: "website",
     locale: "tr_TR",

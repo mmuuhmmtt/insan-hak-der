@@ -129,7 +129,7 @@ export default function YonetimKuruluPage() {
                 Kurumsal Yapımız ve Çalışmalarımız
               </h2>
               <p className="mt-1 text-sm text-text-secondary">
-                1993&apos;ten bugüne uzanan tarihçemizi ve 19 hizmet alanımızı
+                1993&apos;ten bugüne uzanan tarihçemizi ve tüm hizmet alanlarımızı
                 inceleyebilirsiniz.
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function YonetimKuruluPage() {
                 href="/hizmetlerimiz"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand-green px-5 text-sm font-semibold text-white hover:bg-brand-green-hover"
               >
-                <span>19 Hizmet Alanımız</span>
+                <span>Tüm Hizmet Alanlarımız</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

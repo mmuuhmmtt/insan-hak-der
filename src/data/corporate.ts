@@ -15,7 +15,7 @@ export interface BoardMember {
 
 export const CORPORATE_ABOUT = {
   title: "İnsan Hakları ve Hizmet Derneği Hakkında",
-  lead: "1993 yılında Ankara'da başlayan gönüllü yardım seferberliğinden 2006 yılındaki resmi dernek kuruluşuna ve bugünkü 19 hizmet alanımıza uzanan hak temelli insani hizmet yolculuğumuz.",
+  lead: "1993 yılında Ankara'da başlayan gönüllü yardım seferberliğinden 2006 yılındaki resmi dernek kuruluşuna ve bugünkü kapsamlı hizmet alanlarımıza uzanan hak temelli insani hizmet yolculuğumuz.",
   mission:
     "Savaş, afet, yoksulluk ve hak ihlallerinden etkilenen mazlum coğrafyalara ve ülkemizdeki ihtiyaç sahiplerine; insan onurunu koruyan, şeffaf, helal ve temiz kaynak ilkelerine bağlı acil yardım ve kalıcı eserler ulaştırmak.",
   vision:
@@ -52,9 +52,9 @@ export const CORPORATE_ABOUT = {
     },
     {
       year: "Günümüz",
-      title: "19 Alanda Kesintisiz Hizmet",
+      title: "Çok Yönlü Kesintisiz Hizmet",
       description:
-        "Acil yardımdan yetimhane ve medrese imarına, su kuyularından katarakt ameliyatlarına ve insani diplomasiye kadar 19 başlıkta faaliyetler sürmektedir.",
+        "Acil yardımdan yetimhane ve medrese imarına, su kuyularından katarakt ameliyatlarına ve insani diplomasiye kadar tüm hizmet başlıklarında faaliyetler sürmektedir.",
     },
   ] satisfies TimelineMilestone[],
 };

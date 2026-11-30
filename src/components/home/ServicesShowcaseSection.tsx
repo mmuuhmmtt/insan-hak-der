@@ -27,7 +27,7 @@ export function ServicesShowcaseSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
-              19 HİZMET ALANIMIZ
+              HİZMET ALANLARIMIZ
             </p>
             <h2 className="font-display mt-1.5 text-[26px] leading-tight font-semibold text-text-primary lg:text-[34px]">
               İhtiyaca Göre Şekillenen Modüler Yardım Çalışmalarımız

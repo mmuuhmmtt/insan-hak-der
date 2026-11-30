@@ -45,7 +45,7 @@ export function ServicesDirectoryClient() {
                 : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
             }`}
           >
-            Tümü ({SERVICE_CATEGORIES.length})
+            Tümü
           </button>
           {SERVICE_GROUPS.map((g) => (
             <button
@@ -95,7 +95,7 @@ export function ServicesDirectoryClient() {
             }}
             className="mt-4 inline-flex min-h-[42px] items-center rounded-lg bg-brand-green px-4 text-sm font-semibold text-white cursor-pointer"
           >
-            Tüm 19 Hizmeti Göster
+            Tüm Hizmetleri Göster
           </button>
         </div>
       ) : (
