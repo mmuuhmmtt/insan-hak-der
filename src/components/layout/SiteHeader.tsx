@@ -34,27 +34,27 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-8">
+        <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[96px] lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeDesktopMenus}
           className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-3.5"
         >
-          <div className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14 lg:h-[66px] lg:w-[66px]">
+          <div className="relative h-14 w-14 shrink-0 sm:h-16 sm:w-16 lg:h-[74px] lg:w-[74px] xl:h-[82px] xl:w-[82px]">
             <Image
               src={SITE_CONFIG.logoUrl}
-              alt="İnsan Hak-Der Logosu"
+              alt="İnsan Hak Der Logosu"
               fill
-              sizes="(max-width: 1024px) 56px, 66px"
+              sizes="(max-width: 1024px) 64px, 82px"
               className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
               priority
             />
           </div>
           <div className="leading-none">
-            <span className="font-display block text-lg font-bold tracking-tight sm:text-xl lg:text-[23px]">
+            <span className="font-display block text-lg font-bold tracking-tight sm:text-xl lg:text-[22px] xl:text-[25px]">
               <span className="text-brand-green">İNSAN </span>
-              <span className="text-brand-red">HAK-</span>
+              <span className="text-brand-red">HAK </span>
               <span className="text-text-primary">DER</span>
             </span>
             <span className="mt-1 hidden text-[11px] font-semibold tracking-wide text-text-secondary sm:block lg:text-[13px]">
