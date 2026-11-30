@@ -6,7 +6,7 @@ import { CORPORATE_ABOUT } from "@/data/corporate";
 import { CORPORATE_SUMMARY } from "@/data/homepage";
 import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
-import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
+import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -36,22 +36,15 @@ export default function HakkimizdaPage() {
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
-                <ResponsiveMedia
-                  src={CORPORATE_SUMMARY.imageUrl}
-                  alt={CORPORATE_SUMMARY.imageAlt}
-                  aspectClass="aspect-[4/3]"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  placeholderTitle="İnsan Hak-Der Tarihçesi"
-                  placeholderTone="green"
-                  iconKey="shield-heart"
-                  className="rounded-xl"
-                />
-              </div>
+            <div className="lg:col-span-6">
+              <CorporateVideoCard
+                src={CORPORATE_SUMMARY.videoUrl}
+                title={CORPORATE_SUMMARY.videoTitle}
+                durationLabel={CORPORATE_SUMMARY.videoDuration}
+              />
             </div>
 
-            <div className="space-y-4 lg:col-span-7">
+            <div className="space-y-4 lg:col-span-6">
               <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-5 py-3 shadow-2xs">
                 <Image
                   src={SITE_CONFIG.bannerLogoUrl}
