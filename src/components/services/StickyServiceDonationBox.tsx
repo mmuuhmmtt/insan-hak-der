@@ -13,12 +13,14 @@ import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 interface StickyServiceDonationBoxProps {
   serviceSlug: string;
   serviceTitle: string;
+  donationCode: string;
   accentTone: ServiceAccentTone;
 }
 
 export function StickyServiceDonationBox({
   serviceSlug,
   serviceTitle,
+  donationCode,
   accentTone,
 }: StickyServiceDonationBoxProps) {
   const [selectedBankId, setSelectedBankId] = useState(BANK_ACCOUNTS[0].id);
@@ -59,6 +61,26 @@ export function StickyServiceDonationBox({
         yapılamamaktadır. Bağışlarınızı EFT/havale veya iletişim yoluyla
         yapabilirsiniz.
       </p>
+
+      {/* Recommended Description Code */}
+      <div className="mt-5 rounded-xl border border-brand-green-accent/25 bg-brand-green-soft p-3.5">
+        <span className="block text-[11px] font-semibold uppercase tracking-wide text-brand-green-text">
+          Önerilen Havale / EFT Açıklaması
+        </span>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <span className="font-mono text-sm font-bold text-brand-green-text tabular-nums">
+            {donationCode}
+          </span>
+          <CopyActionButton
+            valueToCopy={donationCode}
+            defaultLabel="Kodu Kopyala"
+            copiedLabel="Kopyalandı"
+            announcementText={`${donationCode} açıklama kodu kopyalandı`}
+            variant="primary"
+            className="min-h-[36px] px-3 py-1 text-xs"
+          />
+        </div>
+      </div>
 
       {/* Bank Tabs */}
       <div className="mt-5">

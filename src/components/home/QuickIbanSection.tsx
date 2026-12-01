@@ -3,13 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Info, ShieldCheck } from "lucide-react";
-import { BANK_ACCOUNTS } from "@/data/bank-accounts";
+import {
+  BANK_ACCOUNTS,
+  DONATION_PURPOSE_OPTIONS,
+} from "@/data/bank-accounts";
 import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
 
 export function QuickIbanSection() {
+  const [selectedPurposeKey, setSelectedPurposeKey] = useState(
+    "filistin-ve-gazze-yardimlari"
+  );
   const [selectedCurrencies, setSelectedCurrencies] = useState<
     Record<string, CurrencyCode>
   >({
@@ -17,6 +23,10 @@ export function QuickIbanSection() {
     "albaraka-turk": "TRY",
     "kuveyt-turk": "TRY",
   });
+
+  const activePurpose =
+    DONATION_PURPOSE_OPTIONS.find((p) => p.key === selectedPurposeKey) ??
+    DONATION_PURPOSE_OPTIONS[0];
 
   function handleCurrencyChange(bankId: string, currency: CurrencyCode) {
     setSelectedCurrencies((prev) => ({ ...prev, [bankId]: currency }));
@@ -39,7 +49,8 @@ export function QuickIbanSection() {
             <p className="mt-2.5 text-base leading-relaxed text-text-secondary">
               Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
               yapılamamaktadır. Bağışlarınızı resmi katılım bankası
-              hesaplarımıza EFT/havale veya iletişim yoluyla yapabilirsiniz.
+              hesaplarımıza EFT/havale (açıklama koduyla) veya iletişim yoluyla
+              yapabilirsiniz.
             </p>
           </div>
 
@@ -57,8 +68,8 @@ export function QuickIbanSection() {
           {[
             {
               step: "1",
-              title: "Katılım Bankasını Seçin",
-              desc: "Vakıf Katılım, Albaraka Türk veya Kuveyt Türk hesaplarından birini seçin.",
+              title: "Bağış Türünü Seçin",
+              desc: "Açıklama kodunun otomatik hazırlanması için niyetinizi belirleyin.",
             },
             {
               step: "2",
@@ -67,8 +78,8 @@ export function QuickIbanSection() {
             },
             {
               step: "3",
-              title: "EFT / Havale ile Gönderin",
-              desc: "Banka uygulamanızdan gönderin ya da elden bağış için bize ulaşın.",
+              title: "Açıklamayı Ekleyip Gönderin",
+              desc: "Banka uygulamanızın açıklama alanına kopyaladığınız kodu yapıştırın.",
             },
           ].map((item) => (
             <div
@@ -88,6 +99,65 @@ export function QuickIbanSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Interactive Description Code Generator */}
+        <div className="mt-6 rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6">
+          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <label
+                htmlFor="quick-donation-purpose"
+                className="block text-sm font-semibold text-text-primary"
+              >
+                Bağış Türü / Hizmet Seçimi
+              </label>
+              <select
+                id="quick-donation-purpose"
+                value={selectedPurposeKey}
+                onChange={(e) => setSelectedPurposeKey(e.target.value)}
+                className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
+              >
+                <optgroup label="Genel Bağış Türleri">
+                  {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
+                    (opt) => (
+                      <option key={opt.key} value={opt.key}>
+                        {opt.label}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+                <optgroup label="Hizmet Alanlarımız">
+                  {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "hizmet").map(
+                    (opt) => (
+                      <option key={opt.key} value={opt.key}>
+                        {opt.label}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+              </select>
+            </div>
+
+            <div className="lg:col-span-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                Havale / EFT Açıklama Kodu
+              </p>
+              <div className="mt-1.5 flex min-h-[46px] items-center rounded-lg border border-brand-green-accent/30 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
+                {activePurpose.code}
+              </div>
+            </div>
+
+            <div className="lg:col-span-3">
+              <CopyActionButton
+                valueToCopy={activePurpose.code}
+                defaultLabel="Açıklamayı Kopyala"
+                copiedLabel="Kod Kopyalandı"
+                announcementText={`${activePurpose.code} açıklama kodu kopyalandı`}
+                variant="primary"
+                className="w-full min-h-[46px]"
+              />
+            </div>
+          </div>
         </div>
 
         {/* 3 Real Participation Banks */}

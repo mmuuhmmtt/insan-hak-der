@@ -33,6 +33,7 @@ export interface ServiceCategory {
   groupId: ServiceGroupId;
   groupLabel: string;
   shortSummary: string;
+  donationCode: string;
   statusLabel: string;
   accentTone: ServiceAccentTone;
   iconKey: ServiceIconKey;
