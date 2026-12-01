@@ -111,7 +111,7 @@ body {
 
 @media (min-width: 1024px) {
   .hero-showcase-frame {
-    height: clamp(380px, calc(100svh - 195px), 590px);
+    height: clamp(360px, calc(100svh - 225px), 540px);
   }
 }
 

@@ -55,7 +55,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Framed Rounded Showcase Slider */}
         <div
-          className="hero-showcase-frame relative min-h-[380px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg sm:min-h-[420px] sm:rounded-3xl lg:min-h-0"
+          className="hero-showcase-frame relative min-h-[350px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -131,7 +131,7 @@ export function HeroSection() {
           </button>
 
           {/* Dynamic Foreground Overlay Content */}
-          <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-end px-5 pt-6 pb-11 sm:min-h-[420px] sm:px-10 sm:py-10 lg:min-h-0 lg:justify-center lg:px-20 lg:py-8">
+          <div className="relative z-10 flex h-full min-h-[350px] flex-col justify-end px-5 pt-6 pb-11 sm:min-h-[380px] sm:px-10 sm:py-8 lg:min-h-0 lg:justify-center lg:px-20 lg:py-5">
             <div className="max-w-xl">
               {/* Glass Category Pill */}
               <span
@@ -149,7 +149,7 @@ export function HeroSection() {
               </span>
 
               {/* Counter + Overline */}
-              <div className="mt-3 flex items-center gap-3 text-xs font-bold tracking-wider uppercase">
+              <div className="mt-2.5 flex items-center gap-3 text-xs font-bold tracking-wider uppercase">
                 <span className="text-emerald-300 tabular-nums">
                   {formattedIndex} / {formattedTotal}
                 </span>
@@ -160,7 +160,7 @@ export function HeroSection() {
               </div>
 
               {/* Headline with Two-Tone Highlight */}
-              <h1 className="font-display mt-2.5 text-[26px] leading-[1.12] font-bold tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px] xl:text-[44px]">
+              <h1 className="font-display mt-2 text-[25px] leading-[1.12] font-bold tracking-[-0.02em] text-white sm:text-[32px] lg:text-[36px] xl:text-[42px]">
                 {activeSlide.titleLead}{" "}
                 <span className="text-emerald-300">
                   {activeSlide.titleHighlight}
@@ -168,13 +168,13 @@ export function HeroSection() {
               </h1>
 
               {/* Subtitle */}
-              <p className="mt-2.5 max-w-[50ch] text-sm leading-relaxed text-white/85 sm:text-[15px] lg:text-base">
+              <p className="mt-2 max-w-[50ch] text-sm leading-relaxed text-white/85 sm:text-[15px] lg:text-base">
                 {activeSlide.subtitle}
               </p>
 
               {/* Optional Pricing Tiers (e.g. Gazze Yetimleri / Dünya Yetimleri) */}
               {activeSlide.pricingTiers && activeSlide.pricingTiers.length > 0 ? (
-                <div className="mt-3.5 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="mt-3 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
                   {activeSlide.pricingTiers.map((tier) => (
                     <div
                       key={tier.label}
@@ -192,7 +192,7 @@ export function HeroSection() {
               ) : null}
 
               {/* Action Buttons */}
-              <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
                   href={activeSlide.primaryCtaHref}
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:px-6 sm:text-base"
