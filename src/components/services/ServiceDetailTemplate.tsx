@@ -88,7 +88,6 @@ export function ServiceDetailTemplate({
                 <StickyServiceDonationBox
                   serviceSlug={service.slug}
                   serviceTitle={service.title}
-                  donationCode={service.donationCode}
                   accentTone={service.accentTone}
                 />
               </div>
@@ -191,7 +190,6 @@ export function ServiceDetailTemplate({
                 <StickyServiceDonationBox
                   serviceSlug={service.slug}
                   serviceTitle={service.title}
-                  donationCode={service.donationCode}
                   accentTone={service.accentTone}
                 />
               </div>

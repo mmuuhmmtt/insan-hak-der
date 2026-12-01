@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   HeartHandshake,
-  Landmark,
 } from "lucide-react";
 import { HERO_DATA, HERO_SLIDES } from "@/data/homepage";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -173,19 +172,24 @@ export function HeroSection() {
                 {activeSlide.subtitle}
               </p>
 
-              {/* IBAN Description Code Pill */}
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs text-white/90 backdrop-blur-sm sm:text-sm">
-                <Landmark
-                  className="h-3.5 w-3.5 shrink-0 text-emerald-300"
-                  aria-hidden="true"
-                />
-                <span>
-                  EFT / Havale Açıklama Kodu:{" "}
-                  <strong className="font-mono font-bold text-white tabular-nums">
-                    {activeSlide.donationCode}
-                  </strong>
-                </span>
-              </div>
+              {/* Optional Pricing Tiers (e.g. Gazze Yetimleri / Dünya Yetimleri) */}
+              {activeSlide.pricingTiers && activeSlide.pricingTiers.length > 0 ? (
+                <div className="mt-5 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
+                  {activeSlide.pricingTiers.map((tier) => (
+                    <div
+                      key={tier.label}
+                      className="rounded-xl border border-white/25 bg-white/12 px-3.5 py-2.5 backdrop-blur-md"
+                    >
+                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-emerald-300">
+                        {tier.label}
+                      </span>
+                      <span className="font-display mt-0.5 block text-sm font-bold text-white sm:text-base tabular-nums">
+                        {tier.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
 
               {/* Action Buttons */}
               <div className="mt-6 flex flex-wrap items-center gap-3">

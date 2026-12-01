@@ -1,58 +1,20 @@
 "use client";
 
-import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertCircle,
-  CheckCircle2,
+  ArrowRight,
   HandCoins,
   Landmark,
   ShieldCheck,
 } from "lucide-react";
-import {
-  BANK_ACCOUNTS,
-  DONATION_POLICY_NOTE,
-  GENERAL_DONATION_CODES,
-} from "@/data/bank-accounts";
+import { BANK_ACCOUNTS, DONATION_POLICY_NOTE } from "@/data/bank-accounts";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
-
-interface PurposeOption {
-  key: string;
-  label: string;
-  code: string;
-  group: "genel" | "hizmet";
-}
-
-const PURPOSE_OPTIONS: PurposeOption[] = [
-  ...GENERAL_DONATION_CODES.map((g) => ({
-    key: g.code,
-    label: g.label,
-    code: g.code,
-    group: "genel" as const,
-  })),
-  ...SERVICE_CATEGORIES.map((s) => ({
-    key: s.slug,
-    label: s.title,
-    code: s.donationCode,
-    group: "hizmet" as const,
-  })),
-];
-
-const QUICK_PICKS = [
-  "GENEL BAGIS",
-  "ZEKAT",
-  "FITRE",
-  "SADAKA",
-  "filistin-ve-gazze-yardimlari",
-  "su-kuyusu-calismalari",
-  "yetim-hamiligi",
-  "kurban-calismalari",
-];
 
 const CURRENCY_LABELS: Record<CurrencyCode, string> = {
   TRY: "TL",
@@ -60,38 +22,15 @@ const CURRENCY_LABELS: Record<CurrencyCode, string> = {
   EUR: "Euro (EUR)",
 };
 
-function resolveInitialPurpose(turParam: string | null): string {
-  if (!turParam) return "GENEL BAGIS";
-  const normalized = turParam.trim().toLowerCase();
-  const byKey = PURPOSE_OPTIONS.find(
-    (opt) =>
-      opt.key.toLowerCase() === normalized ||
-      opt.code.toLowerCase() === normalized
-  );
-  return byKey ? byKey.key : "GENEL BAGIS";
-}
-
 export function DonationPageClient() {
   const searchParams = useSearchParams();
   const turParam = searchParams.get("tur");
 
-  const [selectionOverride, setSelectionOverride] = useState<{
-    turParam: string | null;
-    key: string;
-  } | null>(null);
-
-  const selectedPurposeKey =
-    selectionOverride && selectionOverride.turParam === turParam
-      ? selectionOverride.key
-      : resolveInitialPurpose(turParam);
-
-  function setSelectedPurposeKey(key: string) {
-    setSelectionOverride({ turParam, key });
-  }
-
-  const activePurpose =
-    PURPOSE_OPTIONS.find((item) => item.key === selectedPurposeKey) ??
-    PURPOSE_OPTIONS[0];
+  const selectedService = turParam
+    ? SERVICE_CATEGORIES.find(
+        (service) => service.slug.toLowerCase() === turParam.trim().toLowerCase()
+      ) ?? null
+    : null;
 
   return (
     <div className="space-y-8">
@@ -134,124 +73,35 @@ export function DonationPageClient() {
         </div>
       </div>
 
-      {/* Step 1: Purpose & Description Code */}
-      <section
-        aria-labelledby="bagis-turu-baslik"
-        className="rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-7"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Optional Selected Campaign Context */}
+      {selectedService ? (
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-brand-green-accent/30 bg-brand-green-soft/60 px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-green-text">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              1. Adım • Açıklama Kodu Oluşturun
-            </span>
-            <h2
-              id="bagis-turu-baslik"
-              className="font-display mt-1 text-xl font-semibold text-text-primary sm:text-2xl"
-            >
-              Bağış Türünü Seçin ve Açıklama Kodunu Kopyalayın
-            </h2>
-          </div>
-          {turParam && activePurpose.key !== "GENEL BAGIS" ? (
-            <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-semibold text-brand-green-text">
-              Seçili: {activePurpose.label}
-            </span>
-          ) : null}
-        </div>
-
-        {/* Quick Picks */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {QUICK_PICKS.map((pickKey) => {
-            const opt = PURPOSE_OPTIONS.find((o) => o.key === pickKey);
-            if (!opt) return null;
-            const isSelected = activePurpose.key === opt.key;
-            return (
-              <button
-                key={opt.key}
-                type="button"
-                onClick={() => setSelectedPurposeKey(opt.key)}
-                className={`min-h-[38px] rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
-                  isSelected
-                    ? "bg-brand-green text-white"
-                    : "border border-border-subtle bg-surface-neutral text-text-secondary hover:border-border-warm hover:text-text-primary"
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Selector + Code Output */}
-        <div className="mt-5 grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <label
-              htmlFor="donation-page-purpose"
-              className="block text-sm font-semibold text-text-primary"
-            >
-              Tüm Bağış Türleri ve Hizmet Alanları
-            </label>
-            <select
-              id="donation-page-purpose"
-              value={activePurpose.key}
-              onChange={(e) => setSelectedPurposeKey(e.target.value)}
-              className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
-            >
-              <optgroup label="Genel Bağış Türleri">
-                {PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
-                  (opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  )
-                )}
-              </optgroup>
-              <optgroup label="Hizmet Alanlarımız">
-                {PURPOSE_OPTIONS.filter((o) => o.group === "hizmet").map(
-                  (opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  )
-                )}
-              </optgroup>
-            </select>
-          </div>
-
-          <div className="lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-              EFT / Havale Açıklama Kodu
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
+              SEÇİLİ BAĞIŞ ALANI
             </p>
-            <div className="mt-1.5 flex min-h-[46px] items-center rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
-              {activePurpose.code}
-            </div>
+            <p className="font-display mt-0.5 text-lg font-semibold text-text-primary">
+              {selectedService.title}
+            </p>
+            <p className="mt-0.5 text-xs text-text-secondary sm:text-sm">
+              {selectedService.shortSummary}
+            </p>
           </div>
-
-          <div className="lg:col-span-3">
-            <CopyActionButton
-              valueToCopy={activePurpose.code}
-              defaultLabel="Açıklamayı Kopyala"
-              copiedLabel="Kod Kopyalandı"
-              announcementText={`${activePurpose.code} açıklama kodu panoya kopyalandı`}
-              variant="primary"
-              className="min-h-[46px] w-full"
-            />
-          </div>
+          <Link
+            href={`/hizmetlerimiz/${selectedService.slug}`}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-brand-green-accent/35 bg-white px-4 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green hover:text-white sm:text-sm"
+          >
+            <span>Çalışma Detayına Dön</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
+      ) : null}
 
-        <p className="mt-3 text-xs leading-relaxed text-text-secondary sm:text-sm">
-          İpucu: Banka açıklama alanına{" "}
-          <strong className="text-text-primary">{activePurpose.code}</strong>{" "}
-          kodunun yanına ad-soyad ve telefon numaranızı eklemeniz, bağış teyidi
-          ve bilgilendirme dönüşleri için kolaylık sağlar.
-        </p>
-      </section>
-
-      {/* Step 2: Official Bank Accounts */}
+      {/* Official Bank Accounts */}
       <section id="hesap-numaralari" className="scroll-mt-24">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
-            2. ADIM • RESMİ KATILIM BANKASI HESAPLARIMIZ
+            RESMİ KATILIM BANKASI HESAPLARIMIZ
           </p>
           <h2 className="font-display mt-1.5 text-[28px] font-bold text-text-primary sm:text-[34px]">
             Hesap Numaraları
@@ -275,7 +125,6 @@ export function DonationPageClient() {
                 ? `TL IBAN: ${normalizeIban(primaryTryIban)}`
                 : "",
               bank.swiftCode ? `SWIFT: ${bank.swiftCode}` : "",
-              `Açıklama: ${activePurpose.code}`,
             ]
               .filter(Boolean)
               .join("\n");
@@ -326,7 +175,7 @@ export function DonationPageClient() {
                       className="rounded-xl border border-border-subtle bg-surface-warm p-3"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-brand-green-text border border-border-warm">
+                        <span className="inline-flex items-center rounded-md border border-border-warm bg-white px-2 py-0.5 text-[11px] font-bold text-brand-green-text">
                           {CURRENCY_LABELS[currency]}
                         </span>
                         <CopyActionButton
@@ -368,9 +217,9 @@ export function DonationPageClient() {
                 <div className="mt-auto pt-4">
                   <CopyActionButton
                     valueToCopy={fullShareSummary}
-                    defaultLabel="Tüm Bilgileri Kopyala"
+                    defaultLabel="Hesap Bilgilerini Kopyala"
                     copiedLabel="Bilgiler Kopyalandı"
-                    announcementText={`${bank.shortName} hesap ve açıklama özeti panoya kopyalandı`}
+                    announcementText={`${bank.shortName} hesap bilgileri panoya kopyalandı`}
                     variant="primary"
                     className="w-full"
                   />

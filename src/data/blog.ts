@@ -42,7 +42,7 @@ export const BLOG_POSTS: BlogPost[] = [
     paragraphs: [
       "Saldırılardan etkilenen Gazze halkına acil insani yardım ulaştırmak amacıyla İçişleri Bakanlığı, AFAD ve sivil toplum kuruluşlarının iş birliğiyle başlatılan 'Gazze İçin El Ele' kampanyasını gerçekleştirmek üzere Ankara'da bir araya geldik.",
       "İnsan Hakları ve Hizmet Derneği (İnsan Hak-Der) olarak 7 Ekim'den bu yana mazlum Filistin ve Gazze halkının temel gıda, temiz su, tıbbi malzeme ve barınma ihtiyaçlarının karşılanması için tüm imkânlarımızla sahadayız.",
-      "Bağışçılarımız resmi katılım bankası IBAN hesaplarımıza açıklama alanına FILISTIN GAZZE yazarak doğrudan desteklerini ulaştırabilmektedir.",
+      "Bağışçılarımız resmi katılım bankası IBAN hesaplarımıza EFT/havale yoluyla doğrudan desteklerini ulaştırabilmektedir.",
     ],
     relatedServiceSlug: "filistin-ve-gazze-yardimlari",
     relatedServiceTitle: "Filistin ve Gazze Yardımları",

@@ -386,7 +386,7 @@ export function ContactPageClient() {
                 inquiryType === "gonullu"
                   ? "Bulunduğunuz il/ilçe, müsaitlik durumunuz ve destek olmak istediğiniz alanı kısaca paylaşabilirsiniz..."
                   : inquiryType === "bagis-teyit"
-                  ? "Bağış tarihi, banka adı, gönderici adı ve açıklama kodunu paylaşabilirsiniz..."
+                  ? "Bağış tarihi, banka adı ve gönderici adını paylaşabilirsiniz..."
                   : "Sorunuzu veya talebinizi kısaca yazabilirsiniz..."
               }
               aria-invalid={Boolean(errors.message)}

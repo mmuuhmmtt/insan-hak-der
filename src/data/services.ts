@@ -41,7 +41,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
       "Afet, savaş ve insani kriz bölgelerine hızlı gıda, barınma ve temel ihtiyaç desteği ulaştırıyoruz.",
-    donationCode: "ACIL YARDIM",
     statusLabel: "Acil Destek Gerekiyor",
     accentTone: "red",
     iconKey: "siren",
@@ -56,7 +55,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
       "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve tıbbi yardım ulaştırıyoruz.",
-    donationCode: "FILISTIN GAZZE",
     statusLabel: "Acil Destek Gerekiyor",
     accentTone: "red",
     iconKey: "heart-handshake",
@@ -71,7 +69,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
       "Yerinden edilmiş mülteci ailelerin barınma, gıda, kışlık giysi ve temel yaşam ihtiyaçlarını destekliyoruz.",
-    donationCode: "MULTECI YARDIMI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "globe",
@@ -86,7 +83,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
       "İftar sofraları, kumanya dağıtımları, zekât ve fitre emanetleriyle Ramazan bereketini paylaşıyoruz.",
-    donationCode: "RAMAZAN",
     statusLabel: "Dönemsel Kampanya",
     accentTone: "green",
     iconKey: "moon",
@@ -100,7 +96,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
       "Vacip, adak, akika ve şükür kurbanı emanetlerinizi ihtiyaç sahibi ailelerin sofralarına ulaştırıyoruz.",
-    donationCode: "KURBAN",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "sparkles",
@@ -117,7 +112,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
       "Temiz içme suyuna erişemeyen kurak bölgelerde kalıcı su kuyuları açarak hayatlara umut oluyoruz.",
-    donationCode: "SU KUYUSU",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "droplet",
@@ -132,7 +126,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
       "Yetim çocuklarımızın güvenli bir yuva, barınma ve eğitim ortamına kavuşması için yetimhaneler inşa ediyoruz.",
-    donationCode: "YETIMHANE IMARI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "home",
@@ -146,7 +139,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
       "Eğitim imkânlarından mahrum bölgelerde kalıcı okul ve medrese yapıları inşa ederek nesilleri destekliyoruz.",
-    donationCode: "OKUL MEDRESE IMARI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "graduation-cap",
@@ -161,7 +153,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
       "Ulaşım engeli nedeniyle okul, sağlık ve gıdaya erişemeyen bölgelerde yol ve köprü imarı gerçekleştiriyoruz.",
-    donationCode: "YOL KOPRU IMARI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "route",
@@ -175,7 +166,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
       "İhtiyaç sahibi ailelere süt keçisi dağıtarak sürdürülebilir gıda ve kendi ayakları üzerinde durabilecek geçim kaynağı sunuyoruz.",
-    donationCode: "KECI PROJESI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "sprout",
@@ -191,7 +181,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "Yetim evlatlarımızın eğitim, beslenme, giyim ve sağlık ihtiyaçlarını düzenli hami desteğiyle karşılıyoruz.",
-    donationCode: "YETIM HAMILIGI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "shield-heart",
@@ -206,7 +195,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "Öğrencilere burs, kırtasiye seti, okul malzemesi ve eğitim materyali desteği sağlıyoruz.",
-    donationCode: "EGITIM YARDIMI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "book-open",
@@ -220,7 +208,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "Temel sağlık hizmetlerine erişemeyen bölgelerde tıbbi destek, ilaç ve sağlık taraması faaliyetleri yürütüyoruz.",
-    donationCode: "SAGLIK CALISMALARI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "stethoscope",
@@ -234,7 +221,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "İmkânsızlıklar nedeniyle görme yetisini kaybetme riski taşıyan hastaların katarakt ameliyatlarını üstleniyoruz.",
-    donationCode: "KATARAKT",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "eye",
@@ -248,7 +234,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "Medrese, cami ve eğitim merkezlerindeki talebelere ve ailelere Kur'an-ı Kerim hediye ediyoruz.",
-    donationCode: "KURAN DAGITIMI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "book-marked",
@@ -262,7 +247,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Eğitim, Sağlık & Kültür",
     shortSummary:
       "İnsan hakları bilinci, dayanışma, seminerler ve toplumsal farkındalık etkinlikleri düzenliyoruz.",
-    donationCode: "KULTUREL FAALIYET",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "palette",
@@ -278,7 +262,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Diplomasi & Bölgesel",
     shortSummary:
       "Kriz bölgelerinde sivillerin korunması ve insani yardım koridorlarının açılması için sivil diplomasi çalışmaları yürütüyoruz.",
-    donationCode: "INSANI DIPLOMASI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "scale",
@@ -293,7 +276,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Diplomasi & Bölgesel",
     shortSummary:
       "Ülkemiz genelindeki ihtiyaç sahibi ailelere gıda, eğitim, sosyal destek ve acil durum yardımları ulaştırıyoruz.",
-    donationCode: "YURTICI CALISMALAR",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "map-pin",
@@ -307,7 +289,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupLabel: "Diplomasi & Bölgesel",
     shortSummary:
       "Kriz, yoksulluk ve afetlerden etkilenen coğrafyalarda uluslararası yardım ve kalıcı eser projeleri yürütüyoruz.",
-    donationCode: "YURTDISI CALISMALAR",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "plane",

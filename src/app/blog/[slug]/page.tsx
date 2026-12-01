@@ -120,8 +120,8 @@ export default async function BlogDetayPage({
             {post.relatedServiceTitle} Çalışmalarımıza Katkı Sağlayın
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-            Resmi katılım bankası IBAN hesaplarımız ve açıklama koduyla bu alandaki
-            faaliyetlerimize doğrudan destek olabilirsiniz.
+            Resmi katılım bankası IBAN hesaplarımız üzerinden veya iletişim
+            yolumuzla bu alandaki faaliyetlerimize doğrudan destek olabilirsiniz.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

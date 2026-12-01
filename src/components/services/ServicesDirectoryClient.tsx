@@ -150,7 +150,7 @@ export function ServicesDirectoryClient() {
                       href={`/bagis-yap?tur=${service.slug}`}
                       className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-border-subtle px-3.5 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-neutral"
                     >
-                      IBAN Kodu
+                      Bağış Yap
                     </Link>
                   </div>
                 </div>

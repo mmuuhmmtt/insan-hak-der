@@ -74,7 +74,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Acil Fon ve Tedarik",
-        description: "ACIL YARDIM koduyla gelen bağışlar hızla temel yaşam malzemelerine dönüştürülür.",
+        description: "Ulaştırılan destekler hızla temel yaşam malzemelerine dönüştürülür.",
       },
       {
         step: "03",
@@ -101,9 +101,9 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     faqs: [
       {
-        question: "Acil yardım bağışı yaparken açıklamaya ne yazmalıyım?",
+        question: "Acil yardım bağışını nasıl ulaştırabilirim?",
         answer:
-          "Havale veya EFT açıklama alanına ACIL YARDIM yazmanız yeterlidir. İsterseniz ad-soyad ve telefon bilginizi ekleyebilirsiniz.",
+          "Resmi katılım bankası IBAN hesaplarımıza EFT/havale yoluyla veya merkezimizle iletişime geçerek elden destek ulaştırabilirsiniz.",
       },
       {
         question: "Acil yardımlar hangi bölgelere ulaştırılıyor?",
@@ -157,7 +157,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Emanetlerin Hızlı Aktarımı",
-        description: "FILISTIN GAZZE açıklamalı bağışlar öncelikli olarak kriz fonuna aktarılır.",
+        description: "Ulaştırılan bağışlar öncelikli olarak acil insani yardım fonuna aktarılır.",
       },
       {
         step: "03",
@@ -184,14 +184,14 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     faqs: [
       {
-        question: "Gazze bağışım için hangi IBAN ve açıklamayı kullanmalıyım?",
+        question: "Gazze bağışım için hangi IBAN hesaplarını kullanabilirim?",
         answer:
-          "Vakıf Katılım, Albaraka Türk veya Kuveyt Türk hesaplarımızdan herhangi birine açıklama kısmına FILISTIN GAZZE yazarak gönderim yapabilirsiniz.",
+          "Vakıf Katılım, Albaraka Türk veya Kuveyt Türk hesaplarımızdan herhangi birine EFT/havale ile gönderim yapabilir, teyit veya özel niyet için 0 312 231 45 45'ten bize ulaşabilirsiniz.",
       },
       {
         question: "Zekât ve fitrelerimi Filistin yardımlarına yönlendirebilir miyim?",
         answer:
-          "Evet. Açıklama alanına ZEKAT - FILISTIN GAZZE yazarak şartlı bağış niyetinizi belirtebilirsiniz.",
+          "Evet. Şartlı bağış niyetinizi belirtmek ve bilgi paylaşmak için EFT/havale sonrası telefon veya iletişim sayfamızdan bize ulaşabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -235,7 +235,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "01",
         title: "Vekalet ve Bağış",
-        description: "KURBAN açıklamasıyla ve telefon bilginizle resmi IBAN'a gönderim yapılır.",
+        description: "Resmi IBAN hesaplarımıza gönderim yapılır ve iletişim hattımızdan vekalet kaydı alınır.",
       },
       {
         step: "02",
@@ -274,7 +274,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Adak veya akika kurbanı için yıl içinde bağış yapabilir miyim?",
         answer:
-          "Evet. Açıklama kısmına ADAK KURBAN veya AKIKA KURBAN ile birlikte telefon numaranızı yazmanız yeterlidir.",
+          "Evet. Resmi IBAN hesaplarımıza bağışınızı iletip 0 312 231 45 45 numaralı telefonumuzdan vekalet ve iletişim bilgilerinizi paylaşmanız yeterlidir.",
       },
     ],
     relatedSlugs: [
@@ -318,7 +318,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "01",
         title: "Niyet ve Emanet Teslimi",
-        description: "RAMAZAN, ZEKAT veya FITRE koduyla resmi hesaplarımıza bağış ulaştırılır.",
+        description: "Resmi katılım bankası hesaplarımıza EFT/havale veya iletişim yoluyla bağış ulaştırılır.",
       },
       {
         step: "02",
@@ -352,7 +352,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Zekât ve fitre bağışları diğer fonlarla karışıyor mu?",
         answer:
-          "Hayır. Açıklamaya ZEKAT veya FITRE yazılan bağışlar ayrı takip edilerek yalnızca doğrudan ihtiyaç sahiplerine ulaştırılır.",
+          "Hayır. Zekât ve fitre emanetleri ayrı takip edilerek yalnızca doğrudan ihtiyaç sahiplerine ulaştırılır; niyet bildirimi için bizimle iletişime geçebilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -396,7 +396,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "01",
         title: "Niyet ve Görüşme",
-        description: "Bireysel veya hisseli kuyu açtırmak için SU KUYUSU koduyla bağış yapılır ve isim bilgisi iletilir.",
+        description: "Bireysel veya hisseli kuyu açtırmak için resmi IBAN hesaplarımıza bağış yapılır ve derneğimizle iletişime geçilerek isim bilgisi iletilir.",
       },
       {
         step: "02",
@@ -440,7 +440,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Hisseli su kuyusuna destek olabilir miyim?",
         answer:
-          "Evet. Bireysel kuyu açtırmanın yanı sıra SU KUYUSU açıklamasıyla dilediğiniz tutarda hisseli katkı sunabilirsiniz.",
+          "Evet. Bireysel kuyu açtırmanın yanı sıra resmi IBAN hesaplarımız üzerinden veya elden dilediğiniz tutarda hisseli katkı sunabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -484,7 +484,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "01",
         title: "Hamilik Niyeti ve Başvuru",
-        description: "YETIM HAMILIGI koduyla ilk desteğinizi iletir veya derneğimizle görüşerek aylık hami kaydı oluşturursunuz.",
+        description: "Resmi IBAN hesaplarımıza ilk desteğinizi iletir veya derneğimizle görüşerek aylık hami kaydı oluşturursunuz.",
       },
       {
         step: "02",
@@ -518,7 +518,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Yetim hamiliği için tek seferlik de destek verebilir miyim?",
         answer:
-          "Evet. Düzenli hami olabileceğiniz gibi YETIM HAMILIGI açıklamasıyla dilediğiniz zaman tek seferlik destek de ulaştırabilirsiniz.",
+          "Evet. Düzenli hami olabileceğiniz gibi dilediğiniz zaman tek seferlik destek de ulaştırabilirsiniz.",
       },
       {
         question: "Düzenli aylık ödeme talimatını nasıl verebilirim?",
@@ -669,7 +669,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Öğrenci bursu için zekât verilebilir mi?",
         answer:
-          "İhtiyaç sahibi öğrencilere eğitim ve yaşam desteği olarak şartlarına uygun biçimde yönlendirme yapılabilmektedir; açıklama alanına EGITIM - ZEKAT yazabilirsiniz.",
+          "İhtiyaç sahibi öğrencilere eğitim ve yaşam desteği olarak şartlarına uygun biçimde yönlendirme yapılabilmektedir; niyetinizi paylaşmak için bizimle iletişime geçebilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -718,7 +718,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Güvenilir Tedarik",
-        description: "SAGLIK CALISMALARI fonuyla ilaç ve medikal ekipman temin edilir.",
+        description: "Ulaştırılan sağlık destekleriyle ilaç ve medikal ekipman temin edilir.",
       },
       {
         step: "03",
@@ -735,9 +735,9 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     faqs: [
       {
-        question: "Sağlık çalışmalarına hangi açıklamayla bağış yapabilirim?",
+        question: "Sağlık çalışmalarına nasıl bağış yapabilirim?",
         answer:
-          "IBAN transferinizde açıklama kısmına SAGLIK CALISMALARI yazmanız yeterlidir.",
+          "Resmi katılım bankası IBAN hesaplarımıza EFT/havale yoluyla veya merkezimizle iletişime geçerek destek olabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -927,7 +927,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Temel ve Yapı İnşası",
-        description: "YETIMHANE IMARI koduyla toplanan desteklerle inşaat aşamalı ilerler.",
+        description: "Toplanan desteklerle inşaat aşamalı olarak ilerler.",
       },
       {
         step: "03",
@@ -951,7 +951,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Yetimhane imarı için dilediğim miktarda katkı sunabilir miyim?",
         answer:
-          "Evet. YETIMHANE IMARI açıklamasıyla tuğla veya hisse katkısı olarak dilediğiniz tutarda bağış yapabilirsiniz.",
+          "Evet. Tuğla veya hisse katkısı olarak dilediğiniz tutarda bağış yapabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -1000,7 +1000,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Temin ve Bakım Bilgilendirmesi",
-        description: "KECI PROJESI bağışlarıyla keçiler temin edilip bakım bilgisi verilir.",
+        description: "Ulaştırılan desteklerle keçiler temin edilip bakım bilgisi verilir.",
       },
       {
         step: "03",
@@ -1017,9 +1017,9 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     faqs: [
       {
-        question: "Bir veya birden fazla keçi bağışı için açıklama kodu nedir?",
+        question: "Bir veya birden fazla keçi bağışı için nasıl bilgi alabilirim?",
         answer:
-          "IBAN transferinizde açıklama kısmına KECI PROJESI ve telefon numaranızı yazmanız yeterlidir; güncel maliyet için 0 312 231 45 45'ten bilgi alabilirsiniz.",
+          "Resmi IBAN hesaplarımıza destek gönderebilir, güncel maliyet ve bilgilendirme için 0 312 231 45 45 numaralı telefonumuzdan bize ulaşabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -1136,7 +1136,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Baskı ve Sevkiyat",
-        description: "KURAN DAGITIMI koduyla biriken bağışlarla onaylı baskılar temin edilir.",
+        description: "Biriken bağışlarla onaylı baskılar temin edilir.",
       },
       {
         step: "03",
@@ -1155,7 +1155,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Vefat eden yakınım adına Kur'an-ı Kerim bağışı yapabilir miyim?",
         answer:
-          "Evet. Açıklamaya KURAN DAGITIMI yazarak niyetinizi belirtebilirsiniz.",
+          "Evet. Resmi IBAN hesaplarımıza destek iletip iletişim hattımızdan niyetinizi paylaşabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -1204,7 +1204,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "İnşaat Süreci",
-        description: "OKUL MEDRESE IMARI bağışlarıyla aşamalı inşaat ve kontrol yürütülür.",
+        description: "Toplanan desteklerle aşamalı inşaat ve saha kontrolü yürütülür.",
       },
       {
         step: "03",
@@ -1228,7 +1228,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Okul ve medrese imarı projelerine tuğla/hisse bağışı yapılabilir mi?",
         answer:
-          "Evet. OKUL MEDRESE IMARI açıklama koduyla bütçeniz ölçüsünde katkı sağlayabilirsiniz.",
+          "Evet. Resmi IBAN hesaplarımız veya merkezimiz aracılığıyla bütçeniz ölçüsünde katkı sağlayabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -1418,7 +1418,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Altyapı ve İnşa",
-        description: "YOL KOPRU IMARI fonuyla temel, ayak ve yol çalışmaları yürütülür.",
+        description: "Kalıcı eser desteğiyle temel, ayak ve yol çalışmaları yürütülür.",
       },
       {
         step: "03",
@@ -1437,7 +1437,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Yol ve köprü imarı projelerine nasıl destek olabilirim?",
         answer:
-          "IBAN transferinizde açıklama kısmına YOL KOPRU IMARI yazarak kalıcı altyapı projelerimize destek olabilirsiniz.",
+          "Resmi IBAN hesaplarımıza EFT/havale yaparak veya merkezimizle iletişime geçerek kalıcı altyapı projelerimize destek olabilirsiniz.",
       },
     ],
     relatedSlugs: [

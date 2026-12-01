@@ -19,7 +19,7 @@ import { DonationPageClient } from "@/components/donation/DonationPageClient";
 export const metadata: Metadata = {
   title: "Bağış Yap",
   description:
-    "İnsan Hak-Der resmi katılım bankası IBAN hesapları (Vakıf Katılım, Albaraka Türk, Kuveyt Türk), EFT/havale açıklama kodları ve elden/iletişim yoluyla bağış bilgileri.",
+    "İnsan Hak-Der resmi katılım bankası IBAN hesapları (Vakıf Katılım, Albaraka Türk, Kuveyt Türk) ve elden/iletişim yoluyla bağış bilgileri.",
 };
 
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

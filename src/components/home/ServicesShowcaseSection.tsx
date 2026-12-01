@@ -27,10 +27,10 @@ export function ServicesShowcaseSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
-              HİZMET ALANLARIMIZ
+              FAALİYET VE HİZMETLERİMİZ
             </p>
             <h2 className="font-display mt-1.5 text-[26px] leading-tight font-semibold text-text-primary lg:text-[34px]">
-              İhtiyaca Göre Şekillenen Modüler Yardım Çalışmalarımız
+              Bağış Alanlarımız
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-text-secondary">
               Acil insani yardımdan yetimhane, okul, medrese ve su kuyusu imarına;
@@ -144,7 +144,7 @@ export function ServicesShowcaseSection() {
                         isRed ? "text-brand-red-text" : "text-text-muted"
                       }`}
                     >
-                      Bağış Kodu →
+                      Bağış Yap →
                     </Link>
                   </div>
                 </div>

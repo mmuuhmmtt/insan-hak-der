@@ -38,13 +38,6 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   },
 ];
 
-export const GENERAL_DONATION_CODES = [
-  { code: "GENEL BAGIS", label: "Genel Bağış" },
-  { code: "ZEKAT", label: "Zekât" },
-  { code: "FITRE", label: "Fitre" },
-  { code: "SADAKA", label: "Sadaka" },
-] as const;
-
 export const DONATION_POLICY_NOTE = {
   headline:
     "Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış yapılamamaktadır.",
@@ -58,9 +51,9 @@ export const DONATION_FAQS: { question: string; answer: string }[] = [
       "Hassasiyetimiz gereği komisyonlu sanal POS, fiziksel POS ve kredi kartı sistemlerini kullanmıyoruz. Bağışlarınız doğrudan derneğimizin resmi katılım bankası hesaplarına EFT/havale yoluyla veya iletişim kurarak elden teslim edilir.",
   },
   {
-    question: "EFT / havale açıklama kısmına ne yazmalıyım, unutursam ne olur?",
+    question: "EFT / havale yaptıktan sonra bilgi veya dekont paylaşmam gerekir mi?",
     answer:
-      "Bağışınızın ilgili yardım alanına (örneğin FILISTIN GAZZE, SU KUYUSU, YETIM HAMILIGI, ZEKAT veya GENEL BAGIS) doğru aktarılması için açıklama kodunu yazmanız yeterlidir. İsterseniz sonuna ad-soyad ve telefon numaranızı ekleyebilirsiniz. Açıklama yazmayı unutursanız dekont bilginizle telefon (0 312 231 45 45) veya e-posta üzerinden bize ulaşarak teyit ettirebilirsiniz.",
+      "Özel bir bağış alanı belirtmek, dekont teyidi almak veya bilgilendirme dönüşü istemek için dilediğiniz zaman 0 312 231 45 45 numaralı telefondan ya da İletişim sayfamız üzerinden bize ulaşabilirsiniz.",
   },
   {
     question: "Yurt dışından SWIFT veya döviz hesabına nasıl bağış yapabilirim?",

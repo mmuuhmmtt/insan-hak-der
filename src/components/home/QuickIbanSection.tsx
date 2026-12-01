@@ -2,28 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, Info, ShieldCheck } from "lucide-react";
-import { BANK_ACCOUNTS, GENERAL_DONATION_CODES } from "@/data/bank-accounts";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import { ArrowRight, Info, ShieldCheck } from "lucide-react";
+import { BANK_ACCOUNTS } from "@/data/bank-accounts";
 import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
-
-const PURPOSE_OPTIONS = [
-  ...GENERAL_DONATION_CODES.map((g) => ({
-    key: g.code,
-    label: g.label,
-    code: g.code,
-  })),
-  ...SERVICE_CATEGORIES.map((s) => ({
-    key: s.slug,
-    label: s.title,
-    code: s.donationCode,
-  })),
-];
+import { BankBrandMark } from "@/components/donation/BankBrandMark";
 
 export function QuickIbanSection() {
-  const [selectedPurposeKey, setSelectedPurposeKey] = useState("filistin-ve-gazze-yardimlari");
   const [selectedCurrencies, setSelectedCurrencies] = useState<
     Record<string, CurrencyCode>
   >({
@@ -31,10 +17,6 @@ export function QuickIbanSection() {
     "albaraka-turk": "TRY",
     "kuveyt-turk": "TRY",
   });
-
-  const activePurpose =
-    PURPOSE_OPTIONS.find((p) => p.key === selectedPurposeKey) ??
-    PURPOSE_OPTIONS[0];
 
   function handleCurrencyChange(bankId: string, currency: CurrencyCode) {
     setSelectedCurrencies((prev) => ({ ...prev, [bankId]: currency }));
@@ -55,9 +37,9 @@ export function QuickIbanSection() {
               3 Adımda Güvenli IBAN Bağışı
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-text-secondary">
-              Derneğimiz kredi kartı veya sanal POS kullanmamaktadır. Bağışlarınızı
-              resmi katılım bankası hesaplarımıza Havale / EFT / FAST ile
-              doğrudan ulaştırabilirsiniz.
+              Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
+              yapılamamaktadır. Bağışlarınızı resmi katılım bankası
+              hesaplarımıza EFT/havale veya iletişim yoluyla yapabilirsiniz.
             </p>
           </div>
 
@@ -75,18 +57,18 @@ export function QuickIbanSection() {
           {[
             {
               step: "1",
-              title: "Bağış Türünü Seçin",
-              desc: "Açıklama kodunun otomatik hazırlanması için niyetinizi belirleyin.",
+              title: "Katılım Bankasını Seçin",
+              desc: "Vakıf Katılım, Albaraka Türk veya Kuveyt Türk hesaplarından birini seçin.",
             },
             {
               step: "2",
               title: "IBAN ve Alıcıyı Kopyalayın",
-              desc: "Tek dokunuşla boşluksuz IBAN ve hesap sahibi adını panoya alın.",
+              desc: "Tek dokunuşla boşluksuz IBAN numarasını ve hesap sahibi adını panoya alın.",
             },
             {
               step: "3",
-              title: "Açıklamayı Ekleyip Gönderin",
-              desc: "Banka uygulamanızın açıklama alanına kopyaladığınız kodu yapıştırın.",
+              title: "EFT / Havale ile Gönderin",
+              desc: "Banka uygulamanızdan gönderin ya da elden bağış için bize ulaşın.",
             },
           ].map((item) => (
             <div
@@ -108,52 +90,6 @@ export function QuickIbanSection() {
           ))}
         </div>
 
-        {/* Interactive Description Code Generator */}
-        <div className="mt-6 rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6">
-          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <label
-                htmlFor="quick-donation-purpose"
-                className="block text-sm font-semibold text-text-primary"
-              >
-                Bağış Türü / Hizmet Seçimi
-              </label>
-              <select
-                id="quick-donation-purpose"
-                value={selectedPurposeKey}
-                onChange={(e) => setSelectedPurposeKey(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:outline-none"
-              >
-                {PURPOSE_OPTIONS.map((opt) => (
-                  <option key={opt.key} value={opt.key}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-                Havale / EFT Açıklama Kodu
-              </p>
-              <div className="mt-1.5 flex min-h-[46px] items-center rounded-lg border border-brand-green-accent/30 bg-brand-green-soft px-4 text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
-                {activePurpose.code}
-              </div>
-            </div>
-
-            <div className="lg:col-span-3">
-              <CopyActionButton
-                valueToCopy={activePurpose.code}
-                defaultLabel="Açıklamayı Kopyala"
-                copiedLabel="Kod Kopyalandı"
-                announcementText={`${activePurpose.code} açıklama kodu kopyalandı`}
-                variant="primary"
-                className="w-full min-h-[46px]"
-              />
-            </div>
-          </div>
-        </div>
-
         {/* 3 Real Participation Banks */}
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {BANK_ACCOUNTS.map((bank) => {
@@ -173,10 +109,8 @@ export function QuickIbanSection() {
                 className="flex flex-col rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green-text">
-                      <Building2 className="h-5 w-5" aria-hidden="true" />
-                    </div>
+                  <div className="flex items-center gap-3">
+                    <BankBrandMark bankCode={bank.bankCode} />
                     <div>
                       <h3 className="text-base font-bold text-text-primary">
                         {bank.bankName}

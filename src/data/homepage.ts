@@ -19,7 +19,6 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleHighlight: "Umutla Büyüyen Yarınlar",
     subtitle:
       "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
-    donationCode: "FILISTIN GAZZE",
     primaryCtaLabel: "Bağış Yap (IBAN)",
     primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
     secondaryCtaLabel: "Çalışmayı İncele",
@@ -41,7 +40,6 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleHighlight: "Kurak Bölgelere Temiz Su",
     subtitle:
       "Temiz suya erişemeyen köylerde kalıcı su kuyuları açarak hayatları kolaylaştırıyor, hastalıkların önüne geçiyoruz.",
-    donationCode: "SU KUYUSU",
     primaryCtaLabel: "Su Kuyusu Bağışı",
     primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",
@@ -62,7 +60,10 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleHighlight: "Ve Geleceğine Ortak Olun",
     subtitle:
       "Yetim evlatlarımızın eğitim, beslenme, giyim ve barınma ihtiyaçlarını düzenli hami desteğiyle karşılıyoruz.",
-    donationCode: "YETIM HAMILIGI",
+    pricingTiers: [
+      { label: "Gazze Yetimleri", value: "Bedel Eklenecek" },
+      { label: "Dünya Yetimleri", value: "Bedel Eklenecek" },
+    ],
     primaryCtaLabel: "Yetim Desteği Ver",
     primaryCtaHref: "/bagis-yap?tur=yetim-hamiligi",
     secondaryCtaLabel: "Detaylı Bilgi",
@@ -83,7 +84,6 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleHighlight: "Mazlum Sofralara Ulaştırın",
     subtitle:
       "Vacip, adak, akika ve şükür kurbanlarınızı helal hassasiyetiyle kesip gerçek ihtiyaç sahiplerine teslim ediyoruz.",
-    donationCode: "KURBAN",
     primaryCtaLabel: "Kurban Bağışı (IBAN)",
     primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",
@@ -143,7 +143,6 @@ export const PERMANENT_WORKS: PermanentWorkItem[] = [
     temporaryImageUrl:
       "https://insanhakder.org/wp-content/uploads/2025/05/BIR-KUYU-BIN-HAYAT-scaled-1.png",
     imageAlt: "Su kuyusu kalıcı eser projesi saha fotoğrafı – İnsan Hak-Der",
-    donationCode: "SU KUYUSU",
   },
   {
     slug: "okul-ve-medrese-imari",
@@ -156,7 +155,6 @@ export const PERMANENT_WORKS: PermanentWorkItem[] = [
     detailNote: "Yetimhane imarı ve yol-köprü altyapı çalışmalarıyla birlikte yürütülür.",
     temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
     imageAlt: "Aksa Cami Külliyesi ve medrese imarı çalışması – İnsan Hak-Der",
-    donationCode: "OKUL MEDRESE IMARI",
   },
 ];
 

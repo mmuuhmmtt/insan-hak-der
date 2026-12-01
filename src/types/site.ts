@@ -33,7 +33,6 @@ export interface ServiceCategory {
   groupId: ServiceGroupId;
   groupLabel: string;
   shortSummary: string;
-  donationCode: string;
   statusLabel: string;
   accentTone: ServiceAccentTone;
   iconKey: ServiceIconKey;
@@ -64,7 +63,6 @@ export interface PermanentWorkItem {
   detailNote: string;
   temporaryImageUrl: string | null;
   imageAlt: string;
-  donationCode: string;
 }
 
 export interface BlogPreviewItem {
@@ -94,6 +92,11 @@ export interface VideoShowcaseItem {
   thumbnailUrl: string;
 }
 
+export interface HeroSlidePricingTier {
+  label: string;
+  value: string;
+}
+
 export interface HeroSlideItem {
   id: string;
   tabTitle: string;
@@ -105,7 +108,7 @@ export interface HeroSlideItem {
   titleLead: string;
   titleHighlight: string;
   subtitle: string;
-  donationCode: string;
+  pricingTiers?: HeroSlidePricingTier[];
   primaryCtaLabel: string;
   primaryCtaHref: string;
   secondaryCtaLabel: string;
