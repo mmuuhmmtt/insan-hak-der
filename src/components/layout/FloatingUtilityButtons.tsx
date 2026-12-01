@@ -91,10 +91,10 @@ export function FloatingUtilityButtons() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`WhatsApp üzerinden bilgi ve dekont paylaşımı (${SITE_CONFIG.contact.secondaryPhoneDisplay})`}
-        className={`group fixed right-4 z-40 inline-flex h-14 items-center justify-center gap-0 rounded-full bg-[#25D366] px-4 text-white shadow-[0_8px_24px_rgba(37,211,102,0.38)] ring-4 ring-white transition-all duration-200 hover:-translate-y-0.5 hover:gap-2.5 hover:bg-[#1ebe5d] hover:px-5 hover:shadow-[0_12px_28px_rgba(37,211,102,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40 lg:right-6 ${bottomPositionClass}`}
+        className={`group fixed right-4 z-40 inline-flex h-12 items-center justify-center gap-0 rounded-full bg-[#25D366] px-3.5 text-white shadow-[0_6px_18px_rgba(37,211,102,0.34)] ring-2 ring-white transition-all duration-200 hover:-translate-y-0.5 hover:gap-2 hover:bg-[#1ebe5d] hover:px-4 hover:shadow-[0_10px_24px_rgba(37,211,102,0.42)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#25D366]/45 lg:right-6 ${bottomPositionClass}`}
       >
-        <WhatsAppIcon className="h-6 w-6 shrink-0" />
-        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold tracking-tight transition-all duration-200 group-hover:max-w-[140px] lg:inline-block">
+        <WhatsAppIcon className="h-5 w-5 shrink-0" />
+        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-xs font-bold tracking-tight transition-all duration-200 group-hover:max-w-[110px] lg:inline-block">
           WhatsApp
         </span>
       </a>
