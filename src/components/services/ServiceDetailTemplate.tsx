@@ -101,7 +101,7 @@ export function ServiceDetailTemplate({
                 />
               </div>
 
-              {/* Module 1: Overview & Scopes */}
+              {/* Module 1: Overview */}
               <div>
                 <h2 className="font-display text-2xl font-semibold text-text-primary sm:text-[28px]">
                   Çalışmanın Amacı ve Kapsamı
@@ -109,25 +109,6 @@ export function ServiceDetailTemplate({
                 <div className="mt-4 space-y-4 text-base leading-relaxed text-text-secondary">
                   {detail.overviewParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-
-                <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {detail.scopes.map((scope) => (
-                    <div
-                      key={scope.title}
-                      className="rounded-xl border border-border-subtle bg-surface-neutral p-5"
-                    >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand-green-text shadow-2xs">
-                        <ServiceIcon iconKey={scope.iconKey} className="h-5 w-5" />
-                      </div>
-                      <h3 className="mt-3 text-base font-semibold text-text-primary">
-                        {scope.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                        {scope.description}
-                      </p>
-                    </div>
                   ))}
                 </div>
               </div>
