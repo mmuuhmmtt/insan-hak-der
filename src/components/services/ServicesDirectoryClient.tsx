@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
 import type { ServiceGroupId } from "@/types/site";
-import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
-import { ServiceIcon } from "@/components/shared/ServiceIcon";
+import { ServicePortraitCard } from "@/components/services/ServicePortraitCard";
 
 type GroupFilter = "all" | ServiceGroupId;
 
@@ -81,7 +79,7 @@ export function ServicesDirectoryClient() {
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Results Grid (Same 4-Column Portrait Card System) */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-border-subtle bg-white p-10 text-center">
           <p className="text-base font-semibold text-text-primary">
@@ -99,64 +97,14 @@ export function ServicesDirectoryClient() {
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((service) => {
-            const isRed = service.accentTone === "red";
-            return (
-              <article
-                key={service.slug}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ResponsiveMedia
-                  src={service.temporaryImageUrl}
-                  alt={service.imageAlt}
-                  aspectClass="aspect-[16/10]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  placeholderTitle={service.title}
-                  placeholderTone={isRed ? "red" : "warm"}
-                  iconKey={service.iconKey}
-                  className="group-hover:[&_img]:scale-[1.03]"
-                />
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                        isRed
-                          ? "bg-brand-red-soft text-brand-red-text"
-                          : "bg-brand-green-soft text-brand-green-text"
-                      }`}
-                    >
-                      <ServiceIcon iconKey={service.iconKey} className="h-3 w-3" />
-                      <span>{service.groupLabel}</span>
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 text-xl font-semibold text-text-primary">
-                    {service.title}
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-text-secondary">
-                    {service.shortSummary}
-                  </p>
-
-                  <div className="mt-5 flex items-center gap-3 border-t border-border-subtle pt-4">
-                    <Link
-                      href={`/hizmetlerimiz/${service.slug}`}
-                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand-green px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-green-hover"
-                    >
-                      <span>Detayları Gör</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      href={`/bagis-yap?tur=${service.slug}`}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-border-subtle px-3.5 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-neutral"
-                    >
-                      Bağış Yap
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {filtered.map((service) => (
+            <ServicePortraitCard
+              key={service.slug}
+              service={service}
+              subLabel={service.groupLabel}
+            />
+          ))}
         </div>
       )}
     </div>
