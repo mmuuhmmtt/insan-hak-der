@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES } from "@/data/services";
@@ -25,7 +26,30 @@ export async function generateMetadata({
   };
 }
 
-export default async function HizmetDetayPage({
+function ServiceDetailFallback() {
+  return (
+    <div className="bg-background">
+      <div className="border-b border-border-warm bg-surface-warm py-10 lg:py-14">
+        <div className="mx-auto max-w-[1280px] space-y-4 px-4 sm:px-6 lg:px-8">
+          <div className="h-4 w-40 animate-pulse rounded bg-border-warm/60" />
+          <div className="h-10 w-2/3 animate-pulse rounded-lg bg-border-warm/60" />
+          <div className="h-5 w-1/2 animate-pulse rounded bg-border-warm/50" />
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+        <div className="space-y-6 lg:col-span-8">
+          <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-surface-neutral" />
+          <div className="h-32 w-full animate-pulse rounded-xl bg-surface-neutral" />
+        </div>
+        <div className="hidden lg:col-span-4 lg:block">
+          <div className="h-96 animate-pulse rounded-2xl border border-border-warm bg-white" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function HizmetDetayContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -48,5 +72,17 @@ export default async function HizmetDetayPage({
       detail={detail}
       relatedServices={relatedServices}
     />
+  );
+}
+
+export default function HizmetDetayPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ServiceDetailFallback />}>
+      <HizmetDetayContent params={params} />
+    </Suspense>
   );
 }

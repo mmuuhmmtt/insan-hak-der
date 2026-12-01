@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,25 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogDetayPage({
+function BlogDetailFallback() {
+  return (
+    <div className="bg-background">
+      <div className="border-b border-border-warm bg-surface-warm py-10 lg:py-14">
+        <div className="mx-auto max-w-[780px] space-y-4 px-4 sm:px-6">
+          <div className="h-4 w-32 animate-pulse rounded bg-border-warm/60" />
+          <div className="h-10 w-3/4 animate-pulse rounded-lg bg-border-warm/60" />
+          <div className="h-5 w-2/3 animate-pulse rounded bg-border-warm/50" />
+        </div>
+      </div>
+      <div className="mx-auto max-w-[780px] space-y-6 px-4 py-10 sm:px-6 lg:py-14">
+        <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-surface-neutral" />
+        <div className="h-40 w-full animate-pulse rounded-xl bg-surface-neutral" />
+      </div>
+    </div>
+  );
+}
+
+async function BlogDetayContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -180,5 +199,17 @@ export default async function BlogDetayPage({
         </nav>
       </div>
     </article>
+  );
+}
+
+export default function BlogDetayPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<BlogDetailFallback />}>
+      <BlogDetayContent params={params} />
+    </Suspense>
   );
 }
