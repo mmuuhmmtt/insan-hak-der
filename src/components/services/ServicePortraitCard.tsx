@@ -118,11 +118,12 @@ export function ServicePortraitCard({
 }: {
   service: ServiceCategory;
   subLabel?: string;
-  variant?: "portrait" | "landscape";
+  variant?: "portrait" | "landscape" | "slanted";
   sizes?: string;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const isLandscape = variant === "landscape";
+  const isLandscape = variant === "landscape" || variant === "slanted";
+  const isSlanted = variant === "slanted";
 
   const theme = SERVICE_PORTRAIT_THEMES[service.slug] ?? {
     overlayTitle: service.title.toLocaleUpperCase("tr-TR"),
@@ -141,13 +142,15 @@ export function ServicePortraitCard({
   return (
     <Link
       href={`/hizmetlerimiz/${service.slug}`}
-      className="group flex flex-col items-center rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
+      className="group flex flex-col items-center rounded-2xl px-1 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
     >
       <div
-        className={`relative w-full overflow-hidden border border-border-warm/70 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-lg ${
-          isLandscape
-            ? "aspect-[16/10] rounded-xl shadow-sm"
-            : "aspect-[9/15] rounded-2xl shadow-md group-hover:shadow-xl"
+        className={`relative w-full overflow-hidden border border-border-warm/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg ${
+          isSlanted
+            ? "aspect-[16/10] -skew-x-[4deg] rounded-xl shadow-sm group-hover:ring-2 group-hover:ring-brand-green-accent"
+            : isLandscape
+              ? "aspect-[16/10] rounded-xl shadow-sm"
+              : "aspect-[9/15] rounded-2xl shadow-md group-hover:shadow-xl"
         }`}
       >
         {/* Backdrop Fallback */}
@@ -156,19 +159,25 @@ export function ServicePortraitCard({
         />
 
         {hasImage && service.temporaryImageUrl ? (
-          <Image
-            src={service.temporaryImageUrl}
-            alt={service.imageAlt}
-            fill
-            sizes={sizes}
-            onError={() => setImageFailed(true)}
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
-          />
+          <div
+            className={`absolute inset-0 ${
+              isSlanted ? "skew-x-[4deg] scale-[1.1]" : ""
+            }`}
+          >
+            <Image
+              src={service.temporaryImageUrl}
+              alt={service.imageAlt}
+              fill
+              sizes={sizes}
+              onError={() => setImageFailed(true)}
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
         ) : (
           <div
             className={`absolute inset-0 flex items-center justify-center opacity-25 ${
               isLandscape ? "pb-8" : "pb-16"
-            }`}
+            } ${isSlanted ? "skew-x-[4deg]" : ""}`}
           >
             <ServiceIcon
               iconKey={service.iconKey}
@@ -189,9 +198,9 @@ export function ServicePortraitCard({
           <span
             className={`absolute inline-flex items-center gap-1.5 rounded-full bg-brand-red/90 font-bold text-white shadow-xs backdrop-blur-xs ${
               isLandscape
-                ? "top-2.5 left-2.5 px-2 py-0.5 text-[10px]"
+                ? "top-2.5 left-3 px-2 py-0.5 text-[10px]"
                 : "top-3.5 left-3.5 px-2.5 py-1 text-[11px]"
-            }`}
+            } ${isSlanted ? "skew-x-[4deg]" : ""}`}
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-white"
@@ -205,7 +214,7 @@ export function ServicePortraitCard({
         <div
           className={`absolute inset-x-0 bottom-0 text-center ${
             isLandscape ? "p-3.5" : "p-5"
-          }`}
+          } ${isSlanted ? "skew-x-[4deg]" : ""}`}
         >
           <span
             className={`font-display block leading-[1.08] font-extrabold tracking-tight text-white uppercase italic drop-shadow-sm ${

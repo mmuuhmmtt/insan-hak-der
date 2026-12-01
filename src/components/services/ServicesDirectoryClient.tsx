@@ -102,7 +102,7 @@ export function ServicesDirectoryClient() {
             <ServicePortraitCard
               key={service.slug}
               service={service}
-              variant="landscape"
+              variant="slanted"
               subLabel={service.groupLabel}
             />
           ))}
