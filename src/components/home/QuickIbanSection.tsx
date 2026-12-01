@@ -106,16 +106,16 @@ export function QuickIbanSection() {
             return (
               <article
                 key={bank.id}
-                className="flex flex-col rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6"
+                className="flex flex-col rounded-2xl border border-border-warm bg-white p-5 shadow-xs transition-all duration-200 hover:border-brand-green-accent/45 hover:shadow-md sm:p-6"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
                     <BankBrandMark bankCode={bank.bankCode} />
                     <div>
-                      <h3 className="text-base font-bold text-text-primary">
+                      <h3 className="text-lg font-bold leading-snug text-text-primary sm:text-[19px]">
                         {bank.bankName}
                       </h3>
-                      <p className="text-xs text-text-muted">
+                      <p className="mt-0.5 text-xs font-medium text-text-muted sm:text-sm">
                         Resmi Katılım Hesabı
                       </p>
                     </div>
@@ -123,15 +123,15 @@ export function QuickIbanSection() {
                 </div>
 
                 {/* Currency Selector */}
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {availableCurrencies.map((cur) => (
                     <button
                       key={cur}
                       type="button"
                       onClick={() => handleCurrencyChange(bank.id, cur)}
-                      className={`min-h-[34px] rounded-md px-3 text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[38px] rounded-lg px-3.5 text-xs font-bold transition-colors cursor-pointer sm:text-sm ${
                         currentCurrency === cur
-                          ? "bg-brand-green text-white"
+                          ? "bg-brand-green text-white shadow-2xs"
                           : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
                       }`}
                     >
@@ -141,12 +141,12 @@ export function QuickIbanSection() {
                 </div>
 
                 {/* Recipient */}
-                <div className="mt-4 flex items-center justify-between gap-2 rounded-lg bg-surface-neutral px-3 py-2.5">
+                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-surface-neutral px-3.5 py-3">
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-medium text-text-muted">
+                    <span className="block text-xs font-medium text-text-muted">
                       Alıcı Adı
                     </span>
-                    <span className="block truncate text-xs font-semibold text-text-primary">
+                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-text-primary sm:text-sm">
                       {bank.accountHolder}
                     </span>
                   </div>
@@ -156,25 +156,25 @@ export function QuickIbanSection() {
                     copiedLabel="Alındı"
                     announcementText="Alıcı adı kopyalandı"
                     variant="subtle"
-                    className="min-h-[36px] px-2.5 py-1 text-xs"
+                    className="min-h-[36px] shrink-0 px-3 py-1 text-xs"
                   />
                 </div>
 
                 {/* IBAN Display */}
-                <div className="mt-3 rounded-xl border border-border-subtle bg-surface-warm p-3.5">
-                  <span className="block text-[11px] font-medium text-text-muted">
+                <div className="mt-3 rounded-xl border border-border-subtle bg-surface-warm p-4">
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-text-muted">
                     IBAN ({currentCurrency})
                   </span>
-                  <p className="mt-1 font-mono text-[13px] font-bold tracking-tight text-text-primary tabular-nums sm:text-sm xl:text-[14px] xl:whitespace-nowrap">
+                  <p className="mt-1.5 font-mono text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px] xl:whitespace-nowrap">
                     {formatIbanDisplay(rawIban)}
                   </p>
                 </div>
 
                 {bank.swiftCode ? (
-                  <div className="mt-3 flex items-center justify-between rounded-lg border border-border-subtle px-3 py-2 text-xs">
+                  <div className="mt-3 flex items-center justify-between rounded-xl border border-border-subtle px-3.5 py-2.5 text-xs sm:text-sm">
                     <span className="text-text-secondary">
                       SWIFT Kodu:{" "}
-                      <strong className="text-text-primary tabular-nums">
+                      <strong className="font-mono text-text-primary tabular-nums">
                         {bank.swiftCode}
                       </strong>
                     </span>
@@ -184,7 +184,7 @@ export function QuickIbanSection() {
                       copiedLabel="Kopyalandı"
                       announcementText="SWIFT kodu kopyalandı"
                       variant="subtle"
-                      className="min-h-[32px] px-2.5 py-1 text-xs"
+                      className="min-h-[34px] px-3 py-1 text-xs"
                     />
                   </div>
                 ) : null}

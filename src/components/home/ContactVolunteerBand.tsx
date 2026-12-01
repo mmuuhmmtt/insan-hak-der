@@ -26,13 +26,19 @@ export function ContactVolunteerBand() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Phone
-                    className="h-4 w-4 text-brand-green-accent"
-                    aria-hidden="true"
-                  />
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </span>
+                {SITE_CONFIG.contact.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-flex items-center gap-1.5 tabular-nums transition-colors hover:text-brand-green-text"
+                  >
+                    <Phone
+                      className="h-4 w-4 text-brand-green-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{phone.display}</span>
+                  </a>
+                ))}
                 <span className="inline-flex items-center gap-1.5">
                   <Mail
                     className="h-4 w-4 text-brand-green-accent"

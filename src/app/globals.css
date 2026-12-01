@@ -109,6 +109,12 @@ body {
   will-change: transform;
 }
 
+@media (min-width: 1024px) {
+  .hero-showcase-frame {
+    height: clamp(380px, calc(100svh - 195px), 590px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

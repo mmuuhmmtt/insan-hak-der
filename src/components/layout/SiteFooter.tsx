@@ -146,18 +146,20 @@ export function SiteFooter() {
                 />
                 <span>{SITE_CONFIG.contact.address}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone
-                  className="h-4 w-4 shrink-0 text-emerald-300"
-                  aria-hidden="true"
-                />
-                <a
-                  href={SITE_CONFIG.contact.phoneHref}
-                  className="tabular-nums transition-colors hover:text-white"
-                >
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </a>
-              </li>
+              {SITE_CONFIG.contact.phones.map((phone) => (
+                <li key={phone.href} className="flex items-center gap-2.5">
+                  <Phone
+                    className="h-4 w-4 shrink-0 text-emerald-300"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={phone.href}
+                    className="tabular-nums transition-colors hover:text-white"
+                  >
+                    {phone.display}
+                  </a>
+                </li>
+              ))}
               <li className="flex items-center gap-2.5">
                 <Mail
                   className="h-4 w-4 shrink-0 text-emerald-300"

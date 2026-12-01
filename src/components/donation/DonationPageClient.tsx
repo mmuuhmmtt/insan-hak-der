@@ -132,28 +132,28 @@ export function DonationPageClient() {
             return (
               <article
                 key={bank.id}
-                className="flex flex-col rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6"
+                className="flex flex-col rounded-2xl border border-border-warm bg-white p-5 shadow-xs transition-all duration-200 hover:border-brand-green-accent/45 hover:shadow-md sm:p-6"
               >
                 {/* Bank Header */}
-                <div className="flex items-center gap-3 border-b border-border-subtle pb-4">
+                <div className="flex items-center gap-3.5 border-b border-border-subtle pb-4 sm:gap-4">
                   <BankBrandMark bankCode={bank.bankCode} />
                   <div>
-                    <h3 className="text-base font-bold text-text-primary">
+                    <h3 className="text-lg font-bold leading-snug text-text-primary sm:text-[19px]">
                       {bank.bankName}
                     </h3>
-                    <p className="text-xs text-text-muted">
+                    <p className="mt-0.5 text-xs font-medium text-text-muted sm:text-sm">
                       Resmi Katılım Hesabı
                     </p>
                   </div>
                 </div>
 
                 {/* Recipient */}
-                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-surface-neutral px-3.5 py-2.5">
+                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-surface-neutral px-3.5 py-3">
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-medium text-text-muted">
+                    <span className="block text-xs font-medium text-text-muted">
                       Alıcı Adı
                     </span>
-                    <span className="block truncate text-xs font-semibold text-text-primary sm:text-sm">
+                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-text-primary sm:text-sm">
                       {bank.accountHolder}
                     </span>
                   </div>
@@ -163,7 +163,7 @@ export function DonationPageClient() {
                     copiedLabel="Alındı"
                     announcementText={`${bank.shortName} alıcı adı kopyalandı`}
                     variant="subtle"
-                    className="min-h-[36px] shrink-0 px-2.5 py-1 text-xs"
+                    className="min-h-[36px] shrink-0 px-3 py-1 text-xs"
                   />
                 </div>
 
@@ -172,10 +172,10 @@ export function DonationPageClient() {
                   {currencyEntries.map(([currency, rawIban]) => (
                     <div
                       key={currency}
-                      className="rounded-xl border border-border-subtle bg-surface-warm p-3"
+                      className="rounded-xl border border-border-subtle bg-surface-warm p-3.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center rounded-md border border-border-warm bg-white px-2 py-0.5 text-[11px] font-bold text-brand-green-text">
+                        <span className="inline-flex items-center rounded-md border border-border-warm bg-white px-2.5 py-0.5 text-xs font-bold text-brand-green-text">
                           {CURRENCY_LABELS[currency]}
                         </span>
                         <CopyActionButton
@@ -184,10 +184,10 @@ export function DonationPageClient() {
                           copiedLabel="Kopyalandı"
                           announcementText={`${bank.shortName} ${CURRENCY_LABELS[currency]} IBAN numarası panoya kopyalandı`}
                           variant="soft"
-                          className="min-h-[34px] px-2.5 py-1 text-xs"
+                          className="min-h-[34px] px-3 py-1 text-xs"
                         />
                       </div>
-                      <p className="mt-2 font-mono text-[13px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[13.5px]">
+                      <p className="mt-2 font-mono text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px]">
                         {formatIbanDisplay(rawIban)}
                       </p>
                     </div>
@@ -195,7 +195,7 @@ export function DonationPageClient() {
                 </div>
 
                 {bank.swiftCode ? (
-                  <div className="mt-3 flex items-center justify-between rounded-xl border border-border-subtle px-3.5 py-2.5 text-xs">
+                  <div className="mt-3 flex items-center justify-between rounded-xl border border-border-subtle px-3.5 py-2.5 text-xs sm:text-sm">
                     <span className="text-text-secondary">
                       SWIFT Kodu:{" "}
                       <strong className="font-mono text-text-primary tabular-nums">
@@ -208,7 +208,7 @@ export function DonationPageClient() {
                       copiedLabel="Kopyalandı"
                       announcementText={`${bank.shortName} SWIFT kodu kopyalandı`}
                       variant="subtle"
-                      className="min-h-[34px] px-2.5 py-1 text-xs"
+                      className="min-h-[34px] px-3 py-1 text-xs"
                     />
                   </div>
                 ) : null}

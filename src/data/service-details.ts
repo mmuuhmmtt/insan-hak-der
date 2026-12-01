@@ -395,8 +395,8 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     steps: [
       {
         step: "01",
-        title: "Niyet ve Görüşme",
-        description: "Bireysel veya hisseli kuyu açtırmak için resmi IBAN hesaplarımıza bağış yapılır ve derneğimizle iletişime geçilerek isim bilgisi iletilir.",
+        title: "Niyet ve İsim Bildirimi",
+        description: "Kişi adına tam su kuyusu açtırmak için resmi IBAN hesaplarımıza bağış yapılır; WhatsApp (0 553 553 59 99) veya telefonla tabelaya yazılacak isim iletilir.",
       },
       {
         step: "02",
@@ -435,12 +435,12 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Bir su kuyusu ne kadar sürede açılıyor?",
         answer:
-          "Ülke, mevsim şartları ve sondaj derinliğine göre değişiklik göstermekle birlikte ortalama birkaç hafta ila birkaç ay içinde tamamlanmaktadır. Güncel bölge bilgisi için derneğimizi arayabilirsiniz.",
+          "Ülke, mevsim şartları ve sondaj derinliğine göre değişiklik göstermekle birlikte ortalama birkaç hafta ila birkaç ay içinde tamamlanmaktadır. Güncel bölge bilgisi için 0 312 231 45 45 veya 0 553 553 59 99 numaralarımızdan bize ulaşabilirsiniz.",
       },
       {
-        question: "Hisseli su kuyusuna destek olabilir miyim?",
+        question: "Kişi adına tam su kuyusu nasıl açtırılır?",
         answer:
-          "Evet. Bireysel kuyu açtırmanın yanı sıra resmi IBAN hesaplarımız üzerinden veya elden dilediğiniz tutarda hisseli katkı sunabilirsiniz.",
+          "Su kuyularımızı hisseye bölmeden doğrudan belirlediğiniz kişi veya merhum yakınınız adına tam kuyu olarak açıyoruz. Kuyu bedeli ve bölge seçimi için WhatsApp (0 553 553 59 99) ya da sabit hattımız üzerinden görüşebilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -805,7 +805,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Yurt içi çalışmalara gönüllü olarak nasıl katılabilirim?",
         answer:
-          "İletişim sayfamızdan veya 0 312 231 45 45 telefon numaramızdan Ankara merkezimizle irtibat kurabilirsiniz.",
+          "İletişim sayfamızdan veya 0 312 231 45 45 / 0 553 553 59 99 telefon numaralarımızdan Ankara merkezimizle irtibat kurabilirsiniz.",
       },
     ],
     relatedSlugs: [
@@ -1277,7 +1277,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         step: "02",
         title: "Cerrahi Müdahale",
-        description: "KATARAKT koduyla sağlanan desteklerle ameliyatlar gerçekleştirilir.",
+        description: "Resmi IBAN hesaplarımızla ulaştırılan desteklerle ameliyatlar gerçekleştirilir.",
       },
       {
         step: "03",
@@ -1296,7 +1296,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       {
         question: "Bir kişinin katarakt ameliyatı bedeli nedir?",
         answer:
-          "Bölge ve hastane koşullarına göre değişen güncel ameliyat bedeli için 0 312 231 45 45 numaralı telefonumuzdan bilgi alabilirsiniz.",
+          "Bölge ve hastane koşullarına göre değişen güncel ameliyat bedeli için 0 312 231 45 45 veya 0 553 553 59 99 numaralı telefonlarımızdan bilgi alabilirsiniz.",
       },
     ],
     relatedSlugs: [

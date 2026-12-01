@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, HeartHandshake, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Eye,
+  HeartHandshake,
+  ShieldCheck,
+} from "lucide-react";
 import { CORPORATE_ABOUT } from "@/data/corporate";
 import { CORPORATE_SUMMARY } from "@/data/homepage";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -32,46 +39,78 @@ export default function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* Corporate Video + Story */}
+      {/* Corporate Video + Story (Side by Side) */}
       <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl">
-            <CorporateVideoCard
-              src={CORPORATE_SUMMARY.videoUrl}
-              poster={CORPORATE_SUMMARY.videoPosterUrl}
-              title={CORPORATE_SUMMARY.videoTitle}
-              durationLabel={CORPORATE_SUMMARY.videoDuration}
-            />
-          </div>
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 lg:gap-12">
+            {/* Left Column: Video + Corporate Identity Card */}
+            <div className="space-y-5 md:sticky md:top-28 md:col-span-6">
+              <CorporateVideoCard
+                src={CORPORATE_SUMMARY.videoUrl}
+                poster={CORPORATE_SUMMARY.videoPosterUrl}
+                title={CORPORATE_SUMMARY.videoTitle}
+                durationLabel={CORPORATE_SUMMARY.videoDuration}
+              />
 
-          <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-5 py-3 shadow-2xs">
-                <Image
-                  src={SITE_CONFIG.bannerLogoUrl}
-                  alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
-                  width={717}
-                  height={195}
-                  className="h-auto w-full max-w-[460px] object-contain"
-                />
+              <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 shadow-2xs">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-4 py-2.5 shadow-2xs">
+                    <Image
+                      src={SITE_CONFIG.bannerLogoUrl}
+                      alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
+                      width={717}
+                      height={195}
+                      className="h-auto w-full max-w-[240px] object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
+                      1993 Başlangıç
+                    </span>
+                    <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
+                      2006 Resmi Kuruluş
+                    </span>
+                  </div>
+                </div>
               </div>
-              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-brand-green-text">
-                KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
-              </p>
-              <h2 className="font-display mt-2 text-2xl font-semibold text-text-primary sm:text-[30px]">
-                Kuruluş Hikâyemiz ve Değerlerimiz
-              </h2>
             </div>
 
-            <div className="space-y-4 lg:col-span-7">
-              {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-base leading-relaxed text-text-secondary"
+            {/* Right Column: Founding Story & Values */}
+            <div className="rounded-2xl border border-border-warm bg-white p-6 shadow-xs sm:p-8 md:col-span-6">
+              <span className="inline-flex rounded-full bg-brand-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-green-text">
+                KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
+              </span>
+              <h2 className="font-display mt-3 text-2xl font-semibold text-text-primary sm:text-[30px]">
+                Kuruluş Hikâyemiz ve Değerlerimiz
+              </h2>
+
+              <div className="mt-5 space-y-4 border-l-2 border-brand-green-accent/35 pl-4 sm:pl-5">
+                {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-base leading-relaxed text-text-secondary"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-3 border-t border-border-subtle pt-5">
+                <Link
+                  href="/kurumsal/yonetim-kurulu"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-warm bg-surface-warm px-4 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral"
                 >
-                  {paragraph}
-                </p>
-              ))}
+                  <span>Yönetim Kurulu</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/bagis-yap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-green-hover"
+                >
+                  <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                  <span>Bağış Yap (IBAN)</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -79,12 +118,17 @@ export default function HakkimizdaPage() {
 
       {/* Mission, Vision, Principles */}
       <section className="border-y border-border-subtle bg-surface-neutral py-12 lg:py-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <article className="rounded-2xl border border-border-subtle bg-white p-6 shadow-2xs">
-              <span className="inline-flex rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text">
-                MİSYONUMUZ
-              </span>
+            <article className="rounded-2xl border border-border-subtle border-t-4 border-t-brand-green bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text">
+                  MİSYONUMUZ
+                </span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green-text">
+                  <Compass className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
               <h2 className="font-display mt-3 text-xl font-semibold text-text-primary">
                 Hak Temelli İnsani Hizmet
               </h2>
@@ -93,10 +137,15 @@ export default function HakkimizdaPage() {
               </p>
             </article>
 
-            <article className="rounded-2xl border border-border-subtle bg-white p-6 shadow-2xs">
-              <span className="inline-flex rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text">
-                VİZYONUMUZ
-              </span>
+            <article className="rounded-2xl border border-border-subtle border-t-4 border-t-brand-green-accent bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text">
+                  VİZYONUMUZ
+                </span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green-text">
+                  <Eye className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
               <h2 className="font-display mt-3 text-xl font-semibold text-text-primary">
                 Kalıcı Eserlerle Güçlü Yarınlar
               </h2>
@@ -105,10 +154,15 @@ export default function HakkimizdaPage() {
               </p>
             </article>
 
-            <article className="rounded-2xl border border-border-subtle bg-white p-6 shadow-2xs">
-              <span className="inline-flex rounded-full bg-brand-red-soft px-3 py-1 text-xs font-bold text-brand-red-text">
-                İLKELERİMİZ
-              </span>
+            <article className="rounded-2xl border border-border-subtle border-t-4 border-t-brand-red bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex rounded-full bg-brand-red-soft px-3 py-1 text-xs font-bold text-brand-red-text">
+                  İLKELERİMİZ
+                </span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-red-soft text-brand-red-text">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
               <h2 className="font-display mt-3 text-xl font-semibold text-text-primary">
                 Güven ve Emanet Bilinci
               </h2>

@@ -9,7 +9,7 @@ import {
   ChevronRight,
   HeartHandshake,
 } from "lucide-react";
-import { HERO_DATA, HERO_SLIDES } from "@/data/homepage";
+import { HERO_SLIDES } from "@/data/homepage";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 
 const AUTO_ADVANCE_MS = 9500;
@@ -50,12 +50,12 @@ export function HeroSection() {
   return (
     <section
       aria-label="Öne çıkan insani yardım kampanyaları"
-      className="border-b border-border-warm bg-surface-warm pt-4 pb-5 sm:pt-6 sm:pb-6 lg:pt-7"
+      className="border-b border-border-warm bg-surface-warm pt-3 pb-4 sm:pt-4 sm:pb-5 lg:pt-3.5 lg:pb-4"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Framed Rounded Showcase Slider */}
         <div
-          className="relative min-h-[540px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg sm:min-h-[500px] sm:rounded-3xl lg:h-[530px] xl:h-[600px] 2xl:h-[660px]"
+          className="hero-showcase-frame relative min-h-[380px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg sm:min-h-[420px] sm:rounded-3xl lg:min-h-0"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -131,11 +131,11 @@ export function HeroSection() {
           </button>
 
           {/* Dynamic Foreground Overlay Content */}
-          <div className="relative z-10 flex h-full min-h-[540px] flex-col justify-end px-6 py-8 sm:min-h-[500px] sm:px-10 sm:py-10 lg:min-h-0 lg:justify-center lg:px-20 lg:py-12">
+          <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-end px-5 pt-6 pb-11 sm:min-h-[420px] sm:px-10 sm:py-10 lg:min-h-0 lg:justify-center lg:px-20 lg:py-8">
             <div className="max-w-xl">
               {/* Glass Category Pill */}
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold backdrop-blur-md ${
                   activeSlide.badgeTone === "red"
                     ? "border-brand-red/60 bg-brand-red/85 text-white"
                     : "border-white/25 bg-white/12 text-white"
@@ -149,7 +149,7 @@ export function HeroSection() {
               </span>
 
               {/* Counter + Overline */}
-              <div className="mt-4 flex items-center gap-3 text-xs font-bold tracking-wider uppercase">
+              <div className="mt-3 flex items-center gap-3 text-xs font-bold tracking-wider uppercase">
                 <span className="text-emerald-300 tabular-nums">
                   {formattedIndex} / {formattedTotal}
                 </span>
@@ -160,7 +160,7 @@ export function HeroSection() {
               </div>
 
               {/* Headline with Two-Tone Highlight */}
-              <h1 className="font-display mt-3 text-[28px] leading-[1.14] font-bold tracking-[-0.02em] text-white sm:text-[38px] lg:text-[44px] xl:text-[48px]">
+              <h1 className="font-display mt-2.5 text-[26px] leading-[1.12] font-bold tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px] xl:text-[44px]">
                 {activeSlide.titleLead}{" "}
                 <span className="text-emerald-300">
                   {activeSlide.titleHighlight}
@@ -168,17 +168,17 @@ export function HeroSection() {
               </h1>
 
               {/* Subtitle */}
-              <p className="mt-3.5 max-w-[50ch] text-sm leading-relaxed text-white/85 sm:text-base lg:text-[17px]">
+              <p className="mt-2.5 max-w-[50ch] text-sm leading-relaxed text-white/85 sm:text-[15px] lg:text-base">
                 {activeSlide.subtitle}
               </p>
 
               {/* Optional Pricing Tiers (e.g. Gazze Yetimleri / Dünya Yetimleri) */}
               {activeSlide.pricingTiers && activeSlide.pricingTiers.length > 0 ? (
-                <div className="mt-5 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="mt-3.5 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
                   {activeSlide.pricingTiers.map((tier) => (
                     <div
                       key={tier.label}
-                      className="rounded-xl border border-white/25 bg-white/12 px-3.5 py-2.5 backdrop-blur-md"
+                      className="rounded-xl border border-white/25 bg-white/12 px-3.5 py-2 backdrop-blur-md"
                     >
                       <span className="block text-[11px] font-semibold uppercase tracking-wide text-emerald-300">
                         {tier.label}
@@ -192,10 +192,10 @@ export function HeroSection() {
               ) : null}
 
               {/* Action Buttons */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5">
                 <Link
                   href={activeSlide.primaryCtaHref}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:text-base"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:px-6 sm:text-base"
                 >
                   <HeartHandshake className="h-5 w-5" aria-hidden="true" />
                   <span>{activeSlide.primaryCtaLabel}</span>
@@ -204,7 +204,7 @@ export function HeroSection() {
 
                 <Link
                   href={activeSlide.secondaryCtaHref}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:text-base"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:text-base"
                 >
                   <span>{activeSlide.secondaryCtaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,87 +212,34 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 4-Tab Headline Rail Beneath Hero Card */}
-        <div
-          role="tablist"
-          aria-label="Manşet kampanya seçimi"
-          className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
-        >
-          {HERO_SLIDES.map((slide, index) => {
-            const isCurrent = index === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={isCurrent}
-                onClick={() => setActiveIndex(index)}
-                className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3.5 py-3 text-left transition-all cursor-pointer sm:px-4 ${
-                  isCurrent
-                    ? "border-brand-green bg-white shadow-sm"
-                    : "border-border-warm bg-white/75 hover:border-brand-green-accent/50 hover:bg-white"
-                }`}
-              >
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                    isCurrent
-                      ? slide.badgeTone === "red"
-                        ? "bg-brand-red text-white"
-                        : "bg-brand-green text-white"
-                      : "bg-brand-green-soft text-brand-green-text"
-                  }`}
-                >
-                  <ServiceIcon iconKey={slide.iconKey} className="h-4 w-4" />
-                </span>
-
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-bold text-text-primary sm:text-sm">
-                    {slide.tabTitle}
-                  </span>
-                  <span className="block truncate text-[11px] font-medium text-text-muted sm:text-xs">
-                    {slide.tabSubtitle}
-                  </span>
-                </span>
-
-                {/* Active Left-to-Right Auto-Advance Progress Bar */}
-                {isCurrent ? (
-                  <span
-                    key={`${slide.id}-${activeIndex}`}
-                    aria-hidden="true"
-                    style={{
-                      animationPlayState: isHovered ? "paused" : "running",
-                    }}
-                    className={`hero-tab-progress absolute right-0 bottom-0 left-0 h-[3px] ${
-                      slide.badgeTone === "red"
-                        ? "bg-brand-red"
-                        : "bg-brand-green"
+          {/* Minimal Slide Dots Inside Frame */}
+          {totalSlides > 1 ? (
+            <div
+              role="tablist"
+              aria-label="Slayt seçimi"
+              className="absolute right-0 bottom-3.5 left-0 z-20 flex items-center justify-center gap-2"
+            >
+              {HERO_SLIDES.map((slide, index) => {
+                const isCurrent = index === activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    aria-label={`${slide.tabTitle} slaytına git`}
+                    onClick={() => setActiveIndex(index)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      isCurrent
+                        ? "w-7 bg-emerald-300"
+                        : "w-2 bg-white/40 hover:bg-white/70"
                     }`}
                   />
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Thin Urgent Strip */}
-        <div className="mt-4 flex flex-col items-start justify-between gap-3 rounded-xl border border-brand-red/15 bg-brand-red-soft px-4 py-3 sm:flex-row sm:items-center sm:px-5">
-          <div className="flex items-start gap-2.5 sm:items-center">
-            <span className="mt-0.5 shrink-0 rounded-full bg-brand-red px-2.5 py-0.5 text-[11px] font-bold text-white sm:mt-0">
-              ACİL
-            </span>
-            <p className="text-sm font-medium text-brand-red-text">
-              {HERO_DATA.urgentStripText}
-            </p>
-          </div>
-          <Link
-            href={HERO_DATA.urgentStripHref}
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-brand-red-text underline-offset-4 hover:underline"
-          >
-            <span>Destek Bilgileri</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

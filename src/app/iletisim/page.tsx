@@ -53,33 +53,48 @@ export default function IletisimPage() {
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h2 className="mt-3.5 text-sm font-bold uppercase tracking-wider text-text-muted">
-                  Telefon
+                  Telefonlar
                 </h2>
-                <a
-                  href={SITE_CONFIG.contact.phoneHref}
-                  className="font-display mt-1.5 block text-lg font-bold text-text-primary transition-colors hover:text-brand-green-text tabular-nums"
-                >
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </a>
-                <p className="mt-1 text-xs text-text-secondary">
-                  Bilgi ve bağış teyidi hattı
+                <div className="mt-2 space-y-2.5">
+                  {SITE_CONFIG.contact.phones.map((phone) => (
+                    <div
+                      key={phone.href}
+                      className="flex items-center justify-between gap-2 rounded-lg bg-surface-warm px-2.5 py-1.5"
+                    >
+                      <a
+                        href={phone.href}
+                        className="font-display text-base font-bold text-text-primary transition-colors hover:text-brand-green-text tabular-nums"
+                      >
+                        {phone.display}
+                      </a>
+                      <CopyActionButton
+                        valueToCopy={phone.display}
+                        defaultLabel="Kopyala"
+                        copiedLabel="Alındı"
+                        announcementText={`${phone.display} numarası panoya kopyalandı`}
+                        variant="subtle"
+                        className="min-h-[32px] px-2.5 py-1 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-text-secondary">
+                  Bilgi ve bağış teyidi hatları
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
                   href={SITE_CONFIG.contact.phoneHref}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-brand-green px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-green-hover"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-brand-green px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-green-hover"
                 >
-                  Hemen Ara
+                  Sabit Hat Ara
                 </a>
-                <CopyActionButton
-                  valueToCopy={SITE_CONFIG.contact.phoneDisplay}
-                  defaultLabel="Kopyala"
-                  copiedLabel="Kopyalandı"
-                  announcementText="Telefon numarası panoya kopyalandı"
-                  variant="subtle"
-                  className="px-3 text-xs"
-                />
+                <a
+                  href={SITE_CONFIG.contact.secondaryPhoneHref}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-brand-green-accent/40 bg-brand-green-soft px-3.5 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green hover:text-white"
+                >
+                  Mobil Hat Ara
+                </a>
               </div>
             </article>
 

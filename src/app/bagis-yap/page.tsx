@@ -149,24 +149,31 @@ export default function BagisYapPage() {
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-text-muted">
                       <Phone className="h-3.5 w-3.5 text-brand-green-accent" aria-hidden="true" />
-                      Telefon
+                      Telefonlar
                     </span>
-                    <a
-                      href={SITE_CONFIG.contact.phoneHref}
-                      className="font-display mt-1.5 block text-lg font-bold text-text-primary hover:text-brand-green-text tabular-nums"
-                    >
-                      {SITE_CONFIG.contact.phoneDisplay}
-                    </a>
-                  </div>
-                  <div className="mt-4">
-                    <CopyActionButton
-                      valueToCopy={SITE_CONFIG.contact.phoneDisplay}
-                      defaultLabel="Numarayı Kopyala"
-                      copiedLabel="Kopyalandı"
-                      announcementText="Telefon numarası panoya kopyalandı"
-                      variant="subtle"
-                      className="w-full min-h-[40px] text-xs"
-                    />
+                    <div className="mt-2 space-y-2">
+                      {SITE_CONFIG.contact.phones.map((phone) => (
+                        <div
+                          key={phone.href}
+                          className="flex items-center justify-between gap-2"
+                        >
+                          <a
+                            href={phone.href}
+                            className="font-display text-base font-bold text-text-primary hover:text-brand-green-text tabular-nums sm:text-lg"
+                          >
+                            {phone.display}
+                          </a>
+                          <CopyActionButton
+                            valueToCopy={phone.display}
+                            defaultLabel="Kopyala"
+                            copiedLabel="Alındı"
+                            announcementText={`${phone.display} numarası panoya kopyalandı`}
+                            variant="subtle"
+                            className="min-h-[34px] px-2.5 py-1 text-xs"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

@@ -8,6 +8,8 @@ import { ServiceIcon } from "@/components/shared/ServiceIcon";
 import { StickyServiceDonationBox } from "@/components/services/StickyServiceDonationBox";
 import { ServiceGalleryLightbox } from "@/components/services/ServiceGalleryLightbox";
 import { ServiceFaqAccordion } from "@/components/services/ServiceFaqAccordion";
+import { CataractComparisonSlider } from "@/components/services/CataractComparisonSlider";
+import { SuKuyusuShowcase } from "@/components/services/SuKuyusuShowcase";
 
 interface ServiceDetailTemplateProps {
   service: ServiceCategory;
@@ -68,20 +70,24 @@ export function ServiceDetailTemplate({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left 8 Columns: Story, Scope, Steps, Gallery, FAQ */}
             <div className="space-y-12 lg:col-span-8">
-              {/* Hero Media */}
-              <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
-                <ResponsiveMedia
-                  src={service.temporaryImageUrl}
-                  alt={service.imageAlt}
-                  aspectClass="aspect-[16/9]"
-                  sizes="(max-width: 1024px) 100vw, 65vw"
-                  priority
-                  placeholderTitle={service.title}
-                  placeholderTone={isRed ? "red" : "warm"}
-                  iconKey={service.iconKey}
-                  className="rounded-xl"
-                />
-              </div>
+              {/* Hero Media (or Interactive Cataract Before/After Comparison) */}
+              {service.slug === "katarakt-ameliyatlari" ? (
+                <CataractComparisonSlider />
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
+                  <ResponsiveMedia
+                    src={service.temporaryImageUrl}
+                    alt={service.imageAlt}
+                    aspectClass="aspect-[16/9]"
+                    sizes="(max-width: 1024px) 100vw, 65vw"
+                    priority
+                    placeholderTitle={service.title}
+                    placeholderTone={isRed ? "red" : "warm"}
+                    iconKey={service.iconKey}
+                    className="rounded-xl"
+                  />
+                </div>
+              )}
 
               {/* Mobile Early Donation Box */}
               <div className="lg:hidden">
@@ -123,35 +129,39 @@ export function ServiceDetailTemplate({
                 </div>
               </div>
 
-              {/* Module 2: Process Steps */}
-              <div className="rounded-2xl border border-border-warm bg-surface-warm p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
-                  ŞEFFAF SÜREÇ YÖNETİMİ
-                </p>
-                <h2 className="font-display mt-1 text-2xl font-semibold text-text-primary">
-                  Nasıl Ulaştırıyoruz?
-                </h2>
-                <div className="mt-6 space-y-4">
-                  {detail.steps.map((step) => (
-                    <div
-                      key={step.step}
-                      className="flex items-start gap-4 rounded-xl border border-border-warm bg-white p-4"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white tabular-nums">
-                        {step.step}
-                      </span>
-                      <div>
-                        <h3 className="text-base font-semibold text-text-primary">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                          {step.description}
-                        </p>
+              {/* Module 2: Dedicated Water Well Showcase or Generic Process Steps */}
+              {service.slug === "su-kuyusu-calismalari" ? (
+                <SuKuyusuShowcase />
+              ) : (
+                <div className="rounded-2xl border border-border-warm bg-surface-warm p-6 sm:p-8">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
+                    ŞEFFAF SÜREÇ YÖNETİMİ
+                  </p>
+                  <h2 className="font-display mt-1 text-2xl font-semibold text-text-primary">
+                    Nasıl Ulaştırıyoruz?
+                  </h2>
+                  <div className="mt-6 space-y-4">
+                    {detail.steps.map((step) => (
+                      <div
+                        key={step.step}
+                        className="flex items-start gap-4 rounded-xl border border-border-warm bg-white p-4"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white tabular-nums">
+                          {step.step}
+                        </span>
+                        <div>
+                          <h3 className="text-base font-semibold text-text-primary">
+                            {step.title}
+                          </h3>
+                          <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+                            {step.description}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Module 3: Gallery & Lightbox */}
               <div>

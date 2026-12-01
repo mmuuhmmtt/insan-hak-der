@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BANK_ACCOUNTS } from "@/data/bank-accounts";
 import { SITE_CONFIG } from "@/data/site-config";
 import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
@@ -147,11 +147,21 @@ export function StickyServiceDonationBox({
         </Link>
 
         <a
+          href={SITE_CONFIG.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green hover:text-white"
+        >
+          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>WhatsApp Bilgi & Dekont: {SITE_CONFIG.contact.secondaryPhoneDisplay}</span>
+        </a>
+
+        <a
           href={SITE_CONFIG.contact.phoneHref}
           className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-surface-warm-alt px-4 text-xs font-semibold text-text-secondary transition-colors hover:text-text-primary"
         >
           <Phone className="h-3.5 w-3.5 text-brand-green-text" aria-hidden="true" />
-          <span>Bilgi & Teyit: {SITE_CONFIG.contact.phoneDisplay}</span>
+          <span>Sabit Hat: {SITE_CONFIG.contact.phoneDisplay}</span>
         </a>
       </div>
 

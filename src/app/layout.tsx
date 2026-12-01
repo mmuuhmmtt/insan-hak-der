@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
+import { FloatingUtilityButtons } from "@/components/layout/FloatingUtilityButtons";
 
 const lora = Lora({
   variable: "--font-lora",
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileBottomBar />
+        <FloatingUtilityButtons />
       </body>
     </html>
   );

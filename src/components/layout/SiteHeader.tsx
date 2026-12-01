@@ -3,9 +3,52 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, HeartHandshake, Menu, Phone, X } from "lucide-react";
+import {
+  ChevronDown,
+  HeartHandshake,
+  Landmark,
+  Mail,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
+
+function SocialIcon({
+  socialKey,
+}: {
+  socialKey: (typeof SITE_CONFIG.social)[number]["key"];
+}) {
+  if (socialKey === "facebook") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3Z" />
+      </svg>
+    );
+  }
+  if (socialKey === "x") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z" />
+      </svg>
+    );
+  }
+  if (socialKey === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+      <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.6 28.6 0 0 0 2 12a28.6 28.6 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.6 28.6 0 0 0 22 12a28.6 28.6 0 0 0-.42-4.81ZM10 15.1V8.9L15.4 12 10 15.1Z" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,7 +56,17 @@ export function SiteHeader() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileCorpOpen, setMobileCorpOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    function onScroll() {
+      setIsScrolled(window.scrollY > 44);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -58,31 +111,116 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[80px] max-w-[1380px] items-center justify-between px-4 sm:h-[88px] sm:px-6 lg:h-[108px] lg:px-8">
+      {/* Top Accent Line + Utility Bar (scrolls out cleanly as navbar locks sticky) */}
+      <div className="bg-surface-warm">
+        <div
+          className="h-[3px] w-full bg-gradient-to-r from-brand-green via-brand-green-accent to-brand-red"
+          aria-hidden="true"
+        />
+        <div className="hidden lg:block">
+          <div className="mx-auto flex h-12 max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-4 text-xs font-medium text-text-secondary">
+              {SITE_CONFIG.contact.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="inline-flex items-center gap-1.5 tabular-nums transition-colors hover:text-brand-green-text"
+                >
+                  <Phone className="h-3.5 w-3.5 text-brand-green-accent" aria-hidden="true" />
+                  <span>{phone.display}</span>
+                </a>
+              ))}
+              <span className="h-3 w-px bg-border-warm" aria-hidden="true" />
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-green-text"
+              >
+                <Mail className="h-3.5 w-3.5 text-brand-green-accent" aria-hidden="true" />
+                <span>{SITE_CONFIG.contact.email}</span>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5" aria-label="Sosyal medya hesaplarımız">
+                {SITE_CONFIG.social.map((item) => (
+                  <a
+                    key={item.key}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    title={item.label}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-warm bg-white text-text-secondary transition-colors hover:border-brand-green-accent hover:bg-brand-green-soft hover:text-brand-green-text"
+                  >
+                    <SocialIcon socialKey={item.key} />
+                  </a>
+                ))}
+              </div>
+
+              <span className="mx-1 h-4 w-px bg-border-warm" aria-hidden="true" />
+
+              <Link
+                href="/bagis-yap#hesap-numaralari"
+                onClick={closeDesktopMenus}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-green px-3.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-brand-green-hover"
+              >
+                <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Hesaplarımız</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Sticky Navbar (Floating Rounded Card at Top -> Full-Width Sticky on Scroll) */}
+      <header
+        className={`sticky top-0 z-50 transition-all duration-200 ${
+          isScrolled
+            ? "border-b border-border-subtle bg-white/95 shadow-sm backdrop-blur-md"
+            : "border-b border-border-subtle bg-white/95 backdrop-blur-md lg:border-b-0 lg:bg-surface-warm lg:pb-2.5 lg:backdrop-blur-none"
+        }`}
+      >
+        <div
+          className={`mx-auto max-w-[1380px] transition-all duration-200 ${
+            isScrolled ? "px-4 sm:px-6 lg:px-8" : "px-4 sm:px-6 lg:px-8"
+          }`}
+        >
+          <div
+            className={`relative flex items-center justify-between transition-all duration-200 ${
+              isScrolled
+                ? "h-[76px] sm:h-[82px] lg:h-[84px]"
+                : "h-[76px] sm:h-[84px] lg:h-[92px] lg:rounded-2xl lg:border lg:border-border-warm/90 lg:bg-white lg:px-5 lg:shadow-[0_8px_28px_rgba(20,26,22,0.08)]"
+            }`}
+          >
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeDesktopMenus}
-          className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-4"
+          className="group flex items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 lg:gap-3.5"
         >
-          <div className="relative h-16 w-16 shrink-0 sm:h-[72px] sm:w-[72px] lg:h-[90px] lg:w-[90px] xl:h-[96px] xl:w-[96px]">
+          <div
+            className={`relative shrink-0 transition-all duration-200 ${
+              isScrolled
+                ? "h-14 w-14 sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px]"
+                : "h-14 w-14 sm:h-[68px] sm:w-[68px] lg:h-[80px] lg:w-[80px]"
+            }`}
+          >
             <Image
               src={SITE_CONFIG.logoUrl}
               alt="İnsan Hak Der Logosu"
               fill
-              sizes="(max-width: 640px) 64px, (max-width: 1024px) 72px, 96px"
+              sizes="(max-width: 640px) 56px, (max-width: 1024px) 68px, 80px"
               className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
               priority
             />
           </div>
           <div className="leading-none">
-            <span className="font-display block text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[26px] xl:text-[28px]">
+            <span className="font-display block text-xl font-extrabold tracking-tight sm:text-2xl lg:text-[25px] xl:text-[27px]">
               <span className="text-brand-green">İNSAN </span>
               <span className="text-brand-red">HAK </span>
               <span className="text-text-primary">DER</span>
             </span>
-            <span className="mt-1 hidden text-xs font-semibold tracking-wide text-text-secondary sm:block lg:text-[14px]">
+            <span className="mt-1 hidden text-xs font-semibold tracking-wide text-text-secondary sm:block lg:text-[13px]">
               İnsan Hakları ve Hizmet Derneği
             </span>
           </div>
@@ -308,6 +446,7 @@ export function SiteHeader() {
             )}
           </button>
         </div>
+          </div>
         </div>
       </header>
 
@@ -315,7 +454,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[80px] z-50 h-[calc(100dvh-80px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[88px] sm:h-[calc(100dvh-88px)] lg:hidden"
+          className="fixed inset-x-0 top-[79px] z-50 h-[calc(100dvh-79px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[87px] sm:h-[calc(100dvh-87px)] lg:hidden"
         >
           <nav aria-label="Mobil menü" className="space-y-1 pb-8">
             <Link
@@ -441,13 +580,18 @@ export function SiteHeader() {
                 <HeartHandshake className="h-5 w-5" aria-hidden="true" />
                 <span>BAĞIŞ YAP (IBAN BİLGİLERİ)</span>
               </Link>
-              <a
-                href={SITE_CONFIG.contact.phoneHref}
-                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface-warm px-4 text-sm font-semibold text-text-primary"
-              >
-                <Phone className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
-                <span>Dernek Telefonu: {SITE_CONFIG.contact.phoneDisplay}</span>
-              </a>
+              {SITE_CONFIG.contact.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface-warm px-4 text-sm font-semibold text-text-primary tabular-nums"
+                >
+                  <Phone className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
+                  <span>
+                    {phone.label}: {phone.display}
+                  </span>
+                </a>
+              ))}
             </div>
           </nav>
         </div>

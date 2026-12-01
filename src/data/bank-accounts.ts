@@ -53,7 +53,7 @@ export const DONATION_FAQS: { question: string; answer: string }[] = [
   {
     question: "EFT / havale yaptıktan sonra bilgi veya dekont paylaşmam gerekir mi?",
     answer:
-      "Özel bir bağış alanı belirtmek, dekont teyidi almak veya bilgilendirme dönüşü istemek için dilediğiniz zaman 0 312 231 45 45 numaralı telefondan ya da İletişim sayfamız üzerinden bize ulaşabilirsiniz.",
+      "Özel bir bağış alanı belirtmek, dekont teyidi almak veya bilgilendirme dönüşü istemek için dilediğiniz zaman 0 312 231 45 45 veya 0 553 553 59 99 numaralı telefonlardan ya da İletişim sayfamız üzerinden bize ulaşabilirsiniz.",
   },
   {
     question: "Yurt dışından SWIFT veya döviz hesabına nasıl bağış yapabilirim?",
@@ -63,6 +63,6 @@ export const DONATION_FAQS: { question: string; answer: string }[] = [
   {
     question: "Elden bağış yapmak veya makbuz/dekont teyidi almak için nasıl ulaşabilirim?",
     answer:
-      "GMK Bulvarı 55/3 Maltepe / Ankara adresindeki Genel Merkezimizi ziyaret edebilir ya da 0 312 231 45 45 numaralı telefon ve İletişim sayfamız üzerinden bize ulaşarak elden bağış veya dekont teyidi alabilirsiniz.",
+      "GMK Bulvarı 55/3 Maltepe / Ankara adresindeki Genel Merkezimizi ziyaret edebilir ya da 0 312 231 45 45 ve 0 553 553 59 99 numaralı telefonlar ile İletişim sayfamız üzerinden bize ulaşarak elden bağış veya dekont teyidi alabilirsiniz.",
   },
 ];
