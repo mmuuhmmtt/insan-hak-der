@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, Phone, ShieldCheck } from "lucide-react";
 import { BANK_ACCOUNTS } from "@/data/bank-accounts";
 import { SITE_CONFIG } from "@/data/site-config";
 import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode, ServiceAccentTone } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 interface StickyServiceDonationBoxProps {
   serviceSlug: string;
@@ -152,7 +153,7 @@ export function StickyServiceDonationBox({
           rel="noopener noreferrer"
           className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green hover:text-white"
         >
-          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+          <WhatsAppIcon className="h-3.5 w-3.5" />
           <span>WhatsApp Bilgi & Dekont: {SITE_CONFIG.contact.secondaryPhoneDisplay}</span>
         </a>
 

@@ -1,3 +1,9 @@
+const WHATSAPP_NUMBER = "905535535999";
+
+export function buildWhatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const SITE_CONFIG = {
   shortName: "İnsan Hak-Der",
   fullName: "İnsan Hakları ve Hizmet Derneği",
@@ -9,8 +15,10 @@ export const SITE_CONFIG = {
     phoneHref: "tel:+903122314545",
     secondaryPhoneDisplay: "0 553 553 59 99",
     secondaryPhoneHref: "tel:+905535535999",
-    whatsappHref:
-      "https://wa.me/905535535999?text=Merhaba%2C%20%C4%B0nsan%20Hak-Der%20%C3%A7al%C4%B1%C5%9Fmalar%C4%B1%20ve%20ba%C4%9F%C4%B1%C5%9F%20bilgileri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.",
+    whatsappNumber: WHATSAPP_NUMBER,
+    whatsappHref: buildWhatsAppUrl(
+      "Merhaba, İnsan Hak-Der çalışmaları ve bağış bilgileri hakkında bilgi almak istiyorum."
+    ),
     phones: [
       {
         label: "Sabit Hat",

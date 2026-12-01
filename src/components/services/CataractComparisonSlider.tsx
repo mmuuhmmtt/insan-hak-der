@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Eye, Landmark, MessageCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, Landmark } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const COMPARISON_IMAGE_URL =
   "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png";
@@ -173,7 +174,7 @@ export function CataractComparisonSlider() {
             rel="noopener noreferrer"
             className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-brand-green-accent/40 bg-white px-4 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green-soft sm:text-sm"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
             <span>WhatsApp Bilgi Al</span>
           </a>
         </div>

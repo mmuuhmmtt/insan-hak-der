@@ -4,14 +4,14 @@ import {
   Droplets,
   Landmark,
   MapPin,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   UserCheck,
   Video,
   Wrench,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site-config";
+import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site-config";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const WELL_MODELS = [
   {
@@ -139,7 +139,7 @@ export function SuKuyusuShowcase() {
             rel="noopener noreferrer"
             className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-[#25D366] px-4 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#1ebe5d] sm:text-sm"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4" />
             <span>WhatsApp İsim Bildir</span>
           </a>
         </div>
@@ -206,14 +206,14 @@ export function SuKuyusuShowcase() {
                     <span>IBAN Hesapları</span>
                   </Link>
                   <a
-                    href={`https://wa.me/905535535999?text=${encodeURIComponent(
+                    href={buildWhatsAppUrl(
                       `Merhaba, "${well.title}" hakkında güncel bedel ve süreç bilgisi almak istiyorum.`
-                    )}`}
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-brand-green-accent/40 bg-brand-green-soft px-3.5 text-xs font-semibold text-brand-green-text transition-colors hover:bg-brand-green hover:text-white sm:text-sm"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp Bilgi Al</span>
                   </a>
                 </div>
