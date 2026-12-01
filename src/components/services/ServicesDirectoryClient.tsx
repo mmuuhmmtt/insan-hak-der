@@ -79,7 +79,7 @@ export function ServicesDirectoryClient() {
         </div>
       </div>
 
-      {/* Results Grid (Same 4-Column Portrait Card System) */}
+      {/* Results Grid (Compact Landscape Card System) */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-border-subtle bg-white p-10 text-center">
           <p className="text-base font-semibold text-text-primary">
@@ -97,11 +97,12 @@ export function ServicesDirectoryClient() {
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((service) => (
             <ServicePortraitCard
               key={service.slug}
               service={service}
+              variant="landscape"
               subLabel={service.groupLabel}
             />
           ))}

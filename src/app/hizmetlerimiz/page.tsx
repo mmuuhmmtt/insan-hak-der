@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export default function HizmetlerimizPage() {
   return (
     <div className="bg-surface-neutral">
-      <section className="border-b border-border-warm bg-surface-warm py-10 lg:py-14">
+      <section className="border-b border-border-warm bg-surface-warm py-7 lg:py-10">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb items={[{ label: "Hizmetlerimiz" }]} />
-          <h1 className="font-display mt-5 text-[30px] leading-tight font-bold text-text-primary sm:text-[38px] lg:text-[42px]">
+          <h1 className="font-display mt-4 text-[28px] leading-tight font-bold text-text-primary sm:text-[34px] lg:text-[38px]">
             Hizmetlerimiz
           </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-secondary sm:text-base">
             Acil kriz müdahalelerinden kalıcı eser ve imar projelerine, eğitim ve
             sağlıktan insani diplomasiye kadar tüm faaliyet alanlarımızı grup
             filtreleri veya arama ile inceleyebilirsiniz.
@@ -25,7 +25,7 @@ export default function HizmetlerimizPage() {
         </div>
       </section>
 
-      <section className="py-10 lg:py-14">
+      <section className="py-7 lg:py-10">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <ServicesDirectoryClient />
         </div>

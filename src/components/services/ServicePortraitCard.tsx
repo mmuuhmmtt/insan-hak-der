@@ -113,13 +113,16 @@ const SERVICE_PORTRAIT_THEMES: Record<string, PortraitTheme> = {
 export function ServicePortraitCard({
   service,
   subLabel,
+  variant = "portrait",
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
 }: {
   service: ServiceCategory;
   subLabel?: string;
+  variant?: "portrait" | "landscape";
   sizes?: string;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const isLandscape = variant === "landscape";
 
   const theme = SERVICE_PORTRAIT_THEMES[service.slug] ?? {
     overlayTitle: service.title.toLocaleUpperCase("tr-TR"),
@@ -140,7 +143,13 @@ export function ServicePortraitCard({
       href={`/hizmetlerimiz/${service.slug}`}
       className="group flex flex-col items-center rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
     >
-      <div className="relative aspect-[9/15] w-full overflow-hidden rounded-2xl border border-border-warm/70 shadow-md transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+      <div
+        className={`relative w-full overflow-hidden border border-border-warm/70 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-lg ${
+          isLandscape
+            ? "aspect-[16/10] rounded-xl shadow-sm"
+            : "aspect-[9/15] rounded-2xl shadow-md group-hover:shadow-xl"
+        }`}
+      >
         {/* Backdrop Fallback */}
         <div
           className={`absolute inset-0 bg-gradient-to-br ${theme.backdropClass}`}
@@ -156,22 +165,34 @@ export function ServicePortraitCard({
             className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center pb-16 opacity-25">
+          <div
+            className={`absolute inset-0 flex items-center justify-center opacity-25 ${
+              isLandscape ? "pb-8" : "pb-16"
+            }`}
+          >
             <ServiceIcon
               iconKey={service.iconKey}
-              className="h-24 w-24 text-white"
+              className={isLandscape ? "h-14 w-14 text-white" : "h-24 w-24 text-white"}
             />
           </div>
         )}
 
         {/* Bottom Tinted Gradient Overlay */}
         <div
-          className={`absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t ${theme.gradientClass}`}
+          className={`absolute inset-x-0 bottom-0 bg-gradient-to-t ${
+            isLandscape ? "h-[68%]" : "h-[58%]"
+          } ${theme.gradientClass}`}
         />
 
         {/* Top Urgent Badge */}
         {service.accentTone === "red" ? (
-          <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-brand-red/90 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-xs">
+          <span
+            className={`absolute inline-flex items-center gap-1.5 rounded-full bg-brand-red/90 font-bold text-white shadow-xs backdrop-blur-xs ${
+              isLandscape
+                ? "top-2.5 left-2.5 px-2 py-0.5 text-[10px]"
+                : "top-3.5 left-3.5 px-2.5 py-1 text-[11px]"
+            }`}
+          >
             <span
               className="h-1.5 w-1.5 rounded-full bg-white"
               aria-hidden="true"
@@ -181,19 +202,33 @@ export function ServicePortraitCard({
         ) : null}
 
         {/* Bold Uppercase Title Overlaid Inside Card Bottom */}
-        <div className="absolute inset-x-0 bottom-0 p-5 text-center">
-          <span className="font-display block text-[21px] leading-[1.08] font-extrabold tracking-tight text-white uppercase italic drop-shadow-sm sm:text-[23px]">
+        <div
+          className={`absolute inset-x-0 bottom-0 text-center ${
+            isLandscape ? "p-3.5" : "p-5"
+          }`}
+        >
+          <span
+            className={`font-display block leading-[1.08] font-extrabold tracking-tight text-white uppercase italic drop-shadow-sm ${
+              isLandscape
+                ? "text-base sm:text-[17px]"
+                : "text-[21px] sm:text-[23px]"
+            }`}
+          >
             {theme.overlayTitle}
           </span>
         </div>
       </div>
 
       {/* Centered Title-Case Label Below Card */}
-      <span className="mt-3.5 text-center text-base font-bold text-brand-green-text transition-colors group-hover:text-brand-green">
+      <span
+        className={`text-center font-bold text-brand-green-text transition-colors group-hover:text-brand-green ${
+          isLandscape ? "mt-2.5 text-sm sm:text-[15px]" : "mt-3.5 text-base"
+        }`}
+      >
         {service.title}
       </span>
       {subLabel ? (
-        <span className="mt-0.5 text-center text-xs font-medium text-text-muted">
+        <span className="mt-0.5 text-center text-[11px] font-medium text-text-muted">
           {subLabel}
         </span>
       ) : null}
