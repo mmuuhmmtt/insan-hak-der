@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ServiceCategory } from "@/types/site";
 import type { ServiceDetailContent } from "@/data/service-details";
+import { SERVICE_QUOTES_BY_SLUG } from "@/data/service-quotes";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -10,6 +11,7 @@ import { ServiceGalleryLightbox } from "@/components/services/ServiceGalleryLigh
 import { ServiceFaqAccordion } from "@/components/services/ServiceFaqAccordion";
 import { CataractComparisonSlider } from "@/components/services/CataractComparisonSlider";
 import { SuKuyusuShowcase } from "@/components/services/SuKuyusuShowcase";
+import { ServiceSpiritualQuotes } from "@/components/services/ServiceSpiritualQuotes";
 
 interface ServiceDetailTemplateProps {
   service: ServiceCategory;
@@ -23,6 +25,7 @@ export function ServiceDetailTemplate({
   relatedServices,
 }: ServiceDetailTemplateProps) {
   const isRed = service.accentTone === "red";
+  const spiritualSection = SERVICE_QUOTES_BY_SLUG[service.slug];
 
   return (
     <div className="bg-background">
@@ -162,6 +165,11 @@ export function ServiceDetailTemplate({
                   </div>
                 </div>
               )}
+
+              {/* Module 2.5: Service-Specific Quran & Hadith Cards */}
+              {spiritualSection ? (
+                <ServiceSpiritualQuotes section={spiritualSection} />
+              ) : null}
 
               {/* Module 3: Gallery & Lightbox */}
               <div>

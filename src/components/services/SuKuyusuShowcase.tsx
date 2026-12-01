@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  BookOpen,
   CheckCircle2,
   Droplets,
   Landmark,
@@ -288,43 +287,6 @@ export function SuKuyusuShowcase() {
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Quran & Hadith Cards */}
-      <div>
-        <h2 className="font-display text-2xl font-semibold text-text-primary sm:text-[28px]">
-          Su, Sadakanın En Faziletlisi
-        </h2>
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <article className="rounded-2xl border border-brand-green-accent/25 bg-brand-green-soft/55 p-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-green px-3 py-1 text-xs font-bold text-white">
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              Kur&apos;ân-ı Kerîm
-            </span>
-            <p className="font-display mt-4 text-lg leading-relaxed font-semibold text-text-primary">
-              &ldquo;Her canlı şeyi sudan yarattık. Hâlâ inanmıyorlar mı?&rdquo;
-            </p>
-            <p className="mt-2.5 text-xs font-semibold text-brand-green-text">
-              Enbiyâ Suresi, 30. Ayet
-            </p>
-          </article>
-
-          <article className="rounded-2xl border border-brand-green-accent/25 bg-brand-green-soft/55 p-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-green px-3 py-1 text-xs font-bold text-white">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Hadîs-i Şerîf
-            </span>
-            <p className="font-display mt-4 text-lg leading-relaxed font-semibold text-text-primary">
-              Sa&apos;d bin Ubâde (r.a.): &ldquo;Ey Allah&apos;ın Resûlü! Annem
-              vefat etti, onun adına hangi sadaka daha faziletlidir?&rdquo; diye
-              sordu. Peygamber Efendimiz (s.a.v.): &ldquo;Su dağıtmaktır&rdquo;
-              buyurdu.
-            </p>
-            <p className="mt-2.5 text-xs font-semibold text-brand-green-text">
-              Ebû Dâvûd, Zekât 41; Nesâî, Vesâyâ 9
-            </p>
-          </article>
         </div>
       </div>
     </div>
