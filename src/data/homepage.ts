@@ -23,10 +23,10 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
     secondaryCtaLabel: "Çalışmayı İncele",
     secondaryCtaHref: "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
-    imageUrl: null,
+    imageUrl: "/images/hero/hero-gazze.jpg",
     imageAlt:
       "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
-    objectPositionClass: "object-[center_35%]",
+    objectPositionClass: "object-[center_30%]",
   },
   {
     id: "slide-su-kuyusu",
@@ -44,9 +44,9 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",
     secondaryCtaHref: "/hizmetlerimiz/su-kuyusu-calismalari",
-    imageUrl: null,
+    imageUrl: "/images/hero/hero-su-kuyusu.jpg",
     imageAlt: "Su kuyusu kalıcı eser çalışması – İnsan Hak-Der",
-    objectPositionClass: "object-center",
+    objectPositionClass: "object-[center_35%]",
   },
   {
     id: "slide-yetim",
@@ -68,7 +68,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=yetim-hamiligi",
     secondaryCtaLabel: "Detaylı Bilgi",
     secondaryCtaHref: "/hizmetlerimiz/yetim-hamiligi",
-    imageUrl: null,
+    imageUrl: "/images/hero/hero-yetim.jpg",
     imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
     objectPositionClass: "object-[center_30%]",
   },
@@ -88,9 +88,9 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",
     secondaryCtaHref: "/hizmetlerimiz/kurban-calismalari",
-    imageUrl: null,
+    imageUrl: "/images/hero/hero-kurban.jpg",
     imageAlt: "Kurban emanetleri dağıtım çalışması – İnsan Hak-Der",
-    objectPositionClass: "object-center",
+    objectPositionClass: "object-[center_35%]",
   },
 ];
 

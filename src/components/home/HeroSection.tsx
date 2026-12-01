@@ -12,7 +12,7 @@ import {
 import { HERO_SLIDES } from "@/data/homepage";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 
-const AUTO_ADVANCE_MS = 9500;
+const AUTO_ADVANCE_MS = 7000;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -106,17 +106,17 @@ export function HeroSection() {
                 ) : null}
 
                 {/* Forest-Green Directional Scrim for High Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#091c0d]/95 via-[#0e2914]/75 to-[#0e2914]/30 lg:bg-gradient-to-r lg:from-[#091c0d]/95 lg:via-[#103017]/75 lg:to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#091c0d]/92 via-[#0e2914]/65 to-[#0e2914]/20 lg:bg-gradient-to-r lg:from-[#091c0d]/92 lg:via-[#103017]/55 lg:to-transparent" />
               </div>
             );
           })}
 
-          {/* Left / Right Glass Navigation Arrows (Desktop) */}
+          {/* Left / Right Glass Navigation Arrows (Desktop & Tablet) */}
           <button
             type="button"
             onClick={goToPrev}
             aria-label="Önceki slayt"
-            className="absolute top-1/2 left-4 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer lg:inline-flex"
+            className="absolute top-1/2 left-3 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer sm:inline-flex lg:left-4 lg:h-12 lg:w-12"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -125,14 +125,14 @@ export function HeroSection() {
             type="button"
             onClick={goToNext}
             aria-label="Sonraki slayt"
-            className="absolute top-1/2 right-4 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer lg:inline-flex"
+            className="absolute top-1/2 right-3 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer sm:inline-flex lg:right-4 lg:h-12 lg:w-12"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
 
           {/* Dynamic Foreground Overlay Content */}
-          <div className="relative z-10 flex h-full min-h-[350px] flex-col justify-end px-5 pt-6 pb-11 sm:min-h-[380px] sm:px-10 sm:py-8 lg:min-h-0 lg:justify-center lg:px-20 lg:py-5">
-            <div className="max-w-xl">
+          <div className="relative z-10 flex h-full min-h-[350px] flex-col justify-end px-5 pt-6 pb-11 sm:min-h-[380px] sm:px-14 sm:py-8 lg:min-h-0 lg:justify-center lg:px-20 lg:py-5">
+            <div key={activeSlide.id} className="hero-text-enter max-w-xl">
               {/* Glass Category Pill */}
               <span
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold backdrop-blur-md ${
