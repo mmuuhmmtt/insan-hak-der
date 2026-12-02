@@ -169,8 +169,11 @@ export function ServicePortraitCard({
               alt={service.imageAlt}
               fill
               sizes={sizes}
+              unoptimized={service.temporaryImageUrl.startsWith("/images/")}
               onError={() => setImageFailed(true)}
-              className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+              className={`object-cover ${
+                isLandscape ? "object-[center_24%]" : "object-center"
+              } transition-transform duration-500 group-hover:scale-[1.04]`}
             />
           </div>
         ) : (
