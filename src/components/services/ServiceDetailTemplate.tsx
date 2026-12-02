@@ -12,6 +12,7 @@ import { ServiceFaqAccordion } from "@/components/services/ServiceFaqAccordion";
 import { CataractComparisonSlider } from "@/components/services/CataractComparisonSlider";
 import { SuKuyusuShowcase } from "@/components/services/SuKuyusuShowcase";
 import { ServiceSpiritualQuotes } from "@/components/services/ServiceSpiritualQuotes";
+import { AudioNarrativeCard } from "@/components/shared/AudioNarrativeCard";
 
 interface ServiceDetailTemplateProps {
   service: ServiceCategory;
@@ -101,6 +102,17 @@ export function ServiceDetailTemplate({
                   accentTone={service.accentTone}
                 />
               </div>
+
+              {/* Orphan Sponsorship Audio Narrative */}
+              {service.slug === "yetim-hamiligi" ? (
+                <AudioNarrativeCard
+                  src="/audio/yetim-hamiligi.mp3"
+                  title="Yetim Değil, Emanet — Gönül Hamiliği"
+                  subtitle="35 ülkede süren yetim çalışmalarımızı, hamilik sürecimizi ve manevi dayanaklarımızı dinleyin."
+                  badgeLabel="Sesli Anlatım"
+                  durationFallback="07:06"
+                />
+              ) : null}
 
               {/* Module 1: Overview */}
               <div>

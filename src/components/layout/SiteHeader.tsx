@@ -80,43 +80,48 @@ function DesktopHeaderBar({
   return (
     <div
       className={`relative flex items-center justify-between ${
-        compact ? "h-[82px]" : "h-[92px]"
+        compact ? "h-[90px]" : "h-[104px]"
       }`}
     >
       {/* Brand Logo */}
       <Link
         href="/"
         onClick={onCloseAll}
-        className="group flex items-center gap-3.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+        className="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 xl:gap-3"
       >
-        <div
-          className={`relative shrink-0 ${
-            compact ? "h-[66px] w-[66px]" : "h-[78px] w-[78px]"
+        <Image
+          src={SITE_CONFIG.logoUrl}
+          alt="İnsan Hak-Der Amblemi"
+          width={783}
+          height={751}
+          sizes={compact ? "80px" : "92px"}
+          priority
+          className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] ${
+            compact ? "h-[64px] xl:h-[74px]" : "h-[68px] xl:h-[86px]"
           }`}
-        >
-          <Image
-            src={SITE_CONFIG.logoUrl}
-            alt="İnsan Hak Der Logosu"
-            fill
-            sizes={compact ? "66px" : "78px"}
-            className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-            priority
-          />
-        </div>
-        <div className="leading-none">
-          <span
-            className={`font-display block font-extrabold tracking-tight ${
-              compact ? "text-[24px] xl:text-[26px]" : "text-[25px] xl:text-[27px]"
-            }`}
-          >
-            <span className="text-brand-green">İNSAN </span>
-            <span className="text-brand-red">HAK </span>
-            <span className="text-text-primary">DER</span>
-          </span>
-          <span className="mt-1 block text-[13px] font-semibold tracking-wide text-text-secondary">
-            İnsan Hakları ve Hizmet Derneği
-          </span>
-        </div>
+        />
+        <Image
+          src={SITE_CONFIG.wordmarkUrl}
+          alt="İnsan Hakları ve Hizmet Derneği — Human Rights and Aid Organization"
+          width={495}
+          height={188}
+          unoptimized
+          priority
+          className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.01] ${
+            compact ? "h-[52px] xl:h-[60px]" : "h-[56px] xl:h-[70px]"
+          }`}
+        />
+        <Image
+          src={SITE_CONFIG.flagUrl}
+          alt="Türk Bayrağı"
+          width={120}
+          height={120}
+          unoptimized
+          priority
+          className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] ${
+            compact ? "h-[50px] xl:h-[58px]" : "h-[54px] xl:h-[68px]"
+          }`}
+        />
       </Link>
 
       {/* Desktop 7-Item Navigation */}
@@ -124,7 +129,7 @@ function DesktopHeaderBar({
         <Link
           href="/"
           onClick={onCloseAll}
-          className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
+          className="rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3 xl:text-sm"
         >
           ANASAYFA
         </Link>
@@ -140,7 +145,7 @@ function DesktopHeaderBar({
             aria-expanded={corporateOpen}
             aria-controls={`${idPrefix}-corporate-menu`}
             onClick={onToggleCorporate}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3 xl:text-sm"
           >
             <span>KURUMSAL</span>
             <ChevronDown
@@ -187,7 +192,7 @@ function DesktopHeaderBar({
             aria-expanded={servicesOpen}
             aria-controls={`${idPrefix}-services-megamenu`}
             onClick={onToggleServices}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text cursor-pointer xl:px-3 xl:text-sm"
           >
             <span>HİZMETLERİMİZ</span>
             <ChevronDown
@@ -273,21 +278,21 @@ function DesktopHeaderBar({
         <Link
           href="/galeri"
           onClick={onCloseAll}
-          className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
+          className="rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3 xl:text-sm"
         >
           GALERİ
         </Link>
         <Link
           href="/blog"
           onClick={onCloseAll}
-          className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
+          className="rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3 xl:text-sm"
         >
           BLOG
         </Link>
         <Link
           href="/iletisim"
           onClick={onCloseAll}
-          className="rounded-lg px-2.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3"
+          className="rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3 xl:text-sm"
         >
           İLETİŞİM
         </Link>
@@ -295,7 +300,7 @@ function DesktopHeaderBar({
         <Link
           href="/bagis-yap"
           onClick={onCloseAll}
-          className="ml-2 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35"
+          className="ml-1.5 inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-brand-green px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 xl:ml-2 xl:px-4 xl:text-sm"
         >
           <HeartHandshake className="h-4 w-4" aria-hidden="true" />
           <span>BAĞIŞ YAP</span>
@@ -476,10 +481,10 @@ export function SiteHeader() {
       {/* Desktop Scrolled Full-Width Sticky Header (Slides Smoothly Down Once Floating Card Scrolls Out) */}
       <header
         aria-hidden={!isStickyActive}
-        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-border-subtle bg-white/95 shadow-sm backdrop-blur-md transition-transform duration-200 ease-out lg:block ${
+        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-border-subtle bg-white shadow-sm transition-all duration-200 ease-out lg:block ${
           isStickyActive
-            ? "translate-y-0"
-            : "-translate-y-full pointer-events-none"
+            ? "translate-none opacity-100"
+            : "-translate-y-full opacity-0 pointer-events-none"
         }`}
       >
         <div className="mx-auto max-w-[1380px] px-8">
@@ -500,33 +505,40 @@ export function SiteHeader() {
       </header>
 
       {/* Mobile Sticky Header */}
-      <header className="sticky top-0 z-50 border-b border-border-subtle bg-white/95 backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex h-[76px] max-w-[1380px] items-center justify-between px-4 sm:h-[84px] sm:px-6">
+      <header className="sticky top-0 z-50 border-b border-border-subtle bg-white lg:hidden">
+        <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between px-4 sm:h-[92px] sm:px-6">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="group flex items-center gap-3 rounded-xl py-1 pr-2"
+            className="group flex items-center gap-2 rounded-xl py-1 pr-2 sm:gap-2.5"
           >
-            <div className="relative h-14 w-14 shrink-0 sm:h-[68px] sm:w-[68px]">
-              <Image
-                src={SITE_CONFIG.logoUrl}
-                alt="İnsan Hak Der Logosu"
-                fill
-                sizes="(max-width: 640px) 56px, 68px"
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="leading-none">
-              <span className="font-display block text-xl font-extrabold tracking-tight sm:text-2xl">
-                <span className="text-brand-green">İNSAN </span>
-                <span className="text-brand-red">HAK </span>
-                <span className="text-text-primary">DER</span>
-              </span>
-              <span className="mt-1 hidden text-xs font-semibold tracking-wide text-text-secondary sm:block">
-                İnsan Hakları ve Hizmet Derneği
-              </span>
-            </div>
+            <Image
+              src={SITE_CONFIG.logoUrl}
+              alt="İnsan Hak-Der Amblemi"
+              width={783}
+              height={751}
+              sizes="(max-width: 640px) 56px, 70px"
+              priority
+              className="h-[52px] w-auto shrink-0 object-contain sm:h-[66px]"
+            />
+            <Image
+              src={SITE_CONFIG.wordmarkUrl}
+              alt="İnsan Hakları ve Hizmet Derneği — Human Rights and Aid Organization"
+              width={495}
+              height={188}
+              unoptimized
+              priority
+              className="h-[42px] w-auto shrink-0 object-contain sm:h-[54px]"
+            />
+            <Image
+              src={SITE_CONFIG.flagUrl}
+              alt="Türk Bayrağı"
+              width={120}
+              height={120}
+              unoptimized
+              priority
+              className="hidden h-[38px] w-auto shrink-0 object-contain min-[410px]:block sm:h-[52px]"
+            />
           </Link>
 
           <div className="flex items-center gap-2">
@@ -559,7 +571,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[76px] z-50 h-[calc(100dvh-76px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[84px] sm:h-[calc(100dvh-84px)] lg:hidden"
+          className="fixed inset-x-0 top-[82px] z-50 h-[calc(100dvh-82px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[92px] sm:h-[calc(100dvh-92px)] lg:hidden"
         >
           <nav aria-label="Mobil menü" className="space-y-1 pb-8">
             <Link

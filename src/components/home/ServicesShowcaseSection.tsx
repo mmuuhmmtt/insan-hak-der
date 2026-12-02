@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { ServicePortraitCard } from "@/components/services/ServicePortraitCard";
 
@@ -21,14 +21,41 @@ const PROJECT_SHOWCASE_SLUGS: readonly (readonly string[])[] = [
   ],
 ];
 
+const CARD_STAGGER_CLASSES = [
+  "delay-0",
+  "delay-75",
+  "delay-150",
+  "delay-200",
+] as const;
+
 export function ServicesShowcaseSection() {
   const [activePage, setActivePage] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const totalPages = PROJECT_SHOWCASE_SLUGS.length;
 
-  const currentSlugs =
-    PROJECT_SHOWCASE_SLUGS[activePage] ?? PROJECT_SHOWCASE_SLUGS[0];
-  const currentItems = currentSlugs
-    .map((slug) => SERVICE_CATEGORIES.find((item) => item.slug === slug))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const pages = PROJECT_SHOWCASE_SLUGS.map((slugs) =>
+    slugs
+      .map((slug) => SERVICE_CATEGORIES.find((item) => item.slug === slug))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+  );
+
+  const goToPage = (pageIndex: number) => {
+    const normalized = ((pageIndex % totalPages) + totalPages) % totalPages;
+    setActivePage(normalized);
+  };
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) < 40) return;
+    goToPage(deltaX > 0 ? activePage + 1 : activePage - 1);
+  };
 
   return (
     <section
@@ -51,37 +78,99 @@ export function ServicesShowcaseSection() {
           </p>
         </div>
 
-        {/* 4-Column Portrait Card Row */}
-        <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {currentItems.map((service) => (
-            <ServicePortraitCard key={service.slug} service={service} />
-          ))}
+        {/* Smooth Sliding 4-Column Portrait Showcase */}
+        <div className="relative mt-9">
+          <div
+            className="-mx-2 overflow-hidden px-2 py-4 -my-4"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{
+                transform: `translate3d(-${activePage * 100}%, 0, 0)`,
+              }}
+            >
+              {pages.map((pageItems, pageIdx) => {
+                const isCurrent = pageIdx === activePage;
+                return (
+                  <div
+                    key={pageIdx}
+                    aria-hidden={!isCurrent}
+                    inert={!isCurrent}
+                    className={`w-full shrink-0 px-1 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isCurrent
+                        ? "opacity-100 scale-100"
+                        : "pointer-events-none opacity-25 scale-[0.97]"
+                    }`}
+                  >
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                      {pageItems.map((service, cardIdx) => (
+                        <div
+                          key={service.slug}
+                          className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            CARD_STAGGER_CLASSES[cardIdx] ?? "delay-0"
+                          } ${
+                            isCurrent
+                              ? "translate-y-0 opacity-100"
+                              : "translate-y-2 opacity-0"
+                          }`}
+                        >
+                          <ServicePortraitCard service={service} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* Centered Pagination Dots */}
-        <div
-          role="tablist"
-          aria-label="Tüm hizmetlerimiz sayfa seçimi"
-          className="mt-7 flex items-center justify-center gap-2.5"
-        >
-          {PROJECT_SHOWCASE_SLUGS.map((_, idx) => {
-            const isCurrent = idx === activePage;
-            return (
-              <button
-                key={idx}
-                type="button"
-                role="tab"
-                aria-selected={isCurrent}
-                aria-label={`${idx + 1}. sayfa projeleri`}
-                onClick={() => setActivePage(idx)}
-                className={`h-3 w-3 rounded-full border transition-all cursor-pointer ${
-                  isCurrent
-                    ? "border-brand-green bg-brand-green scale-110"
-                    : "border-brand-green-accent/60 bg-transparent hover:border-brand-green"
-                }`}
-              />
-            );
-          })}
+        {/* Navigation Controls: Compact Arrows + Pill Dots */}
+        <div className="mt-7 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => goToPage(activePage - 1)}
+            aria-label="Önceki hizmet sayfası"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <div
+            role="tablist"
+            aria-label="Tüm hizmetlerimiz sayfa seçimi"
+            className="flex items-center gap-2 rounded-full border border-border-warm/80 bg-white px-3 py-2 shadow-xs"
+          >
+            {PROJECT_SHOWCASE_SLUGS.map((_, idx) => {
+              const isCurrent = idx === activePage;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={`${idx + 1}. sayfa projeleri`}
+                  onClick={() => goToPage(idx)}
+                  className={`h-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                    isCurrent
+                      ? "w-8 bg-brand-green"
+                      : "w-2.5 bg-brand-green/25 hover:bg-brand-green/55"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => goToPage(activePage + 1)}
+            aria-label="Sonraki hizmet sayfası"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
 
         {/* Link to Full Services Directory */}

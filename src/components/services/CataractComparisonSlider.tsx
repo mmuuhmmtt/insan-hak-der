@@ -3,18 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Eye, Landmark } from "lucide-react";
+import { ChevronLeft, ChevronRight, Landmark } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const COMPARISON_IMAGE_URL =
   "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png";
-
-const PRESETS = [
-  { label: "Kataraktlı Göz (%80)", value: 80 },
-  { label: "Yarı Yarıya (%50)", value: 50 },
-  { label: "Ameliyat Sonrası (%15)", value: 15 },
-] as const;
 
 export function CataractComparisonSlider() {
   const [splitPercent, setSplitPercent] = useState(55);
@@ -100,51 +94,6 @@ export function CataractComparisonSlider() {
             aria-valuetext={`Görselin yüzde ${splitPercent} kadarı kataraktlı göz görünümü`}
             className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
           />
-        </div>
-
-        {/* Interactive Level Bar & Presets */}
-        <div className="flex flex-col gap-3 px-2 pt-3 pb-1.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
-              <Eye className="h-3.5 w-3.5 text-brand-green-text" aria-hidden="true" />
-              <span>Görüş Karşılaştırması:</span>
-            </span>
-            {PRESETS.map((preset) => {
-              const isSelected = splitPercent === preset.value;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => setSplitPercent(preset.value)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-brand-green text-white"
-                      : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2.5 sm:min-w-[200px]">
-            <label
-              htmlFor="cataract-level-range"
-              className="shrink-0 text-xs font-medium text-text-muted"
-            >
-              Kaydır:
-            </label>
-            <input
-              id="cataract-level-range"
-              type="range"
-              min={0}
-              max={100}
-              value={splitPercent}
-              onChange={(e) => setSplitPercent(Number(e.target.value))}
-              className="h-1.5 w-full accent-brand-green cursor-pointer"
-            />
-          </div>
         </div>
       </div>
 

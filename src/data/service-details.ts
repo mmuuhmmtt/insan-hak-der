@@ -453,48 +453,50 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
   "yetim-hamiligi": {
     slug: "yetim-hamiligi",
     heroSubtitle:
-      "Dünya genelinde savaş, yoksulluk ve hastalık nedeniyle ailesini kaybetmiş yetim çocuklarımıza düzenli hami desteğiyle sahip çıkıyoruz.",
+      "Yetim değil, emanet anlayışıyla 25 yılı aşkın süredir Türkiye dâhil 35 ülkede yetim çocuklarımıza maddi ve manevi gönül hamiliği ulaştırıyoruz.",
     overviewParagraphs: [
-      "Dünyada yaklaşık 150 milyon yetim çocuk; savaş, yoksulluk, hastalık ve doğal afetlerin ağır etkileriyle karşı karşıya yaşamaktadır. İnsan Hak-Der olarak yurt içinde ve yurt dışında yetim yavrularımızın yalnızca günlük gıdasını değil, eğitimini, sağlığını ve toplumsal hayata güvenle tutunmasını destekliyoruz.",
-      "Yetim Hamiliği fonumuz ve gönüllü destekçilerimizle çocukların okul devamlılığını sağlıyor; Yetim İstişare Toplantıları ve Dünya Yetimler Günü programlarıyla dayanışma bilincini büyütüyoruz.",
+      "\"Yetim değil, emanet\" anlayışıyla yürüttüğümüz Yetim Hamiliği çalışmalarında himaye eden, sahip çıkan gönül hamileriyle yetim yavrularımızı buluşturuyoruz. Savaşlar, ambargolar, afetler, yoksulluk ve kıtlık gibi nedenlerle korumasız kalan yetim ve öksüz çocuklarımızın sömürü ve suç şebekelerinin hedefi olmaması için 25 yılı aşkın süredir Türkiye dâhil 35 ülkede yüz binlerce yetime umut oluyoruz.",
+      "Biz biliyoruz ki bir çocuğun yalnız kalması sadece karnının aç olması değil; bir sesin, bir ilginin ve bir umudun eksikliğidir. Bu nedenle çocuklarımızı yalnızca uzaktan desteklemiyor; düzenli aile ziyaretleri, hafta sonu etütleri ve sosyal faaliyetlerle yanlarında duruyor, mevsim şartlarına göre gıda, kıyafet, oyuncak ve şekerleme ikramlarıyla hayatlarına dokunuyoruz.",
+      "İlkokuldan üniversite eğitiminin sonuna kadar kitap ve kırtasiye desteğiyle çocuklarımızı eğitime teşvik ediyoruz. Desteklerinizle büyüyüp kendi ayakları üzerinde duran gençlerimiz bugün yetim programlarımızda doğrudan görev almakta; evlilik çağına gelen yetim ve öksüzlerimize de evlilik süreçlerinde maddi ve manevi destek sağlanmaktadır.",
+      "Hedefimiz, her bir emanetimizin hayal kurabildiği, eğitim alabildiği ve sevildiğini bildiği bir gelecek inşa etmektir. Her yıl 1 Ocak tarihinde düzenlediğimiz Yetim Günleri etkinlikleriyle hamilerimizi bir araya getirerek tanışma ve yıl boyu yürütülen çalışmalar hakkında bilgilendirme gerçekleştiriyoruz.",
     ],
     scopes: [
       {
         title: "Eğitim & Kırtasiye Desteği",
-        description: "Okul masrafları, kitap, defter, üniforma ve eğitim takibi.",
+        description: "İlkokuldan üniversite sonuna kadar kitap, kırtasiye ve hafta sonu etüt desteği.",
         iconKey: "graduation-cap",
       },
       {
         title: "Düzenli Gıda & Beslenme",
-        description: "Sağlıklı büyüme için aylık temel gıda ve yaşam desteği.",
+        description: "Mevsim şartlarına uygun düzenli gıda kolisi ve temel yaşam desteği.",
         iconKey: "heart-handshake",
       },
       {
-        title: "Giyim & Bayramlık",
-        description: "Mevsimlik giysi ve bayram dönemlerinde özel kıyafet hediyesi.",
+        title: "Giyim, Oyuncak & Bayramlık",
+        description: "Mevsimlik giysi, oyuncak ve şekerleme ikramlarıyla tebessüm vesilesi.",
         iconKey: "sparkles",
       },
       {
-        title: "Sağlık & Psikososyal İlgi",
-        description: "Temel sağlık kontrolleri ve sosyal etkinliklerle moral desteği.",
+        title: "Ziyaret, Etkinlik & Evlilik Desteği",
+        description: "Düzenli aile ziyaretleri, sosyal faaliyetler ve evlilik çağı desteği.",
         iconKey: "shield-heart",
       },
     ],
     steps: [
       {
         step: "01",
-        title: "Hamilik Niyeti ve Başvuru",
-        description: "Resmi IBAN hesaplarımıza ilk desteğinizi iletir veya derneğimizle görüşerek aylık hami kaydı oluşturursunuz.",
+        title: "İstikrarlı Gönül Hamiliği (En Az 1 Yıl)",
+        description: "Hamilikte süreklilik esastır; destek en az bir yıl üzerinden başlatılır ve çocuklarımız kendi ayakları üzerinde duruncaya kadar devam ettirilmesi hedeflenir.",
       },
       {
         step: "02",
-        title: "Düzenli Takip",
-        description: "Yetim evladımızın eğitim ve yaşam ihtiyaçları yerel saha sorumlularımızca aylık takip edilir.",
+        title: "Kesintisiz Elden Teslim ve Yetim Karnesi",
+        description: "Hamilerimizin yatırdığı meblağlardan hiçbir kesinti yapılmadan doğrudan yetimlere elden ulaştırılır. İlk hamilik bedelinin ardından yetime ait bilgiler karne şeklinde telefon veya e-posta yoluyla tarafınıza iletilir.",
       },
       {
         step: "03",
-        title: "Şeffaf Bilgilendirme",
-        description: "Yürütülen yetim programları ve saha faaliyetleri düzenli olarak paylaşılır.",
+        title: "Ziyaret, Eğitim Takibi ve 1 Ocak Yetim Günleri",
+        description: "Planlanan aralıklarla aile ziyaretleri, hafta sonu etütleri ve mevsimlik destekler sürdürülür; her yıl 1 Ocak'ta düzenlenen Yetim Günleri programında yıl boyu yapılan çalışmalar paylaşılır.",
       },
     ],
     gallery: [
@@ -516,14 +518,29 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     faqs: [
       {
-        question: "Yetim hamiliği için tek seferlik de destek verebilir miyim?",
+        question: "Hamilik süresi ne kadardır ve istikrar neden önemlidir?",
         answer:
-          "Evet. Düzenli hami olabileceğiniz gibi dilediğiniz zaman tek seferlik destek de ulaştırabilirsiniz.",
+          "Yetim hamiliği en az 1 yıl üzerinden başlatılır. Amacımız çocuklarımız kendi ayakları üzerinde duruncaya kadar düzenli destek sağlamak ve onları hiçbir aşamada yalnız bırakmamaktır.",
       },
       {
-        question: "Düzenli aylık ödeme talimatını nasıl verebilirim?",
+        question: "Bağışlardan kesinti yapılır mı, zekât bağışımı yetim hamiliği için verebilir miyim?",
         answer:
-          "Kendi banka mobil uygulamanızdan aylık düzenli havale/EFT talimatı tanımlayabilir, detaylı bilgi için 0 312 231 45 45 hattımızla görüşebilirsiniz.",
+          "Hayır, hamilerimizin yatırdığı meblağlardan hiçbir kesinti yapılmadan doğrudan yetimlerimize elimizle ulaştırılır. Zekât bağışlarında hassas davranan bağışçılarımız bu ayrıntıyı gönül rahatlığıyla göz önünde bulundurabilir.",
+      },
+      {
+        question: "Hamisi olduğum yetim hakkında nasıl bilgi alırım?",
+        answer:
+          "İlk hamilik bedelinin yatırılmasının ardından hamisi olduğunuz yetime ait bilgiler bir karne şeklinde telefon veya e-posta yoluyla sizlere ulaştırılır. Ayrıca her yıl 1 Ocak'ta düzenlenen Yetim Günleri etkinliklerimizde hamilerimiz bir araya gelerek yıl boyu yapılan çalışmalar hakkında bilgilendirilir.",
+      },
+      {
+        question: "Yetim çocuklarımıza eğitimden evliliğe kadar ne tür destekler sağlanıyor?",
+        answer:
+          "Düzenli aile ziyaretleri, hafta sonu etütleri, sosyal etkinlikler, mevsim şartlarına göre gıda ve kıyafet desteği, oyuncak/şekerleme ikramları, ilkokuldan üniversite sonuna kadar kitap ve kırtasiye yardımları ile evlilik çağına gelen yetim ve öksüzlerimize maddi-manevi evlilik desteği sunulmaktadır.",
+      },
+      {
+        question: "Yetim hamiliği için tek seferlik destek verebilir veya çevreme nasıl duyurabilirim?",
+        answer:
+          "Düzenli aylık hami olabileceğiniz gibi tek seferlik bağışla da yetim fonumuza katkı sunabilirsiniz. Güncel aylık hamilik bedeli ve kayıt için 0 312 231 45 45 veya 0 553 553 59 99 numaralı hatlarımızdan bize ulaşabilir; çalışmalarımızı çevrenize tanıtarak daha fazla yetime sahip çıkmamıza vesile olabilirsiniz.",
       },
     ],
     relatedSlugs: [

@@ -14,6 +14,7 @@ import { CORPORATE_SUMMARY } from "@/data/homepage";
 import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
+import { AudioNarrativeCard } from "@/components/shared/AudioNarrativeCard";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -39,63 +40,74 @@ export default function HakkimizdaPage() {
         </div>
       </section>
 
-      {/* Corporate Video + Story (Side by Side) */}
+      {/* Corporate Video -> Audio -> Story (Natural Vertical Flow) */}
       <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 lg:gap-12">
-            {/* Left Column: Video + Corporate Identity Card */}
-            <div className="space-y-5 md:sticky md:top-28 md:col-span-6">
-              <CorporateVideoCard
-                src={CORPORATE_SUMMARY.videoUrl}
-                poster={CORPORATE_SUMMARY.videoPosterUrl}
-                title={CORPORATE_SUMMARY.videoTitle}
-                durationLabel={CORPORATE_SUMMARY.videoDuration}
-              />
+        <div className="mx-auto max-w-4xl space-y-6 px-4 sm:px-6 lg:space-y-8 lg:px-8">
+          {/* 1. Video */}
+          <CorporateVideoCard
+            src={CORPORATE_SUMMARY.videoUrl}
+            poster={CORPORATE_SUMMARY.videoPosterUrl}
+            title={CORPORATE_SUMMARY.videoTitle}
+            durationLabel={CORPORATE_SUMMARY.videoDuration}
+          />
 
-              <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 shadow-2xs">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="inline-block overflow-hidden rounded-xl border border-border-warm bg-white px-4 py-2.5 shadow-2xs">
-                    <Image
-                      src={SITE_CONFIG.bannerLogoUrl}
-                      alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
-                      width={717}
-                      height={195}
-                      className="h-auto w-full max-w-[240px] object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
-                      1993 Başlangıç
-                    </span>
-                    <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
-                      2006 Resmi Kuruluş
-                    </span>
-                  </div>
-                </div>
+          {/* 2. Audio Narrative */}
+          <AudioNarrativeCard
+            src="/audio/kurumsal-tarihce.mp3"
+            title="Kurumsal Tarihçemizi Dinleyin"
+            subtitle="1993 Ankara başlangıcından bugüne İnsan Hak-Der yolculuğumuz, ilkelerimiz ve çalışma alanlarımız."
+            badgeLabel="Sesli Tarihçe"
+            durationFallback="02:13"
+          />
+
+          {/* 3. Founding Story & Values Text */}
+          <div className="rounded-2xl border border-border-warm bg-white p-6 shadow-xs sm:p-8 lg:p-10">
+            <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="inline-flex rounded-full bg-brand-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-green-text">
+                  KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
+                </span>
+                <h2 className="font-display mt-3 text-2xl font-semibold text-text-primary sm:text-[30px]">
+                  Kuruluş Hikâyemiz ve Değerlerimiz
+                </h2>
+              </div>
+
+              <div className="inline-block shrink-0 overflow-hidden rounded-xl border border-border-warm bg-surface-warm px-3.5 py-2 shadow-2xs">
+                <Image
+                  src={SITE_CONFIG.bannerLogoUrl}
+                  alt="İnsan Hakları ve Hizmet Derneği Kurumsal Logosu"
+                  width={717}
+                  height={195}
+                  className="h-auto w-full max-w-[190px] object-contain"
+                />
               </div>
             </div>
 
-            {/* Right Column: Founding Story & Values */}
-            <div className="rounded-2xl border border-border-warm bg-white p-6 shadow-xs sm:p-8 md:col-span-6">
-              <span className="inline-flex rounded-full bg-brand-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-green-text">
-                KURUMSAL KİMLİK VE KÖKLÜ GEÇMİŞ
-              </span>
-              <h2 className="font-display mt-3 text-2xl font-semibold text-text-primary sm:text-[30px]">
-                Kuruluş Hikâyemiz ve Değerlerimiz
-              </h2>
+            <div className="mt-6 space-y-4 border-l-2 border-brand-green-accent/35 pl-4 sm:pl-6">
+              {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-base leading-[1.8] text-text-secondary"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
 
-              <div className="mt-5 space-y-4 border-l-2 border-brand-green-accent/35 pl-4 sm:pl-5">
-                {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-base leading-relaxed text-text-secondary"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
+              <div className="flex flex-wrap gap-2">
+                <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
+                  1993 Başlangıç
+                </span>
+                <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
+                  2006 Resmi Kuruluş
+                </span>
+                <span className="rounded-full bg-brand-green-soft px-3 py-1 text-xs font-bold text-brand-green-text tabular-nums">
+                  2021 İnsan Hak-Der
+                </span>
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-3 border-t border-border-subtle pt-5">
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/kurumsal/yonetim-kurulu"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-warm bg-surface-warm px-4 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-neutral"

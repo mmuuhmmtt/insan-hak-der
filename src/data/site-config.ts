@@ -9,6 +9,8 @@ export const SITE_CONFIG = {
   fullName: "İnsan Hakları ve Hizmet Derneği",
   slogan: "İnsani onuru koruyan yardım, umutla büyüyen yarınlar",
   logoUrl: "/images/logo/insan-hak-der-amblem.png",
+  wordmarkUrl: "/images/logo/insan-hak-der-wordmark.svg",
+  flagUrl: "/images/logo/turk-bayragi-yuvarlak.svg",
   bannerLogoUrl: "/images/logo/insan-hak-der-yatay-logo.jpg",
   contact: {
     phoneDisplay: "0 312 231 45 45",

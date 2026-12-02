@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Türk Bayrağı">
+  <circle cx="60" cy="60" r="58" fill="#E30A17"/>
+  <circle cx="50" cy="60" r="28" fill="#FFFFFF"/>
+  <circle cx="57.2" cy="60" r="22.4" fill="#E30A17"/>
+  <polygon points="65.00,60.00 74.33,56.97 74.33,47.16 80.09,55.10 89.42,52.07 83.66,60.00 89.42,67.93 80.09,64.90 74.33,72.84 74.33,63.03" fill="#FFFFFF"/>
+</svg>
