@@ -88,6 +88,7 @@ export function HeroSection() {
                     alt={slide.imageAlt}
                     fill
                     sizes="(max-width: 1380px) 100vw, 1380px"
+                    unoptimized
                     priority={index === 0}
                     onError={() => handleImageError(slide.id)}
                     style={

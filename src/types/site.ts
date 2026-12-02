@@ -54,18 +54,6 @@ export interface BankAccount {
   accounts: Partial<Record<CurrencyCode, string>>;
 }
 
-export interface PermanentWorkItem {
-  slug: string;
-  title: string;
-  region: string;
-  statusText: string;
-  statusTone: "green" | "amber" | "done";
-  summary: string;
-  detailNote: string;
-  temporaryImageUrl: string | null;
-  imageAlt: string;
-}
-
 export interface BlogPreviewItem {
   slug: string;
   title: string;

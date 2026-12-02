@@ -2,52 +2,10 @@ import type {
   BlogPreviewItem,
   GalleryPhotoItem,
   HeroSlideItem,
-  PermanentWorkItem,
   VideoShowcaseItem,
 } from "@/types/site";
 
 export const HERO_SLIDES: HeroSlideItem[] = [
-  {
-    id: "slide-gazze",
-    tabTitle: "Filistin & Gazze",
-    tabSubtitle: "Acil İnsani Yardım",
-    iconKey: "heart-handshake",
-    badge: "Acil Çağrı",
-    badgeTone: "red",
-    categoryOverline: "FİLİSTİN VE GAZZE",
-    titleLead: "İnsani Onuru Koruyan Yardım,",
-    titleHighlight: "Umutla Büyüyen Yarınlar",
-    subtitle:
-      "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
-    primaryCtaLabel: "Bağış Yap (IBAN)",
-    primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
-    secondaryCtaLabel: "Çalışmayı İncele",
-    secondaryCtaHref: "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
-    imageUrl: null,
-    imageAlt:
-      "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
-    objectPositionClass: "object-[center_35%]",
-  },
-  {
-    id: "slide-su-kuyusu",
-    tabTitle: "Su Kuyusu",
-    tabSubtitle: "Kalıcı Temiz Su",
-    iconKey: "droplet",
-    badge: "Kalıcı Eser",
-    badgeTone: "green",
-    categoryOverline: "SU KUYUSU ÇALIŞMALARI",
-    titleLead: "Bir Kuyu, Bin Hayat:",
-    titleHighlight: "Kurak Bölgelere Temiz Su",
-    subtitle:
-      "Temiz suya erişemeyen köylerde kalıcı su kuyuları açarak hayatları kolaylaştırıyor, hastalıkların önüne geçiyoruz.",
-    primaryCtaLabel: "Su Kuyusu Bağışı",
-    primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
-    secondaryCtaLabel: "Detaylı Bilgi",
-    secondaryCtaHref: "/hizmetlerimiz/su-kuyusu-calismalari",
-    imageUrl: null,
-    imageAlt: "Su kuyusu kalıcı eser çalışması – İnsan Hak-Der",
-    objectPositionClass: "object-center",
-  },
   {
     id: "slide-yetim",
     tabTitle: "Yetim Hamiliği",
@@ -68,8 +26,49 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=yetim-hamiligi",
     secondaryCtaLabel: "Detaylı Bilgi",
     secondaryCtaHref: "/hizmetlerimiz/yetim-hamiligi",
-    imageUrl: null,
+    imageUrl: "/images/hero/hero-yetim.jpg",
     imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-[center_26%]",
+  },
+  {
+    id: "slide-su-kuyusu",
+    tabTitle: "Su Kuyusu",
+    tabSubtitle: "Kalıcı Temiz Su",
+    iconKey: "droplet",
+    badge: "Kalıcı Eser",
+    badgeTone: "green",
+    categoryOverline: "SU KUYUSU ÇALIŞMALARI",
+    titleLead: "Bir Kuyu, Bin Hayat:",
+    titleHighlight: "Kurak Bölgelere Temiz Su",
+    subtitle:
+      "Temiz suya erişemeyen köylerde kalıcı su kuyuları açarak hayatları kolaylaştırıyor, hastalıkların önüne geçiyoruz.",
+    primaryCtaLabel: "Su Kuyusu Bağışı",
+    primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
+    secondaryCtaLabel: "Detaylı Bilgi",
+    secondaryCtaHref: "/hizmetlerimiz/su-kuyusu-calismalari",
+    imageUrl: "/images/hero/hero-su-kuyusu.png",
+    imageAlt: "Su kuyusu kalıcı eser çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-[center_24%]",
+  },
+  {
+    id: "slide-gazze",
+    tabTitle: "Filistin & Gazze",
+    tabSubtitle: "Acil İnsani Yardım",
+    iconKey: "heart-handshake",
+    badge: "Acil Çağrı",
+    badgeTone: "red",
+    categoryOverline: "FİLİSTİN VE GAZZE",
+    titleLead: "İnsani Onuru Koruyan Yardım,",
+    titleHighlight: "Umutla Büyüyen Yarınlar",
+    subtitle:
+      "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
+    primaryCtaLabel: "Bağış Yap (IBAN)",
+    primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
+    secondaryCtaLabel: "Çalışmayı İncele",
+    secondaryCtaHref: "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
+    imageUrl: "/images/hero/hero-gazze.png",
+    imageAlt:
+      "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
     objectPositionClass: "object-[center_30%]",
   },
   {
@@ -129,34 +128,6 @@ export const CORPORATE_SUMMARY = {
     { value: "Çok Yönlü", label: "Acil, Kalıcı Eser, Eğitim & Diplomasi" },
   ],
 };
-
-export const PERMANENT_WORKS: PermanentWorkItem[] = [
-  {
-    slug: "su-kuyusu-calismalari",
-    title: "Hayrı Sevenler Su Kuyuları",
-    region: "Afrika & Asya Kurak Bölgeler",
-    statusText: "Bağışa Açık / Aktif",
-    statusTone: "green",
-    summary:
-      "Temiz içme suyuna erişmekte zorlanan köylere kalıcı su kuyuları açarak salgın hastalıkların önüne geçiyor, günlük yaşamı kolaylaştırıyoruz.",
-    detailNote: "İhtiyaç tespiti, sondaj, inşa ve fotoğraf/video bilgilendirme süreciyle yürütülür.",
-    temporaryImageUrl:
-      "https://insanhakder.org/wp-content/uploads/2025/05/BIR-KUYU-BIN-HAYAT-scaled-1.png",
-    imageAlt: "Su kuyusu kalıcı eser projesi saha fotoğrafı – İnsan Hak-Der",
-  },
-  {
-    slug: "okul-ve-medrese-imari",
-    title: "Aksa Külliyesi, Okul ve Medrese İmarı",
-    region: "Yurt Dışı Eğitim & İbadet Yapıları",
-    statusText: "Bağışa Açık / Aktif",
-    statusTone: "amber",
-    summary:
-      "Çocukların ve gençlerin güvenli bir çatı altında eğitim alabilmesi için kalıcı cami, külliye, okul ve medrese projelerini hayata geçiriyoruz.",
-    detailNote: "Yetimhane imarı ve yol-köprü altyapı çalışmalarıyla birlikte yürütülür.",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
-    imageAlt: "Aksa Cami Külliyesi ve medrese imarı çalışması – İnsan Hak-Der",
-  },
-];
 
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
