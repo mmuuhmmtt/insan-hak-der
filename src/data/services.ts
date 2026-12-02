@@ -45,7 +45,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Acil Destek Gerekiyor",
     accentTone: "red",
     iconKey: "siren",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/acil1.png",
+    temporaryImageUrl: "/images/kartlar/acil-yardim.jpg",
     imageAlt: "Acil yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
     isFeatured: true,
   },
@@ -238,7 +238,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "eye",
-    temporaryImageUrl: null,
+    temporaryImageUrl: "/images/kartlar/katarakt.jpg",
     imageAlt: "Katarakt ameliyatları göz sağlığı projesi – İnsan Hak-Der",
   },
   {
