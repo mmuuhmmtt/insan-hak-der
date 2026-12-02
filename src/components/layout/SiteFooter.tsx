@@ -1,5 +1,7 @@
 "use client";
 
+import type { MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
@@ -7,10 +9,21 @@ import { SITE_CONFIG } from "@/data/site-config";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const featuredServices = SERVICE_CATEGORIES.slice(0, 7);
 
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleLogoClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (pathname === "/") {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      scrollToTop();
+    }
   }
 
   return (
@@ -21,6 +34,7 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
+              onClick={handleLogoClick}
               className="inline-block overflow-hidden rounded-xl bg-white px-4 py-3 shadow-sm"
             >
               <Image

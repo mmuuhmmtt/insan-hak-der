@@ -40,7 +40,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
 ];
 
 export const GENERAL_DONATION_CODES = [
-  { code: "GENEL BAGIS", label: "Genel Bağış" },
+  { code: "SERBEST", label: "Serbest" },
   { code: "ZEKAT", label: "Zekât" },
   { code: "FITRE", label: "Fitre" },
   { code: "SADAKA", label: "Sadaka" },
@@ -69,32 +69,32 @@ export const DONATION_PURPOSE_OPTIONS: DonationPurposeOption[] = [
 ];
 
 export function resolveDonationPurposeKey(turParam: string | null): string {
-  if (!turParam) return "GENEL BAGIS";
+  if (!turParam) return "SERBEST";
   const normalized = turParam.trim().toLowerCase();
   const matched = DONATION_PURPOSE_OPTIONS.find(
     (opt) =>
       opt.key.toLowerCase() === normalized ||
       opt.code.toLowerCase() === normalized
   );
-  return matched ? matched.key : "GENEL BAGIS";
+  return matched ? matched.key : "SERBEST";
 }
 
 export const DONATION_POLICY_NOTE = {
   headline:
     "Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış yapılamamaktadır.",
-  body: "Bağışlarınızı resmi katılım bankası hesaplarımıza EFT/havale (açıklama koduyla) veya iletişim yoluyla (elden) yapabilirsiniz.",
+  body: "Bağışlarınızdan hiçbir kesinti yapılmadan doğrudan ihtiyaç sahiplerine ulaştırmak için resmi katılım bankası hesaplarımıza EFT/havale (açıklama koduyla) veya iletişim yoluyla (elden) destek alıyoruz.",
 } as const;
 
 export const DONATION_FAQS: { question: string; answer: string }[] = [
   {
     question: "Neden kredi kartı veya POS cihazı ile bağış almıyorsunuz?",
     answer:
-      "Hassasiyetimiz gereği komisyonlu sanal POS, fiziksel POS ve kredi kartı sistemlerini kullanmıyoruz. Bağışlarınız doğrudan derneğimizin resmi katılım bankası hesaplarına EFT/havale yoluyla veya iletişim kurarak elden teslim edilir.",
+      "Hassasiyetimiz gereği banka veya ödeme kuruluşlarının komisyon kestiği sanal POS, fiziksel POS ve kredi kartı sistemlerini kullanmıyoruz. Böylece yaptığınız bağışlardan hiçbir kesinti yapılmadan tamamını doğrudan ihtiyaç sahiplerine ulaştırıyoruz. Bağışlarınızı derneğimizin resmi katılım bankası hesaplarına EFT/havale yoluyla veya iletişim kurarak elden teslim edebilirsiniz.",
   },
   {
     question: "EFT / havale açıklama kısmına ne yazmalıyım, unutursam ne olur?",
     answer:
-      "Bağışınızın ilgili yardım alanına (örneğin FILISTIN GAZZE, SU KUYUSU, YETIM HAMILIGI, ZEKAT veya GENEL BAGIS) doğru aktarılması için açıklama kodunu yazmanız yeterlidir. İsterseniz sonuna ad-soyad ve telefon numaranızı ekleyebilirsiniz. Açıklama yazmayı unutursanız dekont bilginizle 0 312 231 45 45, 0 553 553 59 99 numaralı telefonlarımızdan veya İletişim sayfamız üzerinden bize ulaşarak teyit ettirebilirsiniz.",
+      "Bağışınızın ilgili yardım alanına (örneğin FILISTIN GAZZE, SU KUYUSU, YETIM HAMILIGI, ZEKAT veya SERBEST) doğru aktarılması için açıklama kodunu yazmanız yeterlidir. İsterseniz sonuna ad-soyad ve telefon numaranızı ekleyebilirsiniz. Açıklama yazmayı unutursanız dekont bilginizle 0 312 231 45 45, 0 553 553 59 99 numaralı telefonlarımızdan veya İletişim sayfamız üzerinden bize ulaşarak teyit ettirebilirsiniz.",
   },
   {
     question: "Yurt dışından SWIFT veya döviz hesabına nasıl bağış yapabilirim?",

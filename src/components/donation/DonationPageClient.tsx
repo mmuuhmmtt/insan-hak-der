@@ -24,7 +24,7 @@ import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
 
 const QUICK_PICKS = [
-  "GENEL BAGIS",
+  "SERBEST",
   "ZEKAT",
   "FITRE",
   "SADAKA",
@@ -175,7 +175,7 @@ export function DonationPageClient() {
               onChange={(e) => setSelectedPurposeKey(e.target.value)}
               className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
             >
-              <optgroup label="Genel Bağış Türleri">
+              <optgroup label="Temel Bağış Türleri">
                 {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
                   (opt) => (
                     <option key={opt.key} value={opt.key}>

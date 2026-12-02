@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -62,6 +63,7 @@ interface DesktopHeaderBarProps {
   onScheduleClose: (target: "corporate" | "services") => void;
   onCancelClose: () => void;
   onCloseAll: () => void;
+  onHomeClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 function DesktopHeaderBar({
@@ -76,6 +78,7 @@ function DesktopHeaderBar({
   onScheduleClose,
   onCancelClose,
   onCloseAll,
+  onHomeClick,
 }: DesktopHeaderBarProps) {
   return (
     <div
@@ -86,7 +89,7 @@ function DesktopHeaderBar({
       {/* Brand Logo */}
       <Link
         href="/"
-        onClick={onCloseAll}
+        onClick={onHomeClick}
         className="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/35 xl:gap-3"
       >
         <Image
@@ -128,7 +131,7 @@ function DesktopHeaderBar({
       <nav aria-label="Ana menü" className="flex items-center gap-0.5 xl:gap-1">
         <Link
           href="/"
-          onClick={onCloseAll}
+          onClick={onHomeClick}
           className="rounded-lg px-2 py-2 text-[13px] font-semibold text-text-primary transition-colors hover:bg-surface-neutral hover:text-brand-green-text xl:px-3 xl:text-sm"
         >
           ANASAYFA
@@ -311,6 +314,7 @@ function DesktopHeaderBar({
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [corporateOpen, setCorporateOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -374,6 +378,20 @@ export function SiteHeader() {
     cancelPendingClose();
     setCorporateOpen(false);
     setServicesOpen(false);
+  }
+
+  function handleHomeNavigation(
+    event: MouseEvent<HTMLAnchorElement>,
+    closeAction: () => void
+  ) {
+    closeAction();
+    if (pathname === "/") {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function openCorporate() {
@@ -473,6 +491,7 @@ export function SiteHeader() {
               onScheduleClose={scheduleMenuClose}
               onCancelClose={cancelPendingClose}
               onCloseAll={closeDesktopMenus}
+              onHomeClick={(e) => handleHomeNavigation(e, closeDesktopMenus)}
             />
           </div>
         </div>
@@ -500,6 +519,7 @@ export function SiteHeader() {
             onScheduleClose={scheduleMenuClose}
             onCancelClose={cancelPendingClose}
             onCloseAll={closeDesktopMenus}
+            onHomeClick={(e) => handleHomeNavigation(e, closeDesktopMenus)}
           />
         </div>
       </header>
@@ -509,7 +529,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between px-4 sm:h-[92px] sm:px-6">
           <Link
             href="/"
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => handleHomeNavigation(e, () => setMobileOpen(false))}
             className="group flex items-center gap-2 rounded-xl py-1 pr-2 sm:gap-2.5"
           >
             <Image
@@ -576,7 +596,7 @@ export function SiteHeader() {
           <nav aria-label="Mobil menü" className="space-y-1 pb-8">
             <Link
               href="/"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => handleHomeNavigation(e, () => setMobileOpen(false))}
               className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-semibold text-text-primary hover:bg-surface-neutral"
             >
               ANASAYFA

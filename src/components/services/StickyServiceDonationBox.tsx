@@ -58,8 +58,8 @@ export function StickyServiceDonationBox({
       </h2>
       <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
         Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
-        yapılamamaktadır. Bağışlarınızı EFT/havale veya iletişim yoluyla
-        yapabilirsiniz.
+        yapılamamaktadır. Bağışlarınızdan hiçbir kesinti yapılmadan EFT/havale
+        veya iletişim yoluyla ulaştırabilirsiniz.
       </p>
 
       {/* Recommended Description Code */}

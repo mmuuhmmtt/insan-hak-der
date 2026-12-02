@@ -44,13 +44,13 @@ export function QuickIbanSection() {
               RESMİ DERNEK HESAPLARI
             </p>
             <h2 className="font-display mt-1.5 text-[26px] leading-tight font-semibold text-text-primary lg:text-[34px]">
-              3 Adımda Güvenli IBAN Bağışı
+              IBAN ile Güvenli Bağış
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-text-secondary">
               Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
-              yapılamamaktadır. Bağışlarınızı resmi katılım bankası
-              hesaplarımıza EFT/havale (açıklama koduyla) veya iletişim yoluyla
-              yapabilirsiniz.
+              yapılamamaktadır. Bağışlarınızdan hiçbir kesinti yapılmadan
+              resmi katılım bankası hesaplarımıza EFT/havale (açıklama koduyla)
+              veya iletişim yoluyla ulaştırabilirsiniz.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export function QuickIbanSection() {
                 onChange={(e) => setSelectedPurposeKey(e.target.value)}
                 className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
               >
-                <optgroup label="Genel Bağış Türleri">
+                <optgroup label="Temel Bağış Türleri">
                   {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
                     (opt) => (
                       <option key={opt.key} value={opt.key}>
@@ -286,14 +286,15 @@ export function QuickIbanSection() {
                 Hassasiyetimiz gereği POS cihazı ve kredi kartı ile bağış
                 yapılamamaktadır.
               </strong>{" "}
-              Bağışlarınızı EFT/havale veya{" "}
+              Bağışlarınızdan hiçbir kesinti yapılmadan doğrudan ihtiyaç
+              sahiplerine ulaştırmak üzere EFT/havale veya{" "}
               <Link
                 href="/iletisim"
                 className="font-semibold text-brand-green-text underline-offset-2 hover:underline"
               >
                 iletişim yoluyla
               </Link>{" "}
-              yapabilirsiniz.
+              destek olabilirsiniz.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-green-text">
