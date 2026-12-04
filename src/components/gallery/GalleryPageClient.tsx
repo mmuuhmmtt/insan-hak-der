@@ -76,7 +76,7 @@ export function GalleryPageClient() {
               role="tab"
               aria-selected={mediaTab === tab.id}
               onClick={() => setMediaTab(tab.id)}
-              className={`min-h-[40px] rounded-lg px-4 text-sm font-semibold transition-colors cursor-pointer ${
+              className={`min-h-11 rounded-lg px-3 sm:px-4 text-sm font-semibold transition-colors cursor-pointer ${
                 mediaTab === tab.id
                   ? "bg-brand-green text-white"
                   : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
@@ -92,8 +92,9 @@ export function GalleryPageClient() {
           <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
+              aria-pressed={selectedCategory === "Tümü"}
               onClick={() => setSelectedCategory("Tümü")}
-              className={`min-h-[36px] rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-11 rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedCategory === "Tümü"
                   ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
                   : "border border-border-subtle bg-white text-text-secondary hover:text-text-primary"
@@ -105,8 +106,9 @@ export function GalleryPageClient() {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[36px] rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-11 rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
                     : "border border-border-subtle bg-white text-text-secondary hover:text-text-primary"
@@ -259,11 +261,11 @@ export function GalleryPageClient() {
           role="dialog"
           aria-modal="true"
           aria-label={filteredPhotos[lightboxIndex].title}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[100] flex overflow-y-auto overscroll-contain bg-black/80 p-2 sm:p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative m-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
@@ -291,7 +293,7 @@ export function GalleryPageClient() {
                 src={filteredPhotos[lightboxIndex].imageUrl}
                 alt={filteredPhotos[lightboxIndex].alt}
                 aspectClass="aspect-[16/10]"
-                sizes="90vw"
+                sizes="(min-width: 960px) 896px, calc(100vw - 32px)"
                 objectPositionClass="object-contain"
               />
 

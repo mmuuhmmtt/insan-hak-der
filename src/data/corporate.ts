@@ -69,7 +69,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     roleTitle: "Yönetim Kurulu Başkanı",
     isPresident: true,
     bio: "İnsan Hakları ve Hizmet Derneği'nin yurt içi ve yurt dışı insani yardım, kalıcı eser ve insani diplomasi faaliyetlerine başkanlık etmektedir.",
-    photoUrl: null,
+    photoUrl: "/images/kartlar/keci.webp",
   },
   {
     id: "zeynel-abidin-ozkan",

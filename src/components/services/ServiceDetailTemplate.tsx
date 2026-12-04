@@ -84,7 +84,7 @@ export function ServiceDetailTemplate({
                     alt={service.imageAlt}
                     aspectClass="aspect-[16/9]"
                     sizes="(max-width: 1024px) 100vw, 65vw"
-                    priority
+                    eager
                     placeholderTitle={service.title}
                     placeholderTone={isRed ? "red" : "warm"}
                     iconKey={service.iconKey}

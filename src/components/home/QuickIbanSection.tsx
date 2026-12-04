@@ -142,7 +142,7 @@ export function QuickIbanSection() {
               <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
                 Havale / EFT Açıklama Kodu
               </p>
-              <div className="mt-1.5 flex min-h-[46px] items-center rounded-lg border border-brand-green-accent/30 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
+              <div className="mt-1.5 min-h-[46px] content-center wrap-anywhere rounded-lg border border-brand-green-accent/30 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
                 {activePurpose.code}
               </div>
             </div>
@@ -235,7 +235,7 @@ export function QuickIbanSection() {
                   <span className="block text-xs font-semibold uppercase tracking-wide text-text-muted">
                     IBAN ({currentCurrency})
                   </span>
-                  <p className="mt-1.5 font-mono text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px] xl:whitespace-nowrap">
+                  <p className="mt-1.5 font-mono wrap-anywhere text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px]">
                     {formatIbanDisplay(rawIban)}
                   </p>
                 </div>

@@ -28,7 +28,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     secondaryCtaHref: "/hizmetlerimiz/yetim-hamiligi",
     imageUrl: "/images/hero/hero-yetim.jpg",
     imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
-    objectPositionClass: "object-[center_26%]",
+    objectPositionClass: "max-lg:object-cover max-lg:object-right lg:object-[center_26%]",
   },
   {
     id: "slide-su-kuyusu",

@@ -95,20 +95,6 @@ body {
   animation: hero-tab-progress 9.5s linear forwards;
 }
 
-@keyframes hero-ken-burns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.075);
-  }
-}
-
-.hero-ken-burns {
-  animation: hero-ken-burns 7s ease-out forwards;
-  will-change: transform;
-}
-
 @keyframes hero-text-enter {
   from {
     opacity: 0;
@@ -126,7 +112,7 @@ body {
 
 @media (min-width: 1024px) {
   .hero-showcase-frame {
-    height: clamp(360px, calc(100svh - 225px), 540px);
+    min-height: clamp(360px, calc(100svh - 225px), 540px);
   }
 }
 

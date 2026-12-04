@@ -95,7 +95,7 @@ export function BlogListClient() {
               alt={featuredPost.coverImageAlt}
               aspectClass="aspect-[16/9] lg:h-full"
               sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
+              eager
               className="group-hover:[&_img]:scale-[1.03]"
             />
           </div>

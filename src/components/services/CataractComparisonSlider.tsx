@@ -25,7 +25,8 @@ export function CataractComparisonSlider() {
               alt="Katarakt ameliyatı sonrası net görüş temsili görünüm – İnsan Hak-Der"
               fill
               sizes="(max-width: 1024px) 100vw, 65vw"
-              priority
+              loading="eager"
+              fetchPriority="high"
               onError={() => setImageError(true)}
               className="object-cover object-[center_30%]"
             />

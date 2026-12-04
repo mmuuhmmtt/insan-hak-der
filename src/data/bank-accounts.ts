@@ -40,10 +40,10 @@ export const BANK_ACCOUNTS: BankAccount[] = [
 ];
 
 export const GENERAL_DONATION_CODES = [
-  { code: "SERBEST", label: "Serbest" },
+  { code: "SADAKA", label: "Sadaka" },
   { code: "ZEKAT", label: "Zekât" },
   { code: "FITRE", label: "Fitre" },
-  { code: "SADAKA", label: "Sadaka" },
+  { code: "SERBEST", label: "Serbest" },
 ] as const;
 
 export interface DonationPurposeOption {
@@ -69,14 +69,14 @@ export const DONATION_PURPOSE_OPTIONS: DonationPurposeOption[] = [
 ];
 
 export function resolveDonationPurposeKey(turParam: string | null): string {
-  if (!turParam) return "SERBEST";
+  if (!turParam) return GENERAL_DONATION_CODES[0].code;
   const normalized = turParam.trim().toLowerCase();
   const matched = DONATION_PURPOSE_OPTIONS.find(
     (opt) =>
       opt.key.toLowerCase() === normalized ||
       opt.code.toLowerCase() === normalized
   );
-  return matched ? matched.key : "SERBEST";
+  return matched?.key ?? GENERAL_DONATION_CODES[0].code;
 }
 
 export const DONATION_POLICY_NOTE = {

@@ -98,7 +98,7 @@ function DesktopHeaderBar({
           width={783}
           height={751}
           sizes={compact ? "80px" : "92px"}
-          priority
+          loading="eager"
           className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] ${
             compact ? "h-[64px] xl:h-[74px]" : "h-[68px] xl:h-[86px]"
           }`}
@@ -109,7 +109,7 @@ function DesktopHeaderBar({
           width={495}
           height={188}
           unoptimized
-          priority
+          loading="eager"
           className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.01] ${
             compact ? "h-[52px] xl:h-[60px]" : "h-[56px] xl:h-[70px]"
           }`}
@@ -120,7 +120,7 @@ function DesktopHeaderBar({
           width={120}
           height={120}
           unoptimized
-          priority
+          loading="eager"
           className={`w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] ${
             compact ? "h-[50px] xl:h-[58px]" : "h-[54px] xl:h-[68px]"
           }`}
@@ -526,11 +526,11 @@ export function SiteHeader() {
 
       {/* Mobile Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-border-subtle bg-white lg:hidden">
-        <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between px-4 sm:h-[92px] sm:px-6">
+        <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:h-[92px] sm:px-6">
           <Link
             href="/"
             onClick={(e) => handleHomeNavigation(e, () => setMobileOpen(false))}
-            className="group flex items-center gap-2 rounded-xl py-1 pr-2 sm:gap-2.5"
+            className="group flex min-w-0 items-center gap-1.5 rounded-xl py-1 sm:gap-2.5"
           >
             <Image
               src={SITE_CONFIG.logoUrl}
@@ -538,8 +538,8 @@ export function SiteHeader() {
               width={783}
               height={751}
               sizes="(max-width: 640px) 56px, 70px"
-              priority
-              className="h-[52px] w-auto shrink-0 object-contain sm:h-[66px]"
+              loading="eager"
+              className="h-10 w-auto shrink-0 object-contain min-[360px]:h-[52px] sm:h-[66px]"
             />
             <Image
               src={SITE_CONFIG.wordmarkUrl}
@@ -547,8 +547,8 @@ export function SiteHeader() {
               width={495}
               height={188}
               unoptimized
-              priority
-              className="h-[42px] w-auto shrink-0 object-contain sm:h-[54px]"
+              loading="eager"
+              className="h-8 w-auto min-w-0 object-contain min-[360px]:h-[42px] sm:h-[54px]"
             />
             <Image
               src={SITE_CONFIG.flagUrl}
@@ -556,15 +556,15 @@ export function SiteHeader() {
               width={120}
               height={120}
               unoptimized
-              priority
+              loading="eager"
               className="hidden h-[38px] w-auto shrink-0 object-contain min-[410px]:block sm:h-[52px]"
             />
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/bagis-yap"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-brand-green px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-green px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-white"
             >
               <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Bağış</span>
@@ -591,7 +591,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[82px] z-50 h-[calc(100dvh-82px)] overflow-y-auto border-t border-border-subtle bg-white px-4 py-5 sm:top-[92px] sm:h-[calc(100dvh-92px)] lg:hidden"
+          className="fixed inset-x-0 top-[82px] z-50 h-[calc(100dvh-82px)] overflow-y-auto overscroll-contain border-t border-border-subtle bg-white px-4 py-5 sm:top-[92px] sm:h-[calc(100dvh-92px)] lg:hidden"
         >
           <nav aria-label="Mobil menü" className="space-y-1 pb-8">
             <Link

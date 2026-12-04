@@ -40,8 +40,8 @@ export function FloatingUtilityButtons() {
 
   const hasMobileBottomBar = !pathname.startsWith("/bagis-yap");
   const bottomPositionClass = hasMobileBottomBar
-    ? "bottom-20 lg:bottom-6"
-    : "bottom-5 lg:bottom-6";
+    ? "bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-6"
+    : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))] lg:bottom-6";
   const dashOffset = CIRCLE_CIRCUMFERENCE * (1 - scrollProgress);
 
   return (
@@ -50,6 +50,7 @@ export function FloatingUtilityButtons() {
       <button
         type="button"
         onClick={scrollToTop}
+        tabIndex={showBackToTop ? undefined : -1}
         aria-label="Sayfanın en yukarısına dön"
         className={`fixed left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-green-text shadow-lg ring-1 ring-border-warm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40 cursor-pointer lg:left-6 ${bottomPositionClass} ${
           showBackToTop

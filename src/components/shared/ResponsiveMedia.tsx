@@ -10,7 +10,7 @@ interface ResponsiveMediaProps {
   alt: string;
   aspectClass?: string;
   sizes?: string;
-  priority?: boolean;
+  eager?: boolean;
   objectPositionClass?: string;
   placeholderTitle?: string;
   placeholderTone?: ServiceAccentTone | "warm";
@@ -27,7 +27,7 @@ export function ResponsiveMedia({
   alt,
   aspectClass = "aspect-[16/10]",
   sizes = "(max-width: 768px) 100vw, 33vw",
-  priority = false,
+  eager = false,
   objectPositionClass = "object-center",
   placeholderTitle,
   placeholderTone = "warm",
@@ -72,7 +72,8 @@ export function ResponsiveMedia({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           onError={() => setHasError(true)}
           className={`object-cover transition-transform duration-300 ${objectPositionClass}`}
         />

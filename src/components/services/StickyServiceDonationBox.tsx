@@ -137,7 +137,7 @@ export function StickyServiceDonationBox({
           Alıcı: <strong className="text-text-primary">{activeBank.accountHolder}</strong>
         </p>
 
-        <p className="mt-2 font-mono text-[13px] font-bold tracking-tight text-text-primary tabular-nums break-all sm:break-normal">
+        <p className="mt-2 font-mono text-[13px] font-bold tracking-tight text-text-primary tabular-nums wrap-anywhere">
           {formatIbanDisplay(rawIban)}
         </p>
 

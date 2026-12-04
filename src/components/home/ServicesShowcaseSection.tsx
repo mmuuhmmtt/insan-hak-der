@@ -104,7 +104,7 @@ export function ServicesShowcaseSection() {
                         : "pointer-events-none opacity-25 scale-[0.97]"
                     }`}
                   >
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-6 lg:grid-cols-4">
                       {pageItems.map((service, cardIdx) => (
                         <div
                           key={service.slug}
@@ -133,7 +133,7 @@ export function ServicesShowcaseSection() {
             type="button"
             onClick={() => goToPage(activePage - 1)}
             aria-label="Önceki hizmet sayfası"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
+            className="inline-flex size-11 items-center justify-center sm:size-9 rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -167,7 +167,7 @@ export function ServicesShowcaseSection() {
             type="button"
             onClick={() => goToPage(activePage + 1)}
             aria-label="Sonraki hizmet sayfası"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
+            className="inline-flex size-11 items-center justify-center sm:size-9 rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
