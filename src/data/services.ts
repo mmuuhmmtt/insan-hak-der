@@ -1,5 +1,7 @@
 import type { ServiceCategory, ServiceGroupId } from "@/types/site";
 
+const KECI_PROJESI_KAPAK_DOSYASI = "WhatsApp Image 2026-12-01 at 10.52.22 (1).jpeg";
+
 export const SERVICE_GROUPS: {
   id: ServiceGroupId;
   label: string;
@@ -90,7 +92,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Dönemsel Kampanya",
     accentTone: "green",
     iconKey: "moon",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/ramazan1.png",
+    temporaryImageUrl: null,
     imageAlt: "Ramazan çalışmaları iftar ve kumanya dağıtımı – İnsan Hak-Der",
   },
   {
@@ -141,17 +143,17 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     slug: "okul-ve-medrese-imari",
-    title: "Okul ve Medrese İmarı",
+    title: "Okul, Medrese ve Cami İmarı",
     groupId: "kalici-imar",
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
-      "Eğitim imkânlarından mahrum bölgelerde kalıcı okul ve medrese yapıları inşa ederek nesilleri destekliyoruz.",
+      "İhtiyaç duyulan bölgelerde kalıcı okul, medrese ve camiler inşa ederek eğitim ve ibadet alanları oluşturuyoruz.",
     donationCode: "OKUL MEDRESE IMARI",
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "graduation-cap",
-    temporaryImageUrl: "/images/kartlar/okul-medrese.jpg",
-    imageAlt: "Okul, medrese ve külliye imarı kalıcı eseri – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/okul-medrese.png",
+    imageAlt: "Okul, medrese ve cami imarı kalıcı eseri – İnsan Hak-Der",
     isFeatured: true,
   },
   {
@@ -170,7 +172,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     slug: "keci-projesi",
-    title: "Keçi Projesi",
+    title: "Keçi & Koyun Projesi",
     groupId: "kalici-imar",
     groupLabel: "Kalıcı Eser & İmar",
     shortSummary:
@@ -179,8 +181,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "sprout",
-    temporaryImageUrl: "/images/kartlar/keci.webp",
+    temporaryImageUrl: "/images/kartlar/keci.png",
     imageAlt: "Keçi projesi sürdürülebilir geçim desteği – İnsan Hak-Der",
+    preferredFieldCoverFile: KECI_PROJESI_KAPAK_DOSYASI,
   },
 
   // Grup 3: Eğitim, Sağlık & Kültür
@@ -238,7 +241,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "eye",
-    temporaryImageUrl: "/images/kartlar/katarakt.jpg",
+    temporaryImageUrl: "/images/kartlar/katarakt.png",
     imageAlt: "Katarakt ameliyatları göz sağlığı projesi – İnsan Hak-Der",
   },
   {
@@ -282,7 +285,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "scale",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
+    temporaryImageUrl: null,
     imageAlt: "İnsani diplomasi ve uluslararası ziyaretler – İnsan Hak-Der",
     isFeatured: true,
   },

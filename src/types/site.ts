@@ -39,6 +39,7 @@ export interface ServiceCategory {
   iconKey: ServiceIconKey;
   temporaryImageUrl: string | null;
   imageAlt: string;
+  preferredFieldCoverFile?: string;
   isFeatured?: boolean;
 }
 
@@ -105,4 +106,5 @@ export interface HeroSlideItem {
   imageUrl: string | null;
   imageAlt: string;
   objectPositionClass?: string;
+  imageOnRight?: boolean;
 }

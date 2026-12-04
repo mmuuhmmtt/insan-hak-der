@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Play } from "lucide-react";
-import { FEATURED_VIDEO, GALLERY_PHOTOS } from "@/data/homepage";
+import { FEATURED_VIDEO } from "@/data/homepage";
+import type { GalleryMediaItem } from "@/data/gallery";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
-export function GalleryShowcaseSection() {
+export function GalleryShowcaseSection({ photos }: { photos: GalleryMediaItem[] }) {
   const [videoActivated, setVideoActivated] = useState(false);
 
   return (
@@ -109,15 +110,15 @@ export function GalleryShowcaseSection() {
 
           {/* 2x2 Photo Grid */}
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-            {GALLERY_PHOTOS.map((photo) => (
+            {photos.map((photo) => (
               <Link
                 key={photo.id}
                 href="/galeri"
                 className="group relative overflow-hidden rounded-xl border border-border-subtle bg-white shadow-xs"
               >
                 <ResponsiveMedia
-                  src={photo.temporaryImageUrl}
-                  alt={photo.imageAlt}
+                  src={photo.imageUrl}
+                  alt={photo.alt}
                   aspectClass="aspect-[4/3]"
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="group-hover:[&_img]:scale-[1.04]"

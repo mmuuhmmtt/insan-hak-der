@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { GalleryPageClient } from "@/components/gallery/GalleryPageClient";
+import { getGalleryFieldMedia } from "@/data/field-media";
 
 export const metadata: Metadata = {
   title: "Galeri",
@@ -26,7 +27,7 @@ export default function GaleriPage() {
 
       <section className="py-10 lg:py-14">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <GalleryPageClient />
+          <GalleryPageClient {...getGalleryFieldMedia()} />
         </div>
       </section>
     </div>

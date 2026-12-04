@@ -2,14 +2,17 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ServiceCategory } from "@/types/site";
 import type { ServiceDetailContent } from "@/data/service-details";
+import type { FieldCover, getServiceFieldMedia } from "@/data/field-media";
 import { SERVICE_QUOTES_BY_SLUG } from "@/data/service-quotes";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 import { StickyServiceDonationBox } from "@/components/services/StickyServiceDonationBox";
-import { ServiceGalleryLightbox } from "@/components/services/ServiceGalleryLightbox";
-import { ServiceFaqAccordion } from "@/components/services/ServiceFaqAccordion";
-import { CataractComparisonSlider } from "@/components/services/CataractComparisonSlider";
+import { ServiceCoverGallery } from "@/components/services/ServiceCoverGallery";
+import {
+  CataractComparisonSlider,
+  CataractSupportCallout,
+} from "@/components/services/CataractComparisonSlider";
 import { SuKuyusuShowcase } from "@/components/services/SuKuyusuShowcase";
 import { ServiceSpiritualQuotes } from "@/components/services/ServiceSpiritualQuotes";
 import { AudioNarrativeCard } from "@/components/shared/AudioNarrativeCard";
@@ -17,15 +20,20 @@ import { AudioNarrativeCard } from "@/components/shared/AudioNarrativeCard";
 interface ServiceDetailTemplateProps {
   service: ServiceCategory;
   detail: ServiceDetailContent;
+  fieldMedia: ReturnType<typeof getServiceFieldMedia>;
+  fieldCover?: FieldCover;
   relatedServices: ServiceCategory[];
 }
 
 export function ServiceDetailTemplate({
   service,
   detail,
+  fieldMedia,
+  fieldCover,
   relatedServices,
 }: ServiceDetailTemplateProps) {
   const isRed = service.accentTone === "red";
+  const isCataract = service.slug === "katarakt-ameliyatlari";
   const spiritualSection = SERVICE_QUOTES_BY_SLUG[service.slug];
 
   return (
@@ -73,25 +81,25 @@ export function ServiceDetailTemplate({
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left 8 Columns: Story, Scope, Steps, Gallery, FAQ */}
-            <div className="space-y-12 lg:col-span-8">
-              {/* Hero Media (or Interactive Cataract Before/After Comparison) */}
-              {service.slug === "katarakt-ameliyatlari" ? (
-                <CataractComparisonSlider />
-              ) : (
-                <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
-                  <ResponsiveMedia
-                    src={service.temporaryImageUrl}
-                    alt={service.imageAlt}
-                    aspectClass="aspect-[16/9]"
-                    sizes="(max-width: 1024px) 100vw, 65vw"
-                    priority
-                    placeholderTitle={service.title}
-                    placeholderTone={isRed ? "red" : "warm"}
-                    iconKey={service.iconKey}
-                    className="rounded-xl"
-                  />
-                </div>
-              )}
+            <div className="min-w-0 space-y-12 lg:col-span-8">
+              <div className="space-y-4">
+                <ServiceCoverGallery
+                  key={service.slug}
+                  service={service}
+                  items={fieldMedia.photos}
+                  videos={fieldMedia.videos}
+                  fieldCover={fieldCover}
+                  cover={
+                    isCataract ? (
+                      <CataractComparisonSlider
+                        fieldCover={fieldCover}
+                        fallbackImageUrl={service.temporaryImageUrl}
+                      />
+                    ) : undefined
+                  }
+                />
+                {isCataract ? <CataractSupportCallout /> : null}
+              </div>
 
               {/* Mobile Early Donation Box */}
               <div className="lg:hidden">
@@ -165,35 +173,6 @@ export function ServiceDetailTemplate({
                 <ServiceSpiritualQuotes section={spiritualSection} />
               ) : null}
 
-              {/* Module 3: Gallery & Lightbox */}
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-text-primary sm:text-[28px]">
-                  Sahadan Fotoğraflar
-                </h2>
-                <p className="mt-1.5 text-sm text-text-secondary">
-                  Mevcut çalışmalarımızdan kareler; yeni arşiv fotoğraflarımız da
-                  bu modüler galeriye eklenecektir.
-                </p>
-                <div className="mt-5">
-                  <ServiceGalleryLightbox
-                    items={detail.gallery}
-                    serviceTitle={service.title}
-                    iconKey={service.iconKey}
-                  />
-                </div>
-              </div>
-
-              {/* Module 4: Service FAQ */}
-              {detail.faqs.length > 0 ? (
-                <div>
-                  <h2 className="font-display text-2xl font-semibold text-text-primary sm:text-[28px]">
-                    Sıkça Sorulan Sorular
-                  </h2>
-                  <div className="mt-4">
-                    <ServiceFaqAccordion items={detail.faqs} />
-                  </div>
-                </div>
-              ) : null}
             </div>
 
             {/* Right 4 Columns: Desktop Sticky Donation Box */}

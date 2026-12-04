@@ -5,6 +5,7 @@ interface CorporateVideoCardProps {
   poster?: string;
   title?: string;
   durationLabel?: string;
+  preload?: "none" | "metadata";
 }
 
 export function CorporateVideoCard({
@@ -12,6 +13,7 @@ export function CorporateVideoCard({
   poster,
   title = "İnsan Hak-Der Kurumsal Tanıtım Videosu",
   durationLabel = "02:35",
+  preload = "metadata",
 }: CorporateVideoCardProps) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2.5 shadow-lg">
@@ -21,7 +23,7 @@ export function CorporateVideoCard({
           poster={poster}
           controls
           playsInline
-          preload="metadata"
+          preload={preload}
           aria-label={title}
           className="h-full w-full object-cover"
         />

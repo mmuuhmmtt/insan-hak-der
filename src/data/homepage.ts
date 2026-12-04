@@ -1,9 +1,56 @@
 import type {
   BlogPreviewItem,
-  GalleryPhotoItem,
   HeroSlideItem,
   VideoShowcaseItem,
 } from "@/types/site";
+
+const closingHeroSlides = {
+  kurban: {
+    id: "slide-kurban",
+    tabTitle: "Kurban",
+    tabSubtitle: "Helal Emanet Dağıtımı",
+    iconKey: "sparkles",
+    badge: "Yardım Faaliyetleri",
+    badgeTone: "green",
+    categoryOverline: "KURBAN ÇALIŞMALARI",
+    titleLead: "Kurbanınız Mazlumlara Bayram,",
+    titleHighlight: "Sizlere Bereket Olsun",
+    subtitle:
+      "Vacip, adak, akika, şükür ve sadaka kurbanlarınızı helal haram hassasiyeti güderek kesip gerçek ihtiyaç sahiplerine veriyoruz.",
+    primaryCtaLabel: "Kurban Bağışı (IBAN)",
+    primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
+    secondaryCtaLabel: "Detaylı Bilgi",
+    secondaryCtaHref: "/hizmetlerimiz/kurban-calismalari",
+    imageUrl: "/images/hero/kurban-hero.png",
+    imageAlt: "Kurban emanetleri dağıtım çalışması – İnsan Hak-Der",
+    objectPositionClass: "object-center",
+  },
+  keci: {
+    id: "slide-keci",
+    tabTitle: "Keçi & Koyun Projesi",
+    tabSubtitle: "Geçim Desteği",
+    iconKey: "sprout",
+    badge: "Geçim Desteği",
+    badgeTone: "green",
+    categoryOverline: "KEÇİ & KOYUN PROJESİ",
+    titleLead: "Keçi & Koyun",
+    titleHighlight: "Projesi",
+    subtitle:
+      "İhtiyaç sahibi ailelere keçi ve koyun ulaştırıyoruz. Aileler hem süt ihtiyacını karşılıyor hem de düzenli bir gelir elde etmek için destek alıyor.",
+    pricingTiers: [
+      { label: "Keçi Projesi", value: "700 €" },
+      { label: "Koyun Projesi", value: "1.000 €" },
+    ],
+    primaryCtaLabel: "Projeye Destek Ol",
+    primaryCtaHref: "/bagis-yap?tur=keci-projesi",
+    secondaryCtaLabel: "Projeyi İncele",
+    secondaryCtaHref: "/hizmetlerimiz/keci-projesi",
+    imageUrl: "/images/hero/hero-keci.jpeg",
+    imageAlt: "Orta Afrika Cumhuriyeti Keçi Dağıtım Projesi – İnsan Hak-Der",
+    imageOnRight: true,
+    objectPositionClass: "object-[42%_56%] lg:object-center",
+  },
+} satisfies Record<string, HeroSlideItem>;
 
 export const HERO_SLIDES: HeroSlideItem[] = [
   {
@@ -14,7 +61,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     badge: "Yetim Desteği",
     badgeTone: "green",
     categoryOverline: "YETİM HAMİLİĞİ",
-    titleLead: "Yetimin Yanında Ol,",
+    titleLead: "Yetimle",
     titleHighlight: "Rahmete Ortak Ol",
     subtitle:
       "Yetim evlatlarımızın eğitim, beslenme, giyim ve barınma ihtiyaçlarını düzenli hami desteğiyle karşılıyoruz.",
@@ -52,7 +99,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
   },
   {
     id: "slide-gazze",
-    tabTitle: "Filistin & Gazze",
+    tabTitle: "Filistin ve Gazze",
     tabSubtitle: "Acil İnsani Yardım",
     iconKey: "heart-handshake",
     badge: "Acil Çağrı",
@@ -61,7 +108,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleLead: "Mazlumun Yanında,",
     titleHighlight: "Allah'ın Rızası Yolunda",
     subtitle:
-      "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
+      "Filistin ve Gazze’de sıcak yemek, gıda kolisi, un, temiz su, çadır, battaniye ve acil tıbbi destek ulaştırıyor, öğretmenlere ve öğrencilere eğitim desteği sağlıyoruz.",
     primaryCtaLabel: "Bağış Yap (IBAN)",
     primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
     secondaryCtaLabel: "Çalışmayı İncele",
@@ -71,26 +118,8 @@ export const HERO_SLIDES: HeroSlideItem[] = [
       "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
     objectPositionClass: "object-[center_30%]",
   },
-  {
-    id: "slide-kurban",
-    tabTitle: "Kurban",
-    tabSubtitle: "Helal Emanet Dağıtımı",
-    iconKey: "sparkles",
-    badge: "Yardım Faaliyetleri",
-    badgeTone: "green",
-    categoryOverline: "KURBAN ÇALIŞMALARI",
-    titleLead: "Kurbanınız Mazlumlara Bayram,",
-    titleHighlight: "Gönüllere Bereket Olsun",
-    subtitle:
-      "Vacip, adak, akika ve şükür kurbanlarınızı helal hassasiyetiyle kesip gerçek ihtiyaç sahiplerine teslim ediyoruz.",
-    primaryCtaLabel: "Kurban Bağışı (IBAN)",
-    primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
-    secondaryCtaLabel: "Detaylı Bilgi",
-    secondaryCtaHref: "/hizmetlerimiz/kurban-calismalari",
-    imageUrl: null,
-    imageAlt: "Kurban emanetleri dağıtım çalışması – İnsan Hak-Der",
-    objectPositionClass: "object-center",
-  },
+  closingHeroSlides.keci,
+  closingHeroSlides.kurban,
 ];
 
 export const HERO_DATA = {
@@ -120,8 +149,6 @@ export const CORPORATE_SUMMARY = {
   videoPosterUrl: "/images/kurumsal-video-kapak.jpg",
   videoTitle: "İnsan Hak Der Kurumsal Tanıtım Videosu",
   videoDuration: "02:35",
-  imageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/bizkimiz.png",
-  imageAlt: "İnsan Hak-Der kurumsal saha çalışmaları ve tanıtım görseli",
   milestones: [
     { value: "1993", label: "Gönüllü Çalışma Başlangıcı (Ankara)" },
     { value: "2006", label: "Resmi Dernek Kuruluşu" },
@@ -129,44 +156,13 @@ export const CORPORATE_SUMMARY = {
   ],
 };
 
-export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
-  {
-    id: "g-1",
-    title: "Su Kuyusu Saha Çalışması",
-    category: "Su Kuyusu",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png",
-    imageAlt: "Su kuyusu çalışmaları sahadan fotoğraf 1 – İnsan Hak-Der",
-  },
-  {
-    id: "g-2",
-    title: "Temiz Suya Erişim Sevinci",
-    category: "Kalıcı Eser",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6425-scaled-1.png",
-    imageAlt: "Su kuyusu çalışmaları sahadan fotoğraf 2 – İnsan Hak-Der",
-  },
-  {
-    id: "g-3",
-    title: "Gazze İnsani Yardım",
-    category: "Filistin & Gazze",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
-    imageAlt: "Filistin ve Gazze yardımları saha karesi – İnsan Hak-Der",
-  },
-  {
-    id: "g-4",
-    title: "Kurban Emanetleri Dağıtımı",
-    category: "Kurban",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/kurban1.png",
-    imageAlt: "Kurban çalışmaları sahadan kare – İnsan Hak-Der",
-  },
-];
-
 export const FEATURED_VIDEO: VideoShowcaseItem = {
   id: "v-1",
   title: "İnsan Hak-Der Saha Çalışmaları ve Faaliyetler",
   subtitle: "Resmi YouTube kanalımızdaki saha kayıtlarını ve programları inceleyin.",
   youtubeId: "",
   channelUrl: "https://www.youtube.com/@insanhakder",
-  thumbnailUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
+  thumbnailUrl: "/images/kurumsal-video-kapak.jpg",
 };
 
 export const BLOG_PREVIEWS: BlogPreviewItem[] = [
@@ -177,7 +173,7 @@ export const BLOG_PREVIEWS: BlogPreviewItem[] = [
     publishedDate: "26 Mayıs 2025",
     excerpt:
       "Kuşatma ve insani kriz altındaki Gazze halkına gıda, temiz su ve acil ihtiyaç desteği ulaştırmaya devam ediyoruz.",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.jpg",
+    temporaryImageUrl: null,
     imageAlt: "Gazze İçin El Ele haber kapak görseli – İnsan Hak-Der",
   },
   {
@@ -187,7 +183,7 @@ export const BLOG_PREVIEWS: BlogPreviewItem[] = [
     publishedDate: "26 Mayıs 2025",
     excerpt:
       "Uluslararası iş birliği, bölgesel yardım koordinasyonu ve mazlum coğrafyalara yönelik ortak projeler ele alındı.",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
+    temporaryImageUrl: null,
     imageAlt: "Endonezya Büyükelçisi ziyareti – İnsan Hak-Der",
   },
   {
@@ -197,7 +193,7 @@ export const BLOG_PREVIEWS: BlogPreviewItem[] = [
     publishedDate: "26 Mayıs 2025",
     excerpt:
       "Sivil toplum kuruluşlarıyla birlikte sivillerin korunması ve kesintisiz insani yardım koridorları için ortak basın açıklaması yapıldı.",
-    temporaryImageUrl: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
+    temporaryImageUrl: null,
     imageAlt: "STK ortak basın açıklaması – İnsan Hak-Der",
   },
 ];

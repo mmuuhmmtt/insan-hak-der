@@ -7,13 +7,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "insanhakder.org",
-        port: "",
-        pathname: "/wp-content/uploads/**",
-        search: "",
-      },
-      {
-        protocol: "https",
         hostname: "i.ytimg.com",
         port: "",
         pathname: "/vi/**",

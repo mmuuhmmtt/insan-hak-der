@@ -3,29 +3,28 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Play, X, ZoomIn } from "lucide-react";
 import {
-  GALLERY_FILTER_CATEGORIES,
-  GALLERY_MEDIA_ITEMS,
   GALLERY_VIDEO_ITEMS,
-  type GalleryCategoryFilter,
+  type GalleryMediaItem,
 } from "@/data/gallery";
+import type { FieldVideo } from "@/data/field-media";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
+import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
 
 type MediaTypeTab = "all" | "photos" | "videos";
-type CategoryFilter = "Tümü" | GalleryCategoryFilter;
-
-export function GalleryPageClient() {
+export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem[]; videos: FieldVideo[] }) {
   const [mediaTab, setMediaTab] = useState<MediaTypeTab>("all");
   const [selectedCategory, setSelectedCategory] =
-    useState<CategoryFilter>("Tümü");
+    useState("Tümü");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeVideoIds, setActiveVideoIds] = useState<Record<string, boolean>>(
     {}
   );
 
+  const categories = Array.from(new Set(photos.map((photo) => photo.category)));
   const filteredPhotos =
     selectedCategory === "Tümü"
-      ? GALLERY_MEDIA_ITEMS
-      : GALLERY_MEDIA_ITEMS.filter((item) => item.category === selectedCategory);
+      ? photos
+      : photos.filter((item) => item.category === selectedCategory);
 
   useEffect(() => {
     if (lightboxIndex === null || filteredPhotos.length === 0) return;
@@ -63,11 +62,11 @@ export function GalleryPageClient() {
             { id: "all" as const, label: "Tümü" },
             {
               id: "photos" as const,
-              label: `Fotoğraflar (${GALLERY_MEDIA_ITEMS.length})`,
+              label: `Fotoğraflar (${photos.length})`,
             },
             {
               id: "videos" as const,
-              label: `Videolar (${GALLERY_VIDEO_ITEMS.length})`,
+              label: `Videolar (${GALLERY_VIDEO_ITEMS.length + videos.length})`,
             },
           ].map((tab) => (
             <button
@@ -101,7 +100,7 @@ export function GalleryPageClient() {
             >
               Tüm Kategoriler
             </button>
-            {GALLERY_FILTER_CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -154,19 +153,21 @@ export function GalleryPageClient() {
                     <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>
-                <div className="p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-brand-green-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-green-text">
-                      {photo.category}
-                    </span>
-                    <span className="text-[11px] text-text-muted">
-                      {photo.location}
-                    </span>
+                {photo.category !== "Katarakt" ? (
+                  <div className="p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-brand-green-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-green-text">
+                        {photo.category}
+                      </span>
+                      <span className="text-[11px] text-text-muted">
+                        {photo.location}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-base font-semibold text-text-primary">
+                      {photo.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-2 text-base font-semibold text-text-primary">
-                    {photo.title}
-                  </h3>
-                </div>
+                ) : null}
               </article>
             ))}
           </div>
@@ -180,6 +181,14 @@ export function GalleryPageClient() {
             Video Kayıtları ve Medya
           </h2>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {videos.map((video) => (
+              <CorporateVideoCard
+                key={video.src}
+                {...video}
+                durationLabel={video.durationLabel ?? ""}
+                preload={video.poster ? "none" : "metadata"}
+              />
+            ))}
             {GALLERY_VIDEO_ITEMS.map((video) => {
               const isActivated = Boolean(activeVideoIds[video.id]);
               return (
@@ -272,8 +281,9 @@ export function GalleryPageClient() {
                   {filteredPhotos[lightboxIndex].title}
                 </p>
                 <p className="text-xs text-text-muted">
-                  {filteredPhotos[lightboxIndex].category} •{" "}
-                  {filteredPhotos[lightboxIndex].location}
+                  {filteredPhotos[lightboxIndex].category}
+                  {filteredPhotos[lightboxIndex].location &&
+                    ` • ${filteredPhotos[lightboxIndex].location}`}
                 </p>
               </div>
               <button

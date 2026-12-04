@@ -9,7 +9,7 @@ import {
   HeartHandshake,
   ShieldCheck,
 } from "lucide-react";
-import { CORPORATE_ABOUT } from "@/data/corporate";
+import { BOARD_MEMBERS, CORPORATE_ABOUT } from "@/data/corporate";
 import { CORPORATE_SUMMARY } from "@/data/homepage";
 import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
@@ -23,6 +23,8 @@ export const metadata: Metadata = {
 };
 
 export default function HakkimizdaPage() {
+  const president = BOARD_MEMBERS.find((member) => member.isPresident);
+
   return (
     <div className="bg-background">
       {/* Header Banner */}
@@ -125,6 +127,28 @@ export default function HakkimizdaPage() {
               </div>
             </div>
           </div>
+
+          {president?.photoUrl ? (
+            <article className="flex flex-col gap-5 rounded-2xl border border-border-warm bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
+              <Image
+                src={president.photoUrl}
+                alt={president.fullName}
+                width={606}
+                height={596}
+                sizes="(max-width: 639px) 144px, 176px"
+                className="aspect-square h-auto w-36 shrink-0 rounded-xl object-cover sm:w-44"
+              />
+              <div>
+                <p className="text-sm font-semibold text-brand-green-text">{president.roleTitle}</p>
+                <h2 className="font-display mt-1 text-2xl font-semibold text-text-primary">
+                  {president.fullName}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {president.bio}
+                </p>
+              </div>
+            </article>
+          ) : null}
         </div>
       </section>
 

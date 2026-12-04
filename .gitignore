@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original footage. The site uses the compressed katarakt-saha.mp4 copy.
+/public/images/saha/katarakt-ameliyatlari/video insani (1).mp4

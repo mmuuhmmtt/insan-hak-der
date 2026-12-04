@@ -1,4 +1,5 @@
 import type { ServiceIconKey } from "@/types/site";
+import { CATARACT_FIELD_PHOTOS } from "@/data/gallery";
 
 export interface ServiceScopeCard {
   title: string;
@@ -84,16 +85,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     gallery: [
       {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/acil1.png",
-        alt: "Acil yardım çalışmaları saha dağıtım karesi – İnsan Hak-Der",
-        caption: "Kriz bölgesinde acil yardım dağıtımı",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
-        alt: "Acil gıda ve insani yardım teslimatı – İnsan Hak-Der",
-        caption: "İhtiyaç sahibi ailelere temel gıda ulaştırılması",
-      },
-      {
         url: null,
         alt: "Acil yardım ek sahadan kare – İnsan Hak-Der",
         caption: "Yeni saha fotoğrafları eklenecektir",
@@ -166,21 +157,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.png",
-        alt: "Filistin ve Gazze insani yardım çalışmaları – İnsan Hak-Der",
-        caption: "Gazze acil yardım seferberliği",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/basin1-1000x500.png",
-        alt: "Gazze İçin El Ele yardım çalışması – İnsan Hak-Der",
-        caption: "Gazze İçin El Ele saha dayanışması",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
-        alt: "Mescid-i Aksa ve Filistin kalıcı eser duyarlılığı – İnsan Hak-Der",
-        caption: "Kudüs ve kalıcı eser duyarlılığımız",
-      },
     ],
     faqs: [
       {
@@ -249,16 +225,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/kurban1.png",
-        alt: "Kurban çalışmaları sahadan kare – İnsan Hak-Der",
-        caption: "Kurban eti dağıtım çalışması",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/BIR-KURBAN-BIN-UMUT-scaled-1.png",
-        alt: "Bir Kurban Bin Umut kampanya görseli – İnsan Hak-Der",
-        caption: "Bir Kurban Bin Umut organizasyonu",
-      },
       {
         url: null,
         alt: "Kurban kesim ve dağıtım ek görseli – İnsan Hak-Der",
@@ -333,16 +299,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     gallery: [
       {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/ramazan1.png",
-        alt: "Ramazan çalışmaları iftar ve kumanya dağıtımı – İnsan Hak-Der",
-        caption: "Ramazan yardım dağıtımları",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/yetim1.png",
-        alt: "Ramazan ayında yetim çocuklara destek – İnsan Hak-Der",
-        caption: "Yetim sofraları ve bayramlık sevinci",
-      },
-      {
         url: null,
         alt: "Ramazan saha kareleri – İnsan Hak-Der",
         caption: "Yeni Ramazan kareleri eklenecektir",
@@ -415,21 +371,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/sukuyusu1.png",
-        alt: "Su kuyusu açılış çalışması – İnsan Hak-Der",
-        caption: "Temiz su kuyusu açılışı",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png",
-        alt: "Afrika su kuyusu saha çalışması – İnsan Hak-Der",
-        caption: "Bölge halkıyla su kuyusu sevinci",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6425-scaled-1.png",
-        alt: "Tamamlanan su kuyusu karesi – İnsan Hak-Der",
-        caption: "Kalıcı su kuyusu eseri",
-      },
     ],
     faqs: [
       {
@@ -500,11 +441,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/yetim1.png",
-        alt: "Yetim hamiliği çalışması – İnsan Hak-Der",
-        caption: "Yetim çocuklarımızla dayanışma",
-      },
       {
         url: null,
         alt: "Yetim eğitim desteği – İnsan Hak-Der",
@@ -599,11 +535,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
     gallery: [
       {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/acil1.png",
-        alt: "Mülteci ailelere acil yardım dağıtımı – İnsan Hak-Der",
-        caption: "Yerinden edilmiş ailelere destek",
-      },
-      {
         url: null,
         alt: "Mülteci yardımları saha çalışması – İnsan Hak-Der",
         caption: "Yeni fotoğraflar eklenecektir",
@@ -675,11 +606,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
         url: null,
         alt: "Eğitim yardımları saha karesi – İnsan Hak-Der",
         caption: "Eğitim yardımları fotoğrafları eklenecektir",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/yetim1.png",
-        alt: "Öğrenci ve yetim eğitim desteği – İnsan Hak-Der",
-        caption: "Çocuklarımızın eğitimine destek",
       },
     ],
     faqs: [
@@ -812,11 +738,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/bizkimiz.png",
-        alt: "Yurtiçi yardım çalışmaları – İnsan Hak-Der",
-        caption: "Ankara merkezli yurt içi çalışmalarımız",
-      },
     ],
     faqs: [
       {
@@ -880,16 +801,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
-        alt: "Yurtdışı çalışmalar ve uluslararası temaslar – İnsan Hak-Der",
-        caption: "Uluslararası iş birliği ve koordinasyon",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png",
-        alt: "Afrika yurt dışı su kuyusu çalışması – İnsan Hak-Der",
-        caption: "Afrika saha çalışmaları",
-      },
     ],
     faqs: [
       {
@@ -957,11 +868,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
         url: null,
         alt: "Yetimhane imarı proje görseli – İnsan Hak-Der",
         caption: "Yetimhane inşaat ve açılış fotoğrafları eklenecektir",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/yetim1.png",
-        alt: "Yetim çocuklarımız için eğitim ve yuva desteği – İnsan Hak-Der",
-        caption: "Yetim çocuklarımıza sıcak yuva hedefi",
       },
     ],
     faqs: [
@@ -1094,11 +1000,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
-        alt: "Kültürel faaliyetler ve medya buluşması – İnsan Hak-Der",
-        caption: "Farkındalık ve basın buluşmaları",
-      },
     ],
     faqs: [
       {
@@ -1185,7 +1086,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
   "okul-ve-medrese-imari": {
     slug: "okul-ve-medrese-imari",
     heroSubtitle:
-      "Eğitim altyapısı olmayan bölgelerde çocukların güvenle okuyabileceği kalıcı okul, medrese ve külliyeler inşa ediyoruz.",
+      "İhtiyaç duyulan bölgelerde eğitim ve ibadet için kalıcı okul, medrese ve camiler inşa ediyoruz.",
     overviewParagraphs: [
       "Açık havada veya derme çatma barakalarda eğitim görmeye çalışan çocuklar için kalıcı okul ve medrese binaları inşa etmek, bir neslin geleceğini değiştirmek demektir. Aksa Cami Külliyesi ve benzeri kalıcı eserlerimizle hem ibadet hem de eğitim ihtiyacını bir arada çözüyoruz.",
       "Projelerimiz yerel yapı şartlarına uygun, sağlam ve uzun yıllar hizmet verecek biçimde planlanmaktadır.",
@@ -1230,11 +1131,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/cami.png",
-        alt: "Aksa Cami Külliyesi ve medrese imarı – İnsan Hak-Der",
-        caption: "Aksa Cami Külliyesi kalıcı eseri",
-      },
       {
         url: null,
         alt: "Okul ve medrese inşası – İnsan Hak-Der",
@@ -1302,13 +1198,11 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
         description: "Ertesi gün yapılan kontrolle hastalar yeniden görmeye başlar.",
       },
     ],
-    gallery: [
-      {
-        url: null,
-        alt: "Katarakt ameliyatları saha çalışması – İnsan Hak-Der",
-        caption: "Katarakt ameliyatı görselleri eklenecektir",
-      },
-    ],
+    gallery: CATARACT_FIELD_PHOTOS.map(({ imageUrl, alt, title }) => ({
+      url: imageUrl,
+      alt,
+      caption: title,
+    })),
     faqs: [
       {
         question: "Bir kişinin katarakt ameliyatı bedeli nedir?",
@@ -1371,16 +1265,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     gallery: [
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
-        alt: "Endonezya Büyükelçiliği ile insani diplomasi ziyareti – İnsan Hak-Der",
-        caption: "Endonezya Büyükelçisi ile insani diplomasi buluşması",
-      },
-      {
-        url: "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
-        alt: "STK ortak basın açıklaması – İnsan Hak-Der",
-        caption: "STK'lardan ortak insani çağrı",
-      },
     ],
     faqs: [
       {

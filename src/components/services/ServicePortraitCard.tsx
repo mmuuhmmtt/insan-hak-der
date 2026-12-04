@@ -49,7 +49,7 @@ const SERVICE_PORTRAIT_THEMES: Record<string, PortraitTheme> = {
     backdropClass: "from-[#0e2618] via-[#1a472d] to-[#08170e]",
   },
   "okul-ve-medrese-imari": {
-    overlayTitle: "OKUL & MEDRESE",
+    overlayTitle: "OKUL & MEDRESE & CAMİ",
     gradientClass: "from-[#14392c]/95 via-[#1e5441]/55 to-transparent",
     backdropClass: "from-[#0b241b] via-[#164232] to-[#081913]",
   },
@@ -59,7 +59,7 @@ const SERVICE_PORTRAIT_THEMES: Record<string, PortraitTheme> = {
     backdropClass: "from-[#1f1e14] via-[#383625] to-[#14130c]",
   },
   "keci-projesi": {
-    overlayTitle: "KEÇİ PROJESİ",
+    overlayTitle: "KEÇİ & KOYUN PROJESİ",
     gradientClass: "from-[#5c3c13]/95 via-[#7d521b]/55 to-transparent",
     backdropClass: "from-[#2a1b08] via-[#4a310f] to-[#1a1105]",
   },

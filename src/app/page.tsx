@@ -5,6 +5,7 @@ import { QuickIbanSection } from "@/components/home/QuickIbanSection";
 import { GalleryShowcaseSection } from "@/components/home/GalleryShowcaseSection";
 import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
 import { ContactVolunteerBand } from "@/components/home/ContactVolunteerBand";
+import { getGalleryFieldMedia } from "@/data/field-media";
 
 export default function HomePage() {
   return (
@@ -13,7 +14,7 @@ export default function HomePage() {
       <ServicesShowcaseSection />
       <CorporateTrustSection />
       <QuickIbanSection />
-      <GalleryShowcaseSection />
+      <GalleryShowcaseSection photos={getGalleryFieldMedia().photos.slice(0, 4)} />
       <BlogPreviewSection />
       <ContactVolunteerBand />
     </>

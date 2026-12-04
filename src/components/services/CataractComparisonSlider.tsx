@@ -6,23 +6,31 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Landmark } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import type { FieldCover } from "@/data/field-media";
 
-const COMPARISON_IMAGE_URL =
-  "https://insanhakder.org/wp-content/uploads/2025/05/IMG_6400-scaled-1.png";
-
-export function CataractComparisonSlider() {
-  const [splitPercent, setSplitPercent] = useState(55);
+export function CataractComparisonSlider({
+  fieldCover,
+  fallbackImageUrl,
+}: {
+  fieldCover?: FieldCover;
+  fallbackImageUrl: string | null;
+}) {
+  const [splitPercent, setSplitPercent] = useState(40);
   const [imageError, setImageError] = useState(false);
+  const imageUrl = fieldCover?.url ?? fallbackImageUrl;
 
   return (
-    <div className="space-y-4">
+    <>
       <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#102b16] select-none">
+        <div
+          className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#102b16] select-none"
+          style={fieldCover ? { aspectRatio: fieldCover.aspectRatio } : undefined}
+        >
           {/* Right / Full Base Layer: Post-Surgery Crisp View */}
-          {!imageError ? (
+          {imageUrl && !imageError ? (
             <Image
-              src={COMPARISON_IMAGE_URL}
-              alt="Katarakt ameliyatı sonrası net görüş temsili görünüm – İnsan Hak-Der"
+              src={imageUrl}
+              alt={fieldCover?.alt ?? "Katarakt ameliyatı sonrası net görüş temsili görünüm – İnsan Hak-Der"}
               fill
               sizes="(max-width: 1024px) 100vw, 65vw"
               priority
@@ -41,9 +49,9 @@ export function CataractComparisonSlider() {
               clipPath: `inset(0 ${100 - splitPercent}% 0 0)`,
             }}
           >
-            {!imageError ? (
+            {imageUrl && !imageError ? (
               <Image
-                src={COMPARISON_IMAGE_URL}
+                src={imageUrl}
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 65vw"
@@ -54,21 +62,6 @@ export function CataractComparisonSlider() {
             )}
             <div className="absolute inset-0 bg-[#f6f1e4]/30" />
           </div>
-
-          {/* Top-Right Badge */}
-          <span className="pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-white/30 bg-black/45 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-            Temsilî görünüm
-          </span>
-
-          {/* Bottom-Left Label: Kataraktlı Göz */}
-          <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full border border-white/60 bg-surface-warm/95 px-3.5 py-1.5 text-xs font-bold text-text-primary shadow-sm backdrop-blur-xs">
-            Kataraktlı göz
-          </span>
-
-          {/* Bottom-Right Label: Ameliyattan Sonra */}
-          <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-full bg-brand-green px-3.5 py-1.5 text-xs font-bold text-white shadow-sm">
-            Ameliyattan sonra
-          </span>
 
           {/* Vertical Divider Line & Circular < > Handle */}
           <div
@@ -94,10 +87,23 @@ export function CataractComparisonSlider() {
             aria-valuetext={`Görselin yüzde ${splitPercent} kadarı kataraktlı göz görünümü`}
             className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
           />
+          <div className="pointer-events-none absolute inset-x-2 bottom-2 z-40 flex justify-between gap-2 text-center text-sm font-bold sm:inset-x-4 sm:bottom-4 sm:text-base">
+            <span className="rounded-lg bg-surface-warm px-2.5 py-1.5 text-text-primary shadow-sm sm:px-4 sm:py-2">
+              Kataraktlı göz
+            </span>
+            <span className="rounded-lg bg-brand-green px-2.5 py-1.5 text-white shadow-sm sm:px-4 sm:py-2">
+              Ameliyattan sonra
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Surgery Scope Callout + Direct Non-Card CTAs */}
+    </>
+  );
+}
+
+export function CataractSupportCallout() {
+  return (
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-warm bg-surface-warm p-5 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
@@ -128,6 +134,5 @@ export function CataractComparisonSlider() {
           </a>
         </div>
       </div>
-    </div>
   );
 }

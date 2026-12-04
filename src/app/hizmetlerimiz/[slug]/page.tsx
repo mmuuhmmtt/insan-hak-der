@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { SERVICE_DETAILS_BY_SLUG } from "@/data/service-details";
+import { getServiceFieldCover, getServiceFieldMedia } from "@/data/field-media";
 import { ServiceDetailTemplate } from "@/components/services/ServiceDetailTemplate";
 
 export function generateStaticParams() {
@@ -65,11 +66,15 @@ async function HizmetDetayContent({
   const relatedServices = detail.relatedSlugs
     .map((relSlug) => SERVICE_CATEGORIES.find((s) => s.slug === relSlug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const fieldMedia = getServiceFieldMedia(service);
+  const fieldCover = await getServiceFieldCover(fieldMedia.photos, service.preferredFieldCoverFile);
 
   return (
     <ServiceDetailTemplate
       service={service}
       detail={detail}
+      fieldMedia={fieldMedia}
+      fieldCover={fieldCover}
       relatedServices={relatedServices}
     />
   );

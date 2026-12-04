@@ -8,6 +8,8 @@ import { ServicePortraitCard } from "@/components/services/ServicePortraitCard";
 
 type GroupFilter = "all" | ServiceGroupId;
 
+const HIDDEN_DIRECTORY_SERVICES = new Set(["yurtdisi-calismalar", "multeci-yardimlari"]);
+
 export function ServicesDirectoryClient() {
   const [group, setGroup] = useState<GroupFilter>("all");
   const [query, setQuery] = useState("");
@@ -20,7 +22,7 @@ export function ServicesDirectoryClient() {
       !normalizedQuery ||
       item.title.toLocaleLowerCase("tr-TR").includes(normalizedQuery) ||
       item.shortSummary.toLocaleLowerCase("tr-TR").includes(normalizedQuery);
-    return matchesGroup && matchesQuery;
+    return !HIDDEN_DIRECTORY_SERVICES.has(item.slug) && matchesGroup && matchesQuery;
   });
 
   return (

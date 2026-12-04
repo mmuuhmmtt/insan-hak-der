@@ -9,8 +9,10 @@ interface ResponsiveMediaProps {
   src: string | null;
   alt: string;
   aspectClass?: string;
+  aspectRatio?: number;
   sizes?: string;
   priority?: boolean;
+  unoptimized?: boolean;
   objectPositionClass?: string;
   placeholderTitle?: string;
   placeholderTone?: ServiceAccentTone | "warm";
@@ -26,8 +28,10 @@ export function ResponsiveMedia({
   src,
   alt,
   aspectClass = "aspect-[16/10]",
+  aspectRatio,
   sizes = "(max-width: 768px) 100vw, 33vw",
   priority = false,
+  unoptimized = false,
   objectPositionClass = "object-center",
   placeholderTitle,
   placeholderTone = "warm",
@@ -48,6 +52,7 @@ export function ResponsiveMedia({
   return (
     <div
       className={`relative w-full overflow-hidden ${aspectClass} ${className}`}
+      style={aspectRatio ? { aspectRatio } : undefined}
     >
       {showPlaceholder ? (
         <div
@@ -73,6 +78,7 @@ export function ResponsiveMedia({
           fill
           sizes={sizes}
           priority={priority}
+          unoptimized={unoptimized}
           onError={() => setHasError(true)}
           className={`object-cover transition-transform duration-300 ${objectPositionClass}`}
         />

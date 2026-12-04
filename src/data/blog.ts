@@ -11,7 +11,7 @@ export interface BlogPost {
   readingTime: string;
   author: string;
   excerpt: string;
-  coverImageUrl: string;
+  coverImageUrl: string | null;
   coverImageAlt: string;
   tags: string[];
   paragraphs: string[];
@@ -35,8 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "İnsan Hak-Der",
     excerpt:
       "Saldırılardan etkilenen Gazze halkına acil yardım ulaştırmak amacıyla İçişleri Bakanlığı, AFAD ve sivil toplum kuruluşlarının iş birliğiyle başlatılan kampanya kapsamında Ankara'da bir araya geldik.",
-    coverImageUrl:
-      "https://insanhakder.org/wp-content/uploads/2025/05/filistin1.jpg",
+    coverImageUrl: null,
     coverImageAlt: "Gazze İçin El Ele acil yardım çalışması – İnsan Hak-Der",
     tags: ["Gazze", "Acil Yardım", "STK"],
     paragraphs: [
@@ -56,8 +55,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "İnsan Hak-Der",
     excerpt:
       "Endonezya Büyükelçi Müşaviri Fitriyani Riduan Hanımefendi'yi dernek merkezimizde kabul ederek yurt içi ve yurt dışı insani yardım faaliyetlerimiz hakkında bilgi paylaştık.",
-    coverImageUrl:
-      "https://insanhakder.org/wp-content/uploads/2025/05/endonozya1-1000x500.png",
+    coverImageUrl: null,
     coverImageAlt: "Endonezya Büyükelçiliği ziyareti – İnsan Hak-Der",
     tags: ["İnsani Diplomasi", "Ziyaret"],
     paragraphs: [
@@ -77,8 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "İnsan Hak-Der",
     excerpt:
       "Yönetim Kurulu Başkanımız Mustafa SİNAN, Tivi 6 ekranlarında yayınlanan Yeni Bir Dünya programında insani yardım çalışmaları ve küresel krizler üzerine değerlendirmelerde bulundu.",
-    coverImageUrl:
-      "https://insanhakder.org/wp-content/uploads/2025/05/basin2-1000x500.png",
+    coverImageUrl: null,
     coverImageAlt:
       "Tivi 6 Yeni Bir Dünya programı Mustafa Sinan – İnsan Hak-Der",
     tags: ["Basında Biz", "Medya"],
@@ -99,8 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "İnsan Hak-Der",
     excerpt:
       "Gazze'deki sivil kayıplara ve insani kuşatmaya karşı Türkiye'deki duyarlı sivil toplum kuruluşları ortak basın açıklamasıyla uluslararası kamuoyuna acil müdahale çağrısı yaptı.",
-    coverImageUrl:
-      "https://insanhakder.org/wp-content/uploads/2025/05/basin1-1000x500.png",
+    coverImageUrl: null,
     coverImageAlt: "STK ortak basın açıklaması – İnsan Hak-Der",
     tags: ["Gazze", "STK", "İnsani Diplomasi"],
     paragraphs: [

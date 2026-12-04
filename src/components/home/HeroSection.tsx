@@ -83,27 +83,31 @@ export function HeroSection() {
                 />
 
                 {hasImage && slide.imageUrl ? (
-                  <Image
-                    src={slide.imageUrl}
-                    alt={slide.imageAlt}
-                    fill
-                    sizes="(max-width: 1380px) 100vw, 1380px"
-                    unoptimized
-                    priority={index === 0}
-                    onError={() => handleImageError(slide.id)}
-                    style={
-                      isCurrent
-                        ? {
-                            animationPlayState: isHovered
-                              ? "paused"
-                              : "running",
-                          }
-                        : undefined
-                    }
-                    className={`object-cover ${
-                      slide.objectPositionClass ?? "object-center"
-                    } ${isCurrent ? "hero-ken-burns" : ""}`}
-                  />
+                  <div
+                    className={`absolute inset-0 overflow-hidden ${
+                      slide.imageOnRight
+                        ? "lg:left-[36%] lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
+                        : ""
+                    }`}
+                  >
+                    <Image
+                      src={slide.imageUrl}
+                      alt={slide.imageAlt}
+                      fill
+                      sizes="(max-width: 1380px) 100vw, 1380px"
+                      unoptimized
+                      priority={index === 0}
+                      onError={() => handleImageError(slide.id)}
+                      style={
+                        isCurrent
+                          ? { animationPlayState: isHovered ? "paused" : "running" }
+                          : undefined
+                      }
+                      className={`object-cover ${
+                        slide.objectPositionClass ?? "object-center"
+                      } ${isCurrent && !slide.imageOnRight ? "hero-ken-burns" : ""}`}
+                    />
+                  </div>
                 ) : null}
 
                 {/* Forest-Green Directional Scrim for High Contrast */}
