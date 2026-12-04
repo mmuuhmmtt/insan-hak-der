@@ -14,7 +14,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     badge: "Yetim Desteği",
     badgeTone: "green",
     categoryOverline: "YETİM HAMİLİĞİ",
-    titleLead: "Yetimin Yanında Ol,",
+    titleLead: "Yetimle",
     titleHighlight: "Rahmete Ortak Ol",
     subtitle:
       "Yetim evlatlarımızın eğitim, beslenme, giyim ve barınma ihtiyaçlarını düzenli hami desteğiyle karşılıyoruz.",
@@ -61,7 +61,7 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleLead: "Mazlumun Yanında,",
     titleHighlight: "Allah'ın Rızası Yolunda",
     subtitle:
-      "Gazze ve Filistin'deki mazlum ailelere sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
+      "Filistin ve Gazze'deki mazlum ailelere çadır, battaniye, öğretmen yardımı, öğrenci yardımı, un yardımı, sıcak yemek, gıda kolisi, temiz su ve acil tıbbi destek ulaştırıyoruz.",
     primaryCtaLabel: "Bağış Yap (IBAN)",
     primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
     secondaryCtaLabel: "Çalışmayı İncele",
@@ -80,9 +80,9 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     badgeTone: "green",
     categoryOverline: "KURBAN ÇALIŞMALARI",
     titleLead: "Kurbanınız Mazlumlara Bayram,",
-    titleHighlight: "Gönüllere Bereket Olsun",
+    titleHighlight: "Sizlere Bereket Olsun",
     subtitle:
-      "Vacip, adak, akika ve şükür kurbanlarınızı helal hassasiyetiyle kesip gerçek ihtiyaç sahiplerine teslim ediyoruz.",
+      "Vacip, adak, sadaka, akika ve şükür kurbanlarınızı helal-haram hassasiyetine uygun şekilde kesip gerçek ihtiyaç sahiplerine ulaştırıyoruz.",
     primaryCtaLabel: "Kurban Bağışı (IBAN)",
     primaryCtaHref: "/bagis-yap?tur=kurban-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",
