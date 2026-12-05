@@ -8,48 +8,13 @@ import {
   ChevronDown,
   HeartHandshake,
   Landmark,
-  Mail,
   Menu,
   Phone,
   X,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
+import { SocialIcon } from "@/components/shared/SocialIcon";
 import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
-
-function SocialIcon({
-  socialKey,
-}: {
-  socialKey: (typeof SITE_CONFIG.social)[number]["key"];
-}) {
-  if (socialKey === "facebook") {
-    return (
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
-        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3Z" />
-      </svg>
-    );
-  }
-  if (socialKey === "x") {
-    return (
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z" />
-      </svg>
-    );
-  }
-  if (socialKey === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
-      <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.6 28.6 0 0 0 2 12a28.6 28.6 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.6 28.6 0 0 0 22 12a28.6 28.6 0 0 0-.42-4.81ZM10 15.1V8.9L15.4 12 10 15.1Z" />
-    </svg>
-  );
-}
 
 interface DesktopHeaderBarProps {
   compact?: boolean;
@@ -426,28 +391,7 @@ export function SiteHeader() {
 
       {/* Desktop Tier 1 & Tier 2: Utility Strip + Floating Rounded Card (Normal Flow, Zero Border Glitch) */}
       <div className="relative z-40 hidden bg-surface-warm pb-2.5 lg:block">
-        <div className="mx-auto flex h-12 max-w-[1380px] items-center justify-between px-8">
-          <div className="flex items-center gap-4 text-xs font-medium text-text-secondary">
-            {SITE_CONFIG.contact.phones.map((phone) => (
-              <a
-                key={phone.href}
-                href={phone.href}
-                className="inline-flex items-center gap-1.5 tabular-nums transition-colors hover:text-brand-green-text"
-              >
-                <Phone className="h-3.5 w-3.5 text-brand-green-accent" aria-hidden="true" />
-                <span>{phone.display}</span>
-              </a>
-            ))}
-            <span className="h-3 w-px bg-border-warm" aria-hidden="true" />
-            <a
-              href={`mailto:${SITE_CONFIG.contact.email}`}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-green-text"
-            >
-              <Mail className="h-3.5 w-3.5 text-brand-green-accent" aria-hidden="true" />
-              <span>{SITE_CONFIG.contact.email}</span>
-            </a>
-          </div>
-
+        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-end px-8">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5" aria-label="Sosyal medya hesaplarımız">
               {SITE_CONFIG.social.map((item) => (
@@ -458,7 +402,7 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                   aria-label={item.label}
                   title={item.label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-warm bg-white text-text-secondary transition-colors hover:border-brand-green-accent hover:bg-brand-green-soft hover:text-brand-green-text"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-border-warm bg-white text-text-primary transition-colors hover:border-brand-green-accent hover:bg-brand-green-soft hover:text-brand-green-text [&>svg]:size-[18px]"
                 >
                   <SocialIcon socialKey={item.key} />
                 </a>
@@ -470,9 +414,9 @@ export function SiteHeader() {
             <Link
               href="/bagis-yap#hesap-numaralari"
               onClick={closeDesktopMenus}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-green px-3.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-brand-green-hover"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-green px-4 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-brand-green-hover"
             >
-              <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+              <Landmark className="size-4" aria-hidden="true" />
               <span>Hesaplarımız</span>
             </Link>
           </div>

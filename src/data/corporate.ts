@@ -14,25 +14,24 @@ export interface BoardMember {
 }
 
 export const CORPORATE_ABOUT = {
-  title: "İnsan Hakları ve Hizmet Derneği Hakkında",
+  title: "Hakkımızda",
   lead: "1993 yılında Ankara'da başlayan gönüllü yardım seferberliğinden 2006 yılındaki resmi dernek kuruluşuna ve bugünkü kapsamlı hizmet alanlarımıza uzanan hak temelli insani hizmet yolculuğumuz.",
   mission:
     "Savaş, afet, yoksulluk ve hak ihlallerinden etkilenen mazlum coğrafyalara ve ülkemizdeki ihtiyaç sahiplerine; insan onurunu koruyan, şeffaf, helal ve temiz kaynak ilkelerine bağlı acil yardım ve kalıcı eserler ulaştırmak.",
   vision:
     "Kriz anlarında ilk ulaşan, kalıcı eserlerle (su kuyusu, yetimhane, okul ve medrese, yol ve köprü) toplumların kendi ayakları üzerinde durmasını sağlayan, insani diplomaside öncü ve güvenilir bir sivil toplum kuruluşu olmak.",
   principles: [
-    "Amblemimizdeki Hanzala figürüyle Mescid-i Aksa ve Filistin davasına sarsılmaz duyarlılık",
-    "Yardım ve tedarik süreçlerinde helal, temiz ve şeffaf kaynak hassasiyeti",
-    "Kredi kartı/POS kullanmaksızın resmi katılım bankası IBAN hesaplarıyla emanet bilinci",
+    "Amblemimizdeki Hanzala figürüyle Mescid-i Aksa ve Filistin davasına sarsılmaz hassasiyet",
+    "Yardım ve tedarik süreçlerinde helal ve temizi önemseyerek şeffaf bir şekilde hareket etmek",
+    "Kredi kartı/POS kullanmaksızın katılım bankası IBAN hesaplarıyla emanet bilinci",
     "Yurt içi ve yurt dışında ayrım gözetmeksizin hızlı, yerinde ve sürdürülebilir hizmet",
   ],
   storyParagraphs: [
-    "Bosna Hersek'teki işgale karşı Almanya'da başlatılan İHH yardım seferberliğinin Ankara'daki gönüllü uzantısı olarak 1993 yılında ilk saha çalışmalarımız başladı. Yıllar içinde farklı coğrafyalara ulaşan bu gönüllü hareket, 2006 yılında 'İnsan Hakları ve Hizmet Derneği' unvanıyla resmi dernek statüsü kazandı.",
-    "Derneğimiz; insani diplomasiden acil gıda desteğine, ibadet ve eğitim yapılarının imarından giyime, yetim hamiliğinden sağlık projelerine kadar geniş bir yelpazede hizmet üretmektedir.",
-    "Türkiye'deki İHH teşkilatlanması sürecinde 'İHH Ankara' adıyla görev üstlenen yapımız; ahlak ve maneviyat eksenli temiz toplum idealini merkeze alarak helal üretimlere yöneldi ve GİMDES'ten helal sertifikası alan Türkiye'deki ilk sivil toplum kuruluşu oldu. Kurumsal satın alma ve tedarik süreçlerimiz de aynı helal hassasiyetiyle sürdürülmektedir.",
-    "Kuruluşumuzdan itibaren faizli bankacılık sisteminde hesap açmayan ve kredi kartıyla bağış kabul etmeyen derneğimiz, bağışçılarımızın emanetlerini hiçbir kesinti uygulamadan doğrudan gerçek ihtiyaç sahiplerine ulaştırmaktadır.",
-    "Amblemimizde yer alan Hanzala figürü Mescid-i Aksa ve Filistin davasına olan sarsılmaz bağlılığımızı simgelerken, kurumsal renklerimiz de Filistin bayrağının onurlu çizgisinden ilham almaktadır.",
-    "Kurban, yetim hamiliği, katarakt ameliyatları ve insani diplomasi alanlarında Ankara merkezli birçok öncü projeye imza atan derneğimiz, Temmuz 2021 itibarıyla ulusal ve uluslararası tüm faaliyetlerini kendi misyonu doğrultusunda 'İnsan Hak-Der' adıyla sürdürmektedir.",
+    "Bosna Hersek işgaline karşı Almanya’da kurulan yardım faaliyetlerine başlayan İHH (Internationale Humanitären Hilfsorganisation e.v.), Ankara’da 1993 yılında gönüllü çalışmalar ile yardım faaliyetlerine başladı. Zaman içinde dünyanın birçok yerine ulaşan Derneğimiz 2006 senesinde (İnsan Hakları ve Hizmet Derneği) adını alarak resmi hüviyetine kavuştu.",
+    "Derneğimiz İnsani Diplomasiden Gıdaya, Camilerden Giyime, Yetim hamiliğinden Sağlık çalışmalarına kadar birçok ayrı alanda faaliyet yürütmektedir.",
+    "Türkiye’de İHH (İnsan Hak ve Hürriyetleri İnsani Yardım Vakfı) teşkilatlanması esnasında “İHH Ankara” adını almış, önce ahlak ve maneviyat çizgisinde, temiz toplum inşasını amaçlayarak Helal üretimlere başlayıp sonrasında Gimdes’ten Helal sertifikası alan Türkiye’nin ilk sivil toplum kuruluşu olmuştur. Ürünlerin satın alınmaları da bu minvalde yapılmaktadır.",
+    "Derneğimiz, faaliyetlerine başladığı günden bu yana faizli bankalarda hesap açmamış, kredi kartı ile bağış kabul etmemiştir. Kardeşlerimizin hassasiyetlerine binaen yapılan bağışlar (zekât, yetim ödemesi vb.) üzerinden kesinti yapılmadan doğrudan ihtiyaç sahiplerine ulaştırılmaktadır.",
+    "Amblemimiz içerisinde bulunan HANZALA figürü Mescid-i Aksa ve Filistin davamızı temsil etmekte olup kurulduğumuzdan bu yana da renklerimizi Filistin bayrağı renklerinden almaktayız. Kurban, yetim hamiliği, katarakt ve İnsani diplomasi alanında birçok ilke imza atan ve Ankara’da bu çalışmaların önderliğini yapan Derneğimiz, 2021 Temmuz ayı itibarıyla Ulusal ve Uluslararası çalışmaların tamamını kendi misyonu çerçevesinde yapmayı ve toplumumuza bu çalışmaları anlatmayı amaçlamıştır. Yukarıda açıkladığımız üzere İnsan Hakları ve Hizmet Derneği kısaltımı ile (İNSAN HAK DER) olarak yolumuza devam etmekteyiz.",
   ],
   timeline: [
     {
@@ -43,9 +42,9 @@ export const CORPORATE_ABOUT = {
     },
     {
       year: "2006",
-      title: "Resmi Dernek Kuruluşu",
+      title: "Kurumsallaşma",
       description:
-        "Büyüyen saha çalışmaları 'İnsan Hakları ve Hizmet Derneği' adıyla resmi dernek statüsüne kavuştu.",
+        "Büyüyen saha çalışmaları, insani diplomasi ve uluslararası hizmetlerin akabinde İnsan Hak Der Derneği adıyla resmî hüviyetine kavuşmuştur.",
     },
     {
       year: "2021",
@@ -57,7 +56,7 @@ export const CORPORATE_ABOUT = {
       year: "Günümüz",
       title: "Çok Yönlü Kesintisiz Hizmet",
       description:
-        "Acil yardımdan yetimhane ve medrese imarına, su kuyularından katarakt ameliyatlarına ve insani diplomasiye kadar tüm hizmet başlıklarında faaliyetler sürmektedir.",
+        "Geçmişten gelen tecrübeleri günümüzdeki hizmetlere yansıtarak acil yardımdan yetimhane ve medrese imarına, su kuyularından katarakt ameliyatlarına ve insani diplomasiye kadar tüm hizmet başlıklarında faaliyetler sürmektedir.",
     },
   ] satisfies TimelineMilestone[],
 };

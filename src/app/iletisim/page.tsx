@@ -12,6 +12,7 @@ import {
 import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
+import { SocialIcon, socialColors } from "@/components/shared/SocialIcon";
 import { ContactPageClient } from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
@@ -59,11 +60,11 @@ export default function IletisimPage() {
                   {SITE_CONFIG.contact.phones.map((phone) => (
                     <div
                       key={phone.href}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-surface-warm px-2.5 py-1.5"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-warm px-2.5 py-1.5"
                     >
                       <a
                         href={phone.href}
-                        className="font-display text-base font-bold text-text-primary transition-colors hover:text-brand-green-text tabular-nums"
+                        className="font-display text-base font-bold whitespace-nowrap text-text-primary transition-colors hover:text-brand-green-text tabular-nums"
                       >
                         {phone.display}
                       </a>
@@ -173,7 +174,7 @@ export default function IletisimPage() {
             </article>
 
             {/* Social Media */}
-            <article className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-2xs">
+            <article className="rounded-2xl border border-border-subtle bg-white p-5 shadow-2xs">
               <div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green-text">
                   <Share2 className="h-5 w-5" aria-hidden="true" />
@@ -188,16 +189,18 @@ export default function IletisimPage() {
                   Saha paylaşımları ve duyurular
                 </p>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-4 grid w-fit grid-cols-2 gap-2">
                 {SITE_CONFIG.social.map((item) => (
                   <a
                     key={item.key}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface-neutral px-2.5 text-xs font-semibold text-text-secondary transition-colors hover:border-brand-green-accent hover:text-brand-green-text"
+                    aria-label={item.label}
+                    title={item.label}
+                    className={`inline-flex size-11 items-center justify-center rounded-full text-white transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green [&>svg]:size-5 ${socialColors[item.key]}`}
                   >
-                    {item.label}
+                    <SocialIcon socialKey={item.key} />
                   </a>
                 ))}
               </div>

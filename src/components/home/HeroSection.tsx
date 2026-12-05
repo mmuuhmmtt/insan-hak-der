@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   HeartHandshake,
@@ -209,6 +210,12 @@ export function HeroSection() {
                           </div>
                         ))}
                       </div>
+                    ) : null}
+                    {slide.pricingNote ? (
+                      <p className="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/75 px-3 py-1.5 text-xs font-semibold text-emerald-50 sm:text-sm">
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                        {slide.pricingNote}
+                      </p>
                     ) : null}
 
                     {/* Action Buttons */}

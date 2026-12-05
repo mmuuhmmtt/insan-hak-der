@@ -198,7 +198,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "shield-heart",
-    temporaryImageUrl: "/images/kartlar/yetim.webp",
+    temporaryImageUrl: "/images/kartlar/yetim-49e54f0d9c90.png",
     imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
     isFeatured: true,
   },

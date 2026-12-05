@@ -21,6 +21,8 @@ import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
+import { PostalAccountCard } from "@/components/donation/PostalAccountCard";
+import { DonationPurposeSelector, formatDonationDescription, type DonationSelection } from "@/components/donation/DonationPurposeSelector";
 
 const QUICK_PICKS = [
   "SADAKA",
@@ -42,24 +44,22 @@ const CURRENCY_LABELS: Record<CurrencyCode, string> = {
 export function DonationPageClient() {
   const searchParams = useSearchParams();
   const turParam = searchParams.get("tur");
-
-  const [selectionOverride, setSelectionOverride] = useState<{
-    turParam: string | null;
-    key: string;
-  } | null>(null);
-
-  const selectedPurposeKey =
-    selectionOverride && selectionOverride.turParam === turParam
-      ? selectionOverride.key
-      : resolveDonationPurposeKey(turParam);
+  const [selectionOverride, setSelectionOverride] = useState<
+    (DonationSelection & { turParam: string | null }) | null
+  >(null);
+  const selection = selectionOverride?.turParam === turParam
+    ? selectionOverride
+    : { key: resolveDonationPurposeKey(turParam) };
 
   function setSelectedPurposeKey(key: string) {
     setSelectionOverride({ turParam, key });
   }
 
   const activePurpose =
-    DONATION_PURPOSE_OPTIONS.find((item) => item.key === selectedPurposeKey) ??
+    DONATION_PURPOSE_OPTIONS.find((item) => item.key === selection.key) ??
     DONATION_PURPOSE_OPTIONS[0];
+
+  const descriptionCode = formatDonationDescription(activePurpose.code, selection);
 
   const selectedService =
     activePurpose.group === "hizmet"
@@ -142,6 +142,7 @@ export function DonationPageClient() {
               <button
                 key={opt.key}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedPurposeKey(opt.key)}
                 className={`min-h-[38px] rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
                   isSelected
@@ -158,37 +159,11 @@ export function DonationPageClient() {
         {/* Selector + Code Output */}
         <div className="mt-5 grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <label
-              htmlFor="donation-page-purpose"
-              className="block text-sm font-semibold text-text-primary"
-            >
-              Tüm Bağış Türleri ve Hizmet Alanları
-            </label>
-            <select
-              id="donation-page-purpose"
-              value={activePurpose.key}
-              onChange={(e) => setSelectedPurposeKey(e.target.value)}
-              className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
-            >
-              <optgroup label="Temel Bağış Türleri">
-                {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
-                  (opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  )
-                )}
-              </optgroup>
-              <optgroup label="Hizmet Alanlarımız">
-                {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "hizmet").map(
-                  (opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  )
-                )}
-              </optgroup>
-            </select>
+            <DonationPurposeSelector
+              label="Tüm Bağış Türleri ve Hizmet Alanları"
+              selection={selection}
+              onChange={(next) => setSelectionOverride({ ...next, turParam })}
+            />
           </div>
 
           <div className="lg:col-span-4">
@@ -196,16 +171,16 @@ export function DonationPageClient() {
               EFT / Havale Açıklama Kodu
             </p>
             <div className="mt-1.5 min-h-[46px] content-center wrap-anywhere rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
-              {activePurpose.code}
+              {descriptionCode}
             </div>
           </div>
 
           <div className="lg:col-span-3">
             <CopyActionButton
-              valueToCopy={activePurpose.code}
+              valueToCopy={descriptionCode}
               defaultLabel="Açıklamayı Kopyala"
               copiedLabel="Kod Kopyalandı"
-              announcementText={`${activePurpose.code} açıklama kodu panoya kopyalandı`}
+              announcementText={`${descriptionCode} açıklama kodu panoya kopyalandı`}
               variant="primary"
               className="min-h-[46px] w-full"
             />
@@ -214,7 +189,7 @@ export function DonationPageClient() {
 
         <p className="mt-3 text-xs leading-relaxed text-text-secondary sm:text-sm">
           İpucu: Banka açıklama alanına{" "}
-          <strong className="text-text-primary">{activePurpose.code}</strong>{" "}
+          <strong className="text-text-primary">{descriptionCode}</strong>{" "}
           kodunun yanına ad-soyad ve telefon numaranızı eklemeniz, bağış teyidi
           ve bilgilendirme dönüşleri için kolaylık sağlar.
         </p>
@@ -245,7 +220,7 @@ export function DonationPageClient() {
                 ? `TL IBAN: ${normalizeIban(primaryTryIban)}`
                 : "",
               bank.swiftCode ? `SWIFT: ${bank.swiftCode}` : "",
-              `Açıklama: ${activePurpose.code}`,
+              `Açıklama: ${descriptionCode}`,
             ]
               .filter(Boolean)
               .join("\n");
@@ -349,6 +324,8 @@ export function DonationPageClient() {
             );
           })}
         </div>
+
+        <PostalAccountCard />
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-warm bg-white px-5 py-3.5 text-xs text-text-secondary sm:text-sm">
           <span className="inline-flex items-center gap-2">

@@ -13,6 +13,7 @@ interface ResponsiveMediaProps {
   sizes?: string;
   eager?: boolean;
   unoptimized?: boolean;
+  objectFit?: "cover" | "contain";
   objectPositionClass?: string;
   placeholderTitle?: string;
   placeholderTone?: ServiceAccentTone | "warm";
@@ -32,6 +33,7 @@ export function ResponsiveMedia({
   sizes = "(max-width: 768px) 100vw, 33vw",
   eager = false,
   unoptimized = false,
+  objectFit = "cover",
   objectPositionClass = "object-center",
   placeholderTitle,
   placeholderTone = "warm",
@@ -81,7 +83,7 @@ export function ResponsiveMedia({
           fetchPriority={eager ? "high" : undefined}
           unoptimized={unoptimized}
           onError={() => setHasError(true)}
-          className={`object-cover transition-transform duration-300 ${objectPositionClass}`}
+          className={`${objectFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-300 ${objectPositionClass}`}
         />
       )}
     </div>

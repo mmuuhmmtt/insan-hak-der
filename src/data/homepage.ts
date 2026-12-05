@@ -41,6 +41,7 @@ const closingHeroSlides = {
       { label: "Keçi Projesi", value: "700 €" },
       { label: "Koyun Projesi", value: "1.000 €" },
     ],
+    pricingNote: "9 m² ahır dahildir.",
     primaryCtaLabel: "Projeye Destek Ol",
     primaryCtaHref: "/bagis-yap?tur=keci-projesi",
     secondaryCtaLabel: "Projeyi İncele",
@@ -89,6 +90,10 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     titleHighlight: "Duası Binlerce Gönülde",
     subtitle:
       "Temiz suya erişemeyen köylerde kalıcı su kuyuları açarak hayatları kolaylaştırıyor, hastalıkların önüne geçiyoruz.",
+    pricingTiers: [
+      { label: "Tulumbalı Su Kuyusu", value: "2.500 €" },
+      { label: "Çeşmeli Su Kuyusu", value: "5.100 €" },
+    ],
     primaryCtaLabel: "Su Kuyusu Bağışı",
     primaryCtaHref: "/bagis-yap?tur=su-kuyusu-calismalari",
     secondaryCtaLabel: "Detaylı Bilgi",

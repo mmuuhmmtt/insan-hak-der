@@ -99,6 +99,7 @@ export interface HeroSlideItem {
   titleHighlight: string;
   subtitle: string;
   pricingTiers?: HeroSlidePricingTier[];
+  pricingNote?: string;
   primaryCtaLabel: string;
   primaryCtaHref: string;
   secondaryCtaLabel: string;

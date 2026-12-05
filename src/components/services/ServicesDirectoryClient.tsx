@@ -81,7 +81,6 @@ export function ServicesDirectoryClient() {
         </div>
       </div>
 
-      {/* Results Grid (Compact Landscape Card System) */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-border-subtle bg-white p-10 text-center">
           <p className="text-base font-semibold text-text-primary">
@@ -104,7 +103,6 @@ export function ServicesDirectoryClient() {
             <ServicePortraitCard
               key={service.slug}
               service={service}
-              variant="slanted"
               subLabel={service.groupLabel}
             />
           ))}

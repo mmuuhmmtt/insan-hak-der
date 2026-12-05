@@ -51,6 +51,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
 
   const showPhotos = mediaTab === "all" || mediaTab === "photos";
   const showVideos = mediaTab === "all" || mediaTab === "videos";
+  const activePhoto = lightboxIndex === null ? null : filteredPhotos[lightboxIndex];
 
   return (
     <div className="space-y-10">
@@ -136,7 +137,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
             {filteredPhotos.map((photo, index) => (
               <article
                 key={photo.id}
-                className="group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-2xs transition-shadow hover:shadow-md"
+                className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-2xs transition-shadow hover:shadow-md"
               >
                 <button
                   type="button"
@@ -149,7 +150,8 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
                     alt={photo.alt}
                     aspectClass="aspect-[4/3]"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="group-hover:[&_img]:scale-[1.03]"
+                    objectFit="contain"
+                    className="bg-surface-neutral"
                   />
                   <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white">
                     <ZoomIn className="h-4 w-4" aria-hidden="true" />
@@ -265,11 +267,11 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
       ) : null}
 
       {/* Accessible Photo Lightbox */}
-      {lightboxIndex !== null && filteredPhotos[lightboxIndex] ? (
+      {lightboxIndex !== null && activePhoto ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={filteredPhotos[lightboxIndex].title}
+          aria-label={activePhoto.title}
           className="fixed inset-0 z-[100] flex overflow-y-auto overscroll-contain bg-black/80 p-2 sm:p-4"
           onClick={() => setLightboxIndex(null)}
         >
@@ -277,34 +279,47 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
             className="relative m-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
+            <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-text-primary">
-                  {filteredPhotos[lightboxIndex].title}
+                  {activePhoto.title}
                 </p>
                 <p className="text-xs text-text-muted">
-                  {filteredPhotos[lightboxIndex].category}
-                  {filteredPhotos[lightboxIndex].location &&
-                    ` • ${filteredPhotos[lightboxIndex].location}`}
+                  {activePhoto.category}
+                  {activePhoto.location && ` • ${activePhoto.location}`}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label="Görseli kapat"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle text-text-primary hover:bg-surface-neutral cursor-pointer"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {activePhoto.imageUrl ? (
+                  <a
+                    href={activePhoto.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-brand-green-text hover:bg-surface-neutral"
+                  >
+                    Orijinali aç
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Görseli kapat"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle text-text-primary hover:bg-surface-neutral cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <div className="relative bg-surface-footer">
               <ResponsiveMedia
-                src={filteredPhotos[lightboxIndex].imageUrl}
-                alt={filteredPhotos[lightboxIndex].alt}
-                aspectClass="aspect-[16/10]"
+                key={activePhoto.id}
+                src={activePhoto.imageUrl}
+                alt={activePhoto.alt}
+                aspectClass="h-[min(66dvh,42rem)]"
                 sizes="(min-width: 960px) 896px, calc(100vw - 32px)"
-                objectPositionClass="object-contain"
+                objectFit="contain"
               />
 
               {filteredPhotos.length > 1 ? (

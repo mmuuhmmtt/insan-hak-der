@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { SocialIcon, socialColors } from "@/components/shared/SocialIcon";
 import { SITE_CONFIG } from "@/data/site-config";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
@@ -63,9 +64,11 @@ export function SiteFooter() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-neutral-200 transition-colors hover:border-emerald-400/50 hover:bg-white/10"
+                  aria-label={item.label}
+                  title={item.label}
+                  className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 [&>svg]:size-[18px] ${socialColors[item.key]}`}
                 >
-                  {item.label}
+                  <SocialIcon socialKey={item.key} />
                 </a>
               ))}
             </div>

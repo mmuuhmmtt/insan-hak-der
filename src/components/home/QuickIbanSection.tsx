@@ -11,11 +11,13 @@ import { formatIbanDisplay, normalizeIban } from "@/lib/iban";
 import type { CurrencyCode } from "@/types/site";
 import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
+import { PostalAccountCard } from "@/components/donation/PostalAccountCard";
+import { DonationPurposeSelector, formatDonationDescription, type DonationSelection } from "@/components/donation/DonationPurposeSelector";
 
 export function QuickIbanSection() {
-  const [selectedPurposeKey, setSelectedPurposeKey] = useState(
-    "filistin-ve-gazze-yardimlari"
-  );
+  const [selection, setSelection] = useState<DonationSelection>({
+    key: "filistin-ve-gazze-yardimlari",
+  });
   const [selectedCurrencies, setSelectedCurrencies] = useState<
     Record<string, CurrencyCode>
   >({
@@ -25,8 +27,10 @@ export function QuickIbanSection() {
   });
 
   const activePurpose =
-    DONATION_PURPOSE_OPTIONS.find((p) => p.key === selectedPurposeKey) ??
+    DONATION_PURPOSE_OPTIONS.find((p) => p.key === selection.key) ??
     DONATION_PURPOSE_OPTIONS[0];
+
+  const descriptionCode = formatDonationDescription(activePurpose.code, selection);
 
   function handleCurrencyChange(bankId: string, currency: CurrencyCode) {
     setSelectedCurrencies((prev) => ({ ...prev, [bankId]: currency }));
@@ -105,37 +109,11 @@ export function QuickIbanSection() {
         <div className="mt-6 rounded-2xl border border-border-warm bg-white p-5 shadow-xs sm:p-6">
           <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <label
-                htmlFor="quick-donation-purpose"
-                className="block text-sm font-semibold text-text-primary"
-              >
-                Bağış Türü / Hizmet Seçimi
-              </label>
-              <select
-                id="quick-donation-purpose"
-                value={selectedPurposeKey}
-                onChange={(e) => setSelectedPurposeKey(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-lg border border-border-subtle bg-surface-neutral px-3.5 text-sm font-medium text-text-primary focus:border-brand-green focus:bg-white focus:outline-none"
-              >
-                <optgroup label="Temel Bağış Türleri">
-                  {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "genel").map(
-                    (opt) => (
-                      <option key={opt.key} value={opt.key}>
-                        {opt.label}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-                <optgroup label="Hizmet Alanlarımız">
-                  {DONATION_PURPOSE_OPTIONS.filter((o) => o.group === "hizmet").map(
-                    (opt) => (
-                      <option key={opt.key} value={opt.key}>
-                        {opt.label}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-              </select>
+              <DonationPurposeSelector
+                label="Bağış Türü / Hizmet Seçimi"
+                selection={selection}
+                onChange={setSelection}
+              />
             </div>
 
             <div className="lg:col-span-4">
@@ -143,16 +121,16 @@ export function QuickIbanSection() {
                 Havale / EFT Açıklama Kodu
               </p>
               <div className="mt-1.5 min-h-[46px] content-center wrap-anywhere rounded-lg border border-brand-green-accent/30 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
-                {activePurpose.code}
+                {descriptionCode}
               </div>
             </div>
 
             <div className="lg:col-span-3">
               <CopyActionButton
-                valueToCopy={activePurpose.code}
+                valueToCopy={descriptionCode}
                 defaultLabel="Açıklamayı Kopyala"
                 copiedLabel="Kod Kopyalandı"
-                announcementText={`${activePurpose.code} açıklama kodu kopyalandı`}
+                announcementText={`${descriptionCode} açıklama kodu kopyalandı`}
                 variant="primary"
                 className="w-full min-h-[46px]"
               />
@@ -273,6 +251,8 @@ export function QuickIbanSection() {
             );
           })}
         </div>
+
+        <PostalAccountCard />
 
         {/* Donation Policy Notice */}
         <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-border-warm bg-white px-5 py-4 sm:flex-row sm:items-center">
