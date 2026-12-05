@@ -11,7 +11,7 @@ interface ResponsiveMediaProps {
   aspectClass?: string;
   aspectRatio?: number;
   sizes?: string;
-  priority?: boolean;
+  eager?: boolean;
   unoptimized?: boolean;
   objectPositionClass?: string;
   placeholderTitle?: string;
@@ -30,7 +30,7 @@ export function ResponsiveMedia({
   aspectClass = "aspect-[16/10]",
   aspectRatio,
   sizes = "(max-width: 768px) 100vw, 33vw",
-  priority = false,
+  eager = false,
   unoptimized = false,
   objectPositionClass = "object-center",
   placeholderTitle,
@@ -77,7 +77,8 @@ export function ResponsiveMedia({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           unoptimized={unoptimized}
           onError={() => setHasError(true)}
           className={`object-cover transition-transform duration-300 ${objectPositionClass}`}

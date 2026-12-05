@@ -56,7 +56,7 @@ export function ServiceCoverGallery({ service, items, videos = [], cover, fieldC
             aspectClass="aspect-video"
             aspectRatio={fieldCover?.aspectRatio}
             sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1280px) 65vw, 800px"
-            priority
+            eager
             placeholderTitle={service.title}
             placeholderTone={service.accentTone}
             iconKey={service.iconKey}

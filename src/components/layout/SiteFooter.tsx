@@ -27,7 +27,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="bg-surface-footer text-white pb-24 lg:pb-0">
+    <footer className="bg-surface-footer text-white pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="mx-auto max-w-[1280px] px-4 pt-14 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand */}

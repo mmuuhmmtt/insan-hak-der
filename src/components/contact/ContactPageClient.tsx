@@ -213,7 +213,7 @@ export function ContactPageClient() {
             <div
               role="radiogroup"
               aria-label="Başvuru veya mesaj konusu"
-              className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              className="mt-2 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-4"
             >
               {INQUIRY_OPTIONS.map((option) => {
                 const isSelected = inquiryType === option.id;

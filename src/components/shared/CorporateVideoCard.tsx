@@ -13,7 +13,7 @@ export function CorporateVideoCard({
   poster,
   title = "İnsan Hak-Der Kurumsal Tanıtım Videosu",
   durationLabel = "02:35",
-  preload = "metadata",
+  preload = "none",
 }: CorporateVideoCardProps) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2.5 shadow-lg">

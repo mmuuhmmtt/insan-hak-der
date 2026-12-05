@@ -114,7 +114,7 @@ export function ServicePortraitCard({
   service,
   subLabel,
   variant = "portrait",
-  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
+  sizes = "(min-width: 1280px) 286px, (min-width: 1024px) 23vw, 46vw",
 }: {
   service: ServiceCategory;
   subLabel?: string;
@@ -142,15 +142,15 @@ export function ServicePortraitCard({
   return (
     <Link
       href={`/hizmetlerimiz/${service.slug}`}
-      className="group flex flex-col items-center rounded-2xl px-1 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
+      className="group flex min-w-0 flex-col items-center rounded-2xl sm:px-1 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
     >
       <div
         className={`relative w-full overflow-hidden border border-border-warm/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg ${
           isSlanted
-            ? "aspect-[16/10] -skew-x-[4deg] rounded-xl shadow-sm group-hover:ring-2 group-hover:ring-brand-green-accent"
+            ? "aspect-[16/10] sm:-skew-x-[4deg] rounded-xl shadow-sm group-hover:ring-2 group-hover:ring-brand-green-accent"
             : isLandscape
               ? "aspect-[16/10] rounded-xl shadow-sm"
-              : "aspect-[9/15] rounded-2xl shadow-md group-hover:shadow-xl"
+              : "aspect-[4/5] rounded-xl sm:aspect-[9/15] sm:rounded-2xl shadow-md group-hover:shadow-xl"
         }`}
       >
         {/* Backdrop Fallback */}
@@ -161,7 +161,7 @@ export function ServicePortraitCard({
         {hasImage && service.temporaryImageUrl ? (
           <div
             className={`absolute inset-0 ${
-              isSlanted ? "skew-x-[4deg] scale-[1.1]" : ""
+              isSlanted ? "sm:skew-x-[4deg] sm:scale-[1.1]" : ""
             }`}
           >
             <Image
@@ -169,7 +169,6 @@ export function ServicePortraitCard({
               alt={service.imageAlt}
               fill
               sizes={sizes}
-              unoptimized={service.temporaryImageUrl.startsWith("/images/")}
               onError={() => setImageFailed(true)}
               className={`object-cover ${
                 isLandscape ? "object-[center_24%]" : "object-center"
@@ -179,12 +178,12 @@ export function ServicePortraitCard({
         ) : (
           <div
             className={`absolute inset-0 flex items-center justify-center opacity-25 ${
-              isLandscape ? "pb-8" : "pb-16"
-            } ${isSlanted ? "skew-x-[4deg]" : ""}`}
+              isLandscape ? "pb-4 sm:pb-8" : "pb-8 sm:pb-16"
+            } ${isSlanted ? "sm:skew-x-[4deg]" : ""}`}
           >
             <ServiceIcon
               iconKey={service.iconKey}
-              className={isLandscape ? "h-14 w-14 text-white" : "h-24 w-24 text-white"}
+              className={isLandscape ? "size-10 text-white sm:size-14" : "size-14 text-white sm:size-24"}
             />
           </div>
         )}
@@ -192,7 +191,7 @@ export function ServicePortraitCard({
         {/* Bottom Tinted Gradient Overlay */}
         <div
           className={`absolute inset-x-0 bottom-0 bg-gradient-to-t ${
-            isLandscape ? "h-[68%]" : "h-[58%]"
+            isLandscape ? "h-[68%]" : "h-[68%] sm:h-[58%]"
           } ${theme.gradientClass}`}
         />
 
@@ -201,9 +200,9 @@ export function ServicePortraitCard({
           <span
             className={`absolute inline-flex items-center gap-1.5 rounded-full bg-brand-red/90 font-bold text-white shadow-xs backdrop-blur-xs ${
               isLandscape
-                ? "top-2.5 left-3 px-2 py-0.5 text-[10px]"
-                : "top-3.5 left-3.5 px-2.5 py-1 text-[11px]"
-            } ${isSlanted ? "skew-x-[4deg]" : ""}`}
+                ? "top-2 left-2 px-2 py-0.5 text-[10px] sm:top-2.5 sm:left-3"
+                : "top-2 left-2 px-2 py-0.5 text-[10px] sm:top-3.5 sm:left-3.5 sm:px-2.5 sm:py-1 sm:text-[11px]"
+            } ${isSlanted ? "sm:skew-x-[4deg]" : ""}`}
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-white"
@@ -216,14 +215,14 @@ export function ServicePortraitCard({
         {/* Bold Uppercase Title Overlaid Inside Card Bottom */}
         <div
           className={`absolute inset-x-0 bottom-0 text-center ${
-            isLandscape ? "p-3.5" : "p-5"
-          } ${isSlanted ? "skew-x-[4deg]" : ""}`}
+            isLandscape ? "p-2 sm:p-3.5" : "p-2.5 sm:p-5"
+          } ${isSlanted ? "sm:skew-x-[4deg]" : ""}`}
         >
           <span
             className={`font-display block leading-[1.08] font-extrabold tracking-tight text-white uppercase italic drop-shadow-sm ${
               isLandscape
-                ? "text-base sm:text-[17px]"
-                : "text-[21px] sm:text-[23px]"
+                ? "text-[12px] sm:text-[17px]"
+                : "text-sm sm:text-[23px]"
             }`}
           >
             {theme.overlayTitle}
@@ -233,8 +232,8 @@ export function ServicePortraitCard({
 
       {/* Centered Title-Case Label Below Card */}
       <span
-        className={`text-center font-bold text-brand-green-text transition-colors group-hover:text-brand-green ${
-          isLandscape ? "mt-2.5 text-sm sm:text-[15px]" : "mt-3.5 text-base"
+        className={`wrap-anywhere text-center font-bold text-brand-green-text transition-colors group-hover:text-brand-green ${
+          isLandscape ? "mt-2 text-xs sm:mt-2.5 sm:text-[15px]" : "mt-2 text-sm sm:mt-3.5 sm:text-base"
         }`}
       >
         {service.title}

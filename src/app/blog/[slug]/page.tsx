@@ -106,7 +106,7 @@ async function BlogDetayContent({
             alt={post.coverImageAlt}
             aspectClass="aspect-[16/9]"
             sizes="(max-width: 780px) 100vw, 760px"
-            priority
+            eager
             className="rounded-xl"
           />
         </div>

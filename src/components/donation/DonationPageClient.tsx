@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
-  CheckCircle2,
   HandCoins,
   Landmark,
   ShieldCheck,
@@ -24,10 +23,10 @@ import { CopyActionButton } from "@/components/shared/CopyActionButton";
 import { BankBrandMark } from "@/components/donation/BankBrandMark";
 
 const QUICK_PICKS = [
-  "SERBEST",
+  "SADAKA",
   "ZEKAT",
   "FITRE",
-  "SADAKA",
+  "SERBEST",
   "filistin-ve-gazze-yardimlari",
   "su-kuyusu-calismalari",
   "yetim-hamiligi",
@@ -115,10 +114,6 @@ export function DonationPageClient() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-green-text">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              1. Adım • Açıklama Kodu Oluşturun
-            </span>
             <h2
               id="bagis-turu-baslik"
               className="font-display mt-1 text-xl font-semibold text-text-primary sm:text-2xl"
@@ -200,7 +195,7 @@ export function DonationPageClient() {
             <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
               EFT / Havale Açıklama Kodu
             </p>
-            <div className="mt-1.5 flex min-h-[46px] items-center rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
+            <div className="mt-1.5 min-h-[46px] content-center wrap-anywhere rounded-lg border border-brand-green-accent/35 bg-brand-green-soft px-4 font-mono text-sm font-bold tracking-wide text-brand-green-text tabular-nums">
               {activePurpose.code}
             </div>
           </div>
@@ -228,9 +223,6 @@ export function DonationPageClient() {
       {/* Step 2: Official Bank Accounts */}
       <section id="hesap-numaralari" className="scroll-mt-24">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-green-text">
-            2. ADIM • RESMİ KATILIM BANKASI HESAPLARIMIZ
-          </p>
           <h2 className="font-display mt-1.5 text-[28px] font-bold text-text-primary sm:text-[34px]">
             Hesap Numaraları
           </h2>
@@ -316,7 +308,7 @@ export function DonationPageClient() {
                           className="min-h-[34px] px-3 py-1 text-xs"
                         />
                       </div>
-                      <p className="mt-2 font-mono text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px]">
+                      <p className="mt-2 font-mono wrap-anywhere text-[13.5px] font-bold tracking-tight text-text-primary tabular-nums sm:text-[15px] lg:text-[13.5px] xl:text-[15px]">
                         {formatIbanDisplay(rawIban)}
                       </p>
                     </div>
