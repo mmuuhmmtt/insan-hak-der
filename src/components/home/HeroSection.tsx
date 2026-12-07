@@ -67,7 +67,7 @@ export function HeroSection() {
           }}
         >
           {/* On narrow screens the photo sits above the campaign text. */}
-          <div className="relative aspect-video bg-[#091c0d] lg:absolute lg:inset-0 lg:aspect-auto">
+          <div className={`relative bg-[#091c0d] lg:absolute lg:inset-0 lg:aspect-auto ${HERO_SLIDES[activeIndex]?.wideImageOnRight ? "aspect-[4/3]" : "aspect-video"}`}>
             {HERO_SLIDES.map((slide, index) => {
               const isCurrent = index === activeIndex;
               const hasImage =
@@ -100,17 +100,6 @@ export function HeroSection() {
                             : ""
                       }`}
                     >
-                      {slide.wideImageOnRight && (
-                        <Image
-                          src={slide.imageUrl}
-                          alt=""
-                          aria-hidden="true"
-                          fill
-                          quality={85}
-                          sizes="(min-width: 1024px) 0px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-                          className="scale-110 object-cover opacity-45 blur-xl lg:hidden"
-                        />
-                      )}
                       <Image
                         src={slide.imageUrl}
                         alt={slide.imageAlt}
