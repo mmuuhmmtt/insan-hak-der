@@ -16,6 +16,10 @@ import { SITE_CONFIG } from "@/data/site-config";
 import { SocialIcon } from "@/components/shared/SocialIcon";
 import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
 
+const HEADER_SERVICES = SERVICE_CATEGORIES.filter(
+  ({ slug }) => slug !== "multeci-yardimlari" && slug !== "yurtdisi-calismalar"
+);
+
 interface DesktopHeaderBarProps {
   compact?: boolean;
   idPrefix: string;
@@ -180,7 +184,7 @@ function DesktopHeaderBar({
               <div className="mx-auto max-w-[1160px] rounded-2xl border border-border-subtle bg-white p-6 shadow-xl">
                 <div className="grid grid-cols-4 gap-6">
                   {SERVICE_GROUPS.map((group) => {
-                    const items = SERVICE_CATEGORIES.filter(
+                    const items = HEADER_SERVICES.filter(
                       (s) => s.groupId === group.id
                     );
                     return (
@@ -606,7 +610,7 @@ export function SiteHeader() {
                         {group.label}
                       </p>
                       <div className="space-y-0.5">
-                        {SERVICE_CATEGORIES.filter(
+                        {HEADER_SERVICES.filter(
                           (s) => s.groupId === group.id
                         ).map((item) => (
                           <Link
