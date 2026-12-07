@@ -14,10 +14,10 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { SocialIcon } from "@/components/shared/SocialIcon";
-import { SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
+import { HIDDEN_SERVICE_LIST_SLUGS, SERVICE_CATEGORIES, SERVICE_GROUPS } from "@/data/services";
 
 const HEADER_SERVICES = SERVICE_CATEGORIES.filter(
-  ({ slug }) => slug !== "multeci-yardimlari" && slug !== "yurtdisi-calismalar"
+  ({ slug }) => !HIDDEN_SERVICE_LIST_SLUGS.has(slug)
 );
 
 interface DesktopHeaderBarProps {
@@ -227,7 +227,7 @@ function DesktopHeaderBar({
                   </div>
                   <div className="flex items-center gap-3">
                     <Link
-                      href="/hizmetlerimiz"
+                      href="/#hizmetlerimiz"
                       onClick={onCloseAll}
                       className="text-sm font-semibold text-text-primary underline-offset-4 hover:underline"
                     >

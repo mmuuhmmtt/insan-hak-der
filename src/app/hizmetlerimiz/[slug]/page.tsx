@@ -67,7 +67,8 @@ async function HizmetDetayContent({
     .map((relSlug) => SERVICE_CATEGORIES.find((s) => s.slug === relSlug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const fieldMedia = getServiceFieldMedia(service);
-  const fieldCover = await getServiceFieldCover(fieldMedia.photos, service.preferredFieldCoverFile);
+  const preferredCoverFile = fieldMedia.firstListedPhotoFile ?? service.preferredFieldCoverFile;
+  const fieldCover = await getServiceFieldCover(fieldMedia.photos, preferredCoverFile);
 
   return (
     <ServiceDetailTemplate

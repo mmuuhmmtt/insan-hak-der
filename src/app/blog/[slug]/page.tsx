@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, Clock, HeartHandshake, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, HeartHandshake, Play, Tag } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blog";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
@@ -77,15 +77,7 @@ async function BlogDetayContent({
             <span className="rounded-full bg-brand-green-soft px-3 py-1 font-semibold text-brand-green-text">
               {post.category}
             </span>
-            <span className="inline-flex items-center gap-1 tabular-nums">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              {post.publishedDate}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {post.readingTime}
-            </span>
-            <span>• {post.author}</span>
+            <span>{post.author}</span>
           </div>
 
           <h1 className="font-display mt-4 text-[28px] leading-tight font-bold text-text-primary sm:text-[36px] lg:text-[40px]">
@@ -100,15 +92,30 @@ async function BlogDetayContent({
 
       {/* Editorial Body */}
       <div className="mx-auto max-w-[780px] px-4 py-10 sm:px-6 lg:py-14">
-        <div className="overflow-hidden rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
+        <div className="relative rounded-2xl border border-border-warm bg-white p-2 shadow-sm">
           <ResponsiveMedia
             src={post.coverImageUrl}
             alt={post.coverImageAlt}
             aspectClass="aspect-[16/9]"
             sizes="(max-width: 780px) 100vw, 760px"
             eager
+            unoptimized={Boolean(post.videoUrl)}
             className="rounded-xl"
           />
+          {post.videoUrl && (
+            <a
+              href={post.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-2 flex items-center justify-center rounded-xl bg-black/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+              aria-label="YouTube’da izle (yeni sekme)"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-md">
+                <Play className="size-4" aria-hidden="true" />
+                YouTube’da İzle
+              </span>
+            </a>
+          )}
         </div>
 
         <div className="mt-8 space-y-5 text-[17px] leading-[1.75] text-text-primary">
@@ -116,6 +123,18 @@ async function BlogDetayContent({
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+
+        {post.sourceUrl && (
+          <a
+            href={post.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-green-text hover:underline"
+          >
+            {post.sourceLabel ?? "Haberin Kaynağı"}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        )}
 
         {/* Tags */}
         <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-6">

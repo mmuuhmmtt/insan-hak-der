@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -45,6 +46,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${lora.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-text-primary">
+        <Script id="return-home-on-reload" strategy="beforeInteractive">{`
+          (() => {
+            const [navigation] = performance.getEntriesByType("navigation");
+            if (navigation?.type !== "reload") return;
+
+            if (location.pathname !== "/") {
+              location.replace("/");
+              return;
+            }
+
+            const previousRestoration = history.scrollRestoration;
+            history.scrollRestoration = "manual";
+            if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+
+            const resetScroll = () => requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              history.scrollRestoration = previousRestoration;
+            });
+            if (document.readyState === "complete") resetScroll();
+            else window.addEventListener("load", resetScroll, { once: true });
+          })();
+        `}</Script>
         <a
           href="#icerik"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-brand-green focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"

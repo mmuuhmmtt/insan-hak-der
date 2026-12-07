@@ -93,22 +93,38 @@ export function HeroSection() {
                   {isCurrent && hasImage && slide.imageUrl ? (
                     <div
                       className={`absolute inset-0 overflow-hidden ${
-                        slide.imageOnRight
-                          ? "lg:left-[36%] lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
-                          : ""
+                        slide.wideImageOnRight
+                          ? "lg:left-auto lg:w-auto lg:max-w-[75%] lg:aspect-[4/3] lg:[mask-image:linear-gradient(to_right,transparent,black_22%)]"
+                          : slide.imageOnRight
+                            ? "lg:left-[36%] lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
+                            : ""
                       }`}
                     >
+                      {slide.wideImageOnRight && (
+                        <Image
+                          src={slide.imageUrl}
+                          alt=""
+                          aria-hidden="true"
+                          fill
+                          quality={85}
+                          sizes="(min-width: 1024px) 0px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                          className="scale-110 object-cover opacity-45 blur-xl lg:hidden"
+                        />
+                      )}
                       <Image
                         src={slide.imageUrl}
                         alt={slide.imageAlt}
                         fill
-                        sizes={slide.imageOnRight
-                          ? "(min-width: 1380px) 844px, (min-width: 1024px) 64vw, calc(100vw - 32px)"
-                          : "(min-width: 1380px) 1316px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"}
+                        quality={85}
+                        sizes={slide.wideImageOnRight
+                          ? "(min-width: 1380px) 987px, (min-width: 1024px) calc(75vw - 48px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                          : slide.imageOnRight
+                            ? "(min-width: 1380px) 844px, (min-width: 1024px) calc(64vw - 41px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                            : "(min-width: 1380px) 1316px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"}
                         loading="eager"
                         fetchPriority={index === 0 ? "high" : undefined}
                         onError={() => handleImageError(slide.id)}
-                        className={`object-contain lg:object-cover ${
+                        className={`${slide.wideImageOnRight ? "object-contain" : "object-cover"} ${
                           slide.objectPositionClass ?? "object-center"
                         }`}
                       />

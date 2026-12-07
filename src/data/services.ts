@@ -34,6 +34,13 @@ export const SERVICE_GROUPS: {
   },
 ];
 
+export const HIDDEN_SERVICE_LIST_SLUGS = new Set([
+  "yurtdisi-calismalar",
+  "multeci-yardimlari",
+  "yol-ve-kopru-imari",
+  "yetimhane-imari",
+]);
+
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   // Grup 1: Acil & İnsani Yardım
   {
@@ -42,13 +49,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     groupId: "acil-insani",
     groupLabel: "Acil & İnsani Yardım",
     shortSummary:
-      "Afet, savaş ve insani kriz bölgelerine hızlı gıda, barınma ve temel ihtiyaç desteği ulaştırıyoruz.",
+      "Afet ve insani kriz bölgelerine gıda kolisi, un, temiz su, çadır, battaniye ve acil tıbbi destek ulaştırıyoruz. Öğretmenlere ve öğrencilere eğitim desteği sağlıyoruz.",
     donationCode: "ACIL YARDIM",
     statusLabel: "Acil Destek Gerekiyor",
     accentTone: "red",
     iconKey: "siren",
-    temporaryImageUrl: "/images/kartlar/acil-yardim.jpg",
-    imageAlt: "Acil yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/acil-yardim-dayanisma.png",
+    imageAlt: "Birbirine sarılan iki acil yardım görevlisi",
     isFeatured: true,
   },
   {
@@ -92,8 +99,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Dönemsel Kampanya",
     accentTone: "green",
     iconKey: "moon",
-    temporaryImageUrl: null,
-    imageAlt: "Ramazan çalışmaları iftar ve kumanya dağıtımı – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/ramazan-ikram.png",
+    imageAlt: "İnsan Hak-Der afişinin yanında su ve hurmayla hazırlanmış ikram masaları",
   },
   {
     slug: "kurban-calismalari",
@@ -123,8 +130,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "droplet",
-    temporaryImageUrl: "/images/kartlar/sukuyusu.jpg",
-    imageAlt: "Su kuyusu çalışmaları temiz su açılışı – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/su-kuyusu-orta-afrika.png",
+    imageAlt: "Orta Afrika Cumhuriyeti’nde su kuyusunun etrafında toplanan çocuklar",
     isFeatured: true,
   },
   {
@@ -198,8 +205,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "shield-heart",
-    temporaryImageUrl: "/images/kartlar/yetim-49e54f0d9c90.png",
-    imageAlt: "Yetim hamiliği çalışması – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/yetim-hamiligi-hediye.png",
+    imageAlt: "Oyuncak mutfak seti tutan bir çocuk ve yanındaki yetişkin",
     isFeatured: true,
   },
   {
@@ -213,8 +220,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "book-open",
-    temporaryImageUrl: null,
-    imageAlt: "Eğitim yardımları öğrenci desteği – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/egitim-yardimlari-sinif.png",
+    imageAlt: "Sınıfta sıralarında oturan öğrenciler",
   },
   {
     slug: "saglik-calismalari",
@@ -227,8 +234,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "stethoscope",
-    temporaryImageUrl: null,
-    imageAlt: "Sağlık çalışmaları tıbbi yardım – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/saglik-gozluk-yardimi.png",
+    imageAlt: "Gazze’de gözlük yardımı kapsamında göz muayenesi",
   },
   {
     slug: "katarakt-ameliyatlari",
@@ -255,8 +262,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "book-marked",
-    temporaryImageUrl: null,
-    imageAlt: "Kur'an-ı Kerim dağıtımı çalışması – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/kuran-i-kerim-dagitimi-orta-afrika.png",
+    imageAlt: "Orta Afrika’da Kur’an-ı Kerim dağıtımından bir kare",
   },
   {
     slug: "kulturel-faaliyetler",
@@ -269,8 +276,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "palette",
-    temporaryImageUrl: null,
-    imageAlt: "Kültürel faaliyetler ve seminerler – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/kulturel-faaliyetler-arakan.png",
+    imageAlt: "Arakan kamplarında dağıtılan dikiş makineleri",
   },
 
   // Grup 4: Diplomasi & Bölgesel
@@ -285,8 +292,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "scale",
-    temporaryImageUrl: null,
-    imageAlt: "İnsani diplomasi ve uluslararası ziyaretler – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/insani-diplomasi-basin.png",
+    imageAlt: "Basın mensuplarına mikrofon önünde açıklama yapan bir konuşmacı",
     isFeatured: true,
   },
   {
@@ -300,8 +307,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "map-pin",
-    temporaryImageUrl: null,
-    imageAlt: "Yurtiçi sosyal yardım çalışmaları – İnsan Hak-Der",
+    temporaryImageUrl: "/images/kartlar/yurtici-calismalar-kurtarma.png",
+    imageAlt: "Gece enkazda çalışan arama kurtarma ekipleri",
   },
   {
     slug: "yurtdisi-calismalar",

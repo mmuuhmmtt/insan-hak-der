@@ -92,7 +92,7 @@ export function SiteFooter() {
               ))}
               <li>
                 <Link
-                  href="/hizmetlerimiz"
+                  href="/#hizmetlerimiz"
                   className="font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
                 >
                   Tüm Hizmet Alanları →

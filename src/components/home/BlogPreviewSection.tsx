@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Calendar } from "lucide-react";
-import { BLOG_PREVIEWS } from "@/data/homepage";
+import { ArrowRight } from "lucide-react";
+import { BLOG_POSTS } from "@/data/blog";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
 export function BlogPreviewSection() {
+  const fieldNews = BLOG_POSTS.filter((post) => post.category === "Saha Haberleri").slice(0, 4);
+
   return (
     <section
       id="blog"
@@ -28,30 +30,26 @@ export function BlogPreviewSection() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {BLOG_PREVIEWS.map((post) => (
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {fieldNews.map((post) => (
             <article
               key={post.slug}
               className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <ResponsiveMedia
-                src={post.temporaryImageUrl}
-                alt={post.imageAlt}
-                aspectClass="aspect-[16/9]"
-                sizes="(max-width: 768px) 100vw, 33vw"
-                objectPositionClass="object-[center_35%]"
-                placeholderTitle={post.title}
-                placeholderTone="warm"
-                className="group-hover:[&_img]:scale-[1.03]"
-              />
+              <Link href={`/blog/${post.slug}`} aria-label={`${post.title} yazısını oku`}>
+                <ResponsiveMedia
+                  src={post.coverImageUrl}
+                  alt={post.coverImageAlt}
+                  unoptimized={Boolean(post.videoUrl)}
+                  aspectClass="aspect-[16/9]"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="group-hover:[&_img]:scale-[1.03]"
+                />
+              </Link>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
                   <span className="rounded-full bg-brand-green-soft px-2.5 py-0.5 font-semibold text-brand-green-text">
                     {post.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1 tabular-nums">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {post.publishedDate}
                   </span>
                 </div>
 

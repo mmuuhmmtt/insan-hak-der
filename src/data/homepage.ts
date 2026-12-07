@@ -1,5 +1,4 @@
 import type {
-  BlogPreviewItem,
   HeroSlideItem,
   VideoShowcaseItem,
 } from "@/types/site";
@@ -46,7 +45,7 @@ const closingHeroSlides = {
     primaryCtaHref: "/bagis-yap?tur=keci-projesi",
     secondaryCtaLabel: "Projeyi İncele",
     secondaryCtaHref: "/hizmetlerimiz/keci-projesi",
-    imageUrl: "/images/hero/hero-keci.jpeg",
+    imageUrl: "/images/hero/hero-keci-2000.jpg",
     imageAlt: "Orta Afrika Cumhuriyeti Keçi Dağıtım Projesi – İnsan Hak-Der",
     imageOnRight: true,
     objectPositionClass: "object-[42%_56%] lg:object-center",
@@ -118,10 +117,10 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     primaryCtaHref: "/bagis-yap?tur=filistin-ve-gazze-yardimlari",
     secondaryCtaLabel: "Çalışmayı İncele",
     secondaryCtaHref: "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
-    imageUrl: "/images/hero/hero-gazze.png",
-    imageAlt:
-      "Filistin ve Gazze acil insani yardım çalışmaları kapsamında saha dağıtımı – İnsan Hak-Der",
-    objectPositionClass: "object-[center_30%]",
+    imageUrl: `/images/saha/filistin-ve-gazze-yardimlari/${encodeURIComponent("WhatsApp Image 2026-03-24 at 20.37.52 (4).jpeg")}`,
+    imageAlt: "Filistin ve Gazze yardım dağıtımında yardım poşeti alan bir çocuk",
+    wideImageOnRight: true,
+    objectPositionClass: "object-center lg:object-right",
   },
   closingHeroSlides.keci,
   closingHeroSlides.kurban,
@@ -169,36 +168,3 @@ export const FEATURED_VIDEO: VideoShowcaseItem = {
   channelUrl: "https://www.youtube.com/@insanhakder",
   thumbnailUrl: "/images/kurumsal-video-kapak.jpg",
 };
-
-export const BLOG_PREVIEWS: BlogPreviewItem[] = [
-  {
-    slug: "gazze-icin-el-ele",
-    title: "Gazze İçin El Ele: Acil Yardım Seferberliğimiz Sürüyor",
-    category: "Saha Haberleri",
-    publishedDate: "26 Mayıs 2025",
-    excerpt:
-      "Kuşatma ve insani kriz altındaki Gazze halkına gıda, temiz su ve acil ihtiyaç desteği ulaştırmaya devam ediyoruz.",
-    temporaryImageUrl: null,
-    imageAlt: "Gazze İçin El Ele haber kapak görseli – İnsan Hak-Der",
-  },
-  {
-    slug: "endonezya-buyukelcisinden-ziyaret",
-    title: "Endonezya Büyükelçisinden Derneğimize İnsani Diplomasi Ziyareti",
-    category: "İnsani Diplomasi",
-    publishedDate: "26 Mayıs 2025",
-    excerpt:
-      "Uluslararası iş birliği, bölgesel yardım koordinasyonu ve mazlum coğrafyalara yönelik ortak projeler ele alındı.",
-    temporaryImageUrl: null,
-    imageAlt: "Endonezya Büyükelçisi ziyareti – İnsan Hak-Der",
-  },
-  {
-    slug: "stklardan-katliami-durdurun-cagrisi",
-    title: "STK'lardan Ortak İnsani Çağrı ve Medya Buluşmaları",
-    category: "Basında Biz",
-    publishedDate: "26 Mayıs 2025",
-    excerpt:
-      "Sivil toplum kuruluşlarıyla birlikte sivillerin korunması ve kesintisiz insani yardım koridorları için ortak basın açıklaması yapıldı.",
-    temporaryImageUrl: null,
-    imageAlt: "STK ortak basın açıklaması – İnsan Hak-Der",
-  },
-];

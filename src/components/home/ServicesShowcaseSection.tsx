@@ -1,43 +1,38 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { HIDDEN_SERVICE_LIST_SLUGS, SERVICE_CATEGORIES } from "@/data/services";
 import { ServicePortraitCard } from "@/components/services/ServicePortraitCard";
 
-const PROJECT_SHOWCASE_SLUGS: readonly (readonly string[])[] = [
-  [
-    "filistin-ve-gazze-yardimlari",
-    "yetim-hamiligi",
-    "kurban-calismalari",
-    "su-kuyusu-calismalari",
-  ],
-  [
-    "acil-yardim-calismalari",
-    "katarakt-ameliyatlari",
-    "keci-projesi",
-    "okul-ve-medrese-imari",
-  ],
+const FEATURED_SERVICE_SLUGS = [
+  "filistin-ve-gazze-yardimlari",
+  "yetim-hamiligi",
+  "kurban-calismalari",
+  "su-kuyusu-calismalari",
+  "acil-yardim-calismalari",
+  "katarakt-ameliyatlari",
+  "keci-projesi",
+  "okul-ve-medrese-imari",
 ];
 
-const CARD_STAGGER_CLASSES = [
-  "delay-0",
-  "delay-75",
-  "delay-150",
-  "delay-200",
-] as const;
+const visibleServices = SERVICE_CATEGORIES.filter(({ slug }) => !HIDDEN_SERVICE_LIST_SLUGS.has(slug));
+const featuredServices = FEATURED_SERVICE_SLUGS.flatMap((slug) =>
+  visibleServices.filter((service) => service.slug === slug),
+);
+const orderedServices = [
+  ...featuredServices,
+  ...visibleServices.filter(({ slug }) => !FEATURED_SERVICE_SLUGS.includes(slug)),
+];
+const cardsPerPage = 4;
+const pages = Array.from({ length: Math.ceil(orderedServices.length / cardsPerPage) }, (_, index) =>
+  orderedServices.slice(index * cardsPerPage, (index + 1) * cardsPerPage),
+);
 
 export function ServicesShowcaseSection() {
   const [activePage, setActivePage] = useState(0);
-  const touchStartX = useRef<number | null>(null);
-  const totalPages = PROJECT_SHOWCASE_SLUGS.length;
-
-  const pages = PROJECT_SHOWCASE_SLUGS.map((slugs) =>
-    slugs
-      .map((slug) => SERVICE_CATEGORIES.find((item) => item.slug === slug))
-      .filter((item): item is NonNullable<typeof item> => Boolean(item))
-  );
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const totalPages = pages.length;
 
   const goToPage = (pageIndex: number) => {
     const normalized = ((pageIndex % totalPages) + totalPages) % totalPages;
@@ -45,15 +40,17 @@ export function ServicesShowcaseSection() {
   };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
+    const point = event.touches[0];
+    touchStart.current = point ? { x: point.clientX, y: point.clientY } : null;
   };
 
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return;
-    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
-    const deltaX = touchStartX.current - endX;
-    touchStartX.current = null;
-    if (Math.abs(deltaX) < 40) return;
+    const start = touchStart.current;
+    const end = event.changedTouches[0];
+    touchStart.current = null;
+    if (!start || !end) return;
+    const deltaX = start.x - end.clientX;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(start.y - end.clientY)) return;
     goToPage(deltaX > 0 ? activePage + 1 : activePage - 1);
   };
 
@@ -81,12 +78,13 @@ export function ServicesShowcaseSection() {
         {/* Smooth Sliding 4-Column Portrait Showcase */}
         <div className="relative mt-9">
           <div
-            className="-mx-2 overflow-hidden px-2 py-4 -my-4"
+            className="-mx-2 -my-4 touch-pan-y overflow-hidden px-2 py-4"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => { touchStart.current = null; }}
           >
             <div
-              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               style={{
                 transform: `translate3d(-${activePage * 100}%, 0, 0)`,
               }}
@@ -98,26 +96,15 @@ export function ServicesShowcaseSection() {
                     key={pageIdx}
                     aria-hidden={!isCurrent}
                     inert={!isCurrent}
-                    className={`w-full shrink-0 px-1 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`w-full shrink-0 px-1 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
                       isCurrent
-                        ? "opacity-100 scale-100"
-                        : "pointer-events-none opacity-25 scale-[0.97]"
+                        ? "opacity-100"
+                        : "pointer-events-none opacity-50"
                     }`}
                   >
                     <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-6 lg:grid-cols-4">
-                      {pageItems.map((service, cardIdx) => (
-                        <div
-                          key={service.slug}
-                          className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            CARD_STAGGER_CLASSES[cardIdx] ?? "delay-0"
-                          } ${
-                            isCurrent
-                              ? "translate-y-0 opacity-100"
-                              : "translate-y-2 opacity-0"
-                          }`}
-                        >
-                          <ServicePortraitCard service={service} />
-                        </div>
+                      {pageItems.map((service) => (
+                        <ServicePortraitCard key={service.slug} service={service} />
                       ))}
                     </div>
                   </div>
@@ -139,26 +126,23 @@ export function ServicesShowcaseSection() {
           </button>
 
           <div
-            role="tablist"
+            role="group"
             aria-label="Tüm hizmetlerimiz sayfa seçimi"
             className="flex items-center gap-2 rounded-full border border-border-warm/80 bg-white px-3 py-2 shadow-xs"
           >
-            {PROJECT_SHOWCASE_SLUGS.map((_, idx) => {
+            {pages.map((_, idx) => {
               const isCurrent = idx === activePage;
               return (
                 <button
                   key={idx}
                   type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
+                  aria-current={isCurrent ? "true" : undefined}
                   aria-label={`${idx + 1}. sayfa projeleri`}
                   onClick={() => goToPage(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
-                    isCurrent
-                      ? "w-8 bg-brand-green"
-                      : "w-2.5 bg-brand-green/25 hover:bg-brand-green/55"
-                  }`}
-                />
+                  className="group grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-brand-green"
+                >
+                  <span aria-hidden="true" className={`h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none ${isCurrent ? "w-6 bg-brand-green" : "w-2.5 bg-brand-green/25 group-hover:bg-brand-green/55"}`} />
+                </button>
               );
             })}
           </div>
@@ -173,16 +157,6 @@ export function ServicesShowcaseSection() {
           </button>
         </div>
 
-        {/* Link to Full Services Directory */}
-        <div className="mt-7 flex justify-center">
-          <Link
-            href="/hizmetlerimiz"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border-[1.5px] border-brand-green-accent bg-white px-5 text-sm font-semibold text-brand-green-text transition-colors hover:bg-brand-green-soft"
-          >
-            <span>Tüm Faaliyet ve Hizmetlerimizi İncele</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

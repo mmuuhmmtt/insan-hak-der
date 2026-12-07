@@ -43,7 +43,7 @@ export function ServiceDetailTemplate({
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
-              { label: "Hizmetlerimiz", href: "/hizmetlerimiz" },
+              { label: "Hizmetlerimiz", href: "/#hizmetlerimiz" },
               { label: service.title },
             ]}
           />
@@ -199,7 +199,7 @@ export function ServiceDetailTemplate({
                 İlgili Diğer Hizmetlerimiz
               </h2>
               <Link
-                href="/hizmetlerimiz"
+                href="/#hizmetlerimiz"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-brand-green-text hover:underline underline-offset-4"
               >
                 <span>Tüm Hizmetler</span>

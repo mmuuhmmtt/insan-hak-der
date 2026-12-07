@@ -142,7 +142,7 @@ export default function YonetimKuruluPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/hizmetlerimiz"
+                href="/#hizmetlerimiz"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand-green px-5 text-sm font-semibold text-white hover:bg-brand-green-hover"
               >
                 <span>Tüm Hizmet Alanlarımız</span>

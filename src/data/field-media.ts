@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import type { ServiceCategory } from "@/types/site";
@@ -13,6 +13,28 @@ const videoPosterSuffix = ".poster.webp";
 const fileOrder = new Intl.Collator("tr", { numeric: true });
 const orderPrefix = /^\d+[._ -]+/;
 const cataractVideoName = path.posix.basename(CATARACT_FIELD_VIDEO.src);
+
+function compareFieldFiles(left: string, right: string) {
+  return Number(orderPrefix.test(right)) - Number(orderPrefix.test(left)) ||
+    fileOrder.compare(left, right);
+}
+
+function readPhotoOrder(directory: string) {
+  const ranks = new Map<string, number>();
+  try {
+    const names: unknown = JSON.parse(readFileSync(path.join(directory, "siralama.json"), "utf8").trim());
+    if (Array.isArray(names)) {
+      for (const name of names) {
+        if (typeof name === "string" && !ranks.has(name)) ranks.set(name, ranks.size);
+      }
+    }
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && (error as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw error;
+    }
+  }
+  return ranks;
+}
 
 export interface FieldVideo {
   src: string;
@@ -35,9 +57,10 @@ export async function getServiceFieldCover(
   const preferredPhoto = preferredFile
     ? photos.find(({ url }) => path.posix.basename(url) === encodeURIComponent(preferredFile))
     : undefined;
-  const candidates = preferredPhoto
-    ? [preferredPhoto, ...photos.filter((photo) => photo !== preferredPhoto)]
-    : photos;
+  const candidates = photos.filter((photo) => photo !== preferredPhoto).sort((left, right) =>
+    compareFieldFiles(decodeURIComponent(path.posix.basename(left.url)), decodeURIComponent(path.posix.basename(right.url)))
+  );
+  if (preferredPhoto) candidates.unshift(preferredPhoto);
 
   for (const { url, alt } of candidates) {
     const file = path.join(process.cwd(), "public", decodeURIComponent(url));
@@ -63,13 +86,10 @@ export function getServiceFieldMedia(service: ServiceCategory) {
     files = readdirSync(directory, { withFileTypes: true })
       .filter((entry) => entry.isFile())
       .map((entry) => entry.name)
-      .sort((left, right) =>
-        Number(orderPrefix.test(right)) - Number(orderPrefix.test(left)) ||
-        fileOrder.compare(left, right),
-      );
+      .sort(compareFieldFiles);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    return { photos: [], videos: [] };
+    return { photos: [], videos: [], firstListedPhotoFile: undefined };
   }
 
   const isCataract = service.slug === "katarakt-ameliyatlari";
@@ -88,7 +108,11 @@ export function getServiceFieldMedia(service: ServiceCategory) {
       const original = isCataract
         ? CATARACT_FIELD_PHOTOS.find((photo) => photo.imageUrl === urlRoot + encodeURIComponent(baseName))
         : undefined;
-      const caption = original?.title ?? `${service.title} – Saha fotoğrafı ${photos.length + 1}`;
+      const isHaniyeMeeting = service.slug === "insani-diplomasi" &&
+        baseName === "WhatsApp Image 2026-12-05 at 16.58.18.jpeg";
+      const caption = isHaniyeMeeting
+        ? "İsmail Haniye ile Filistin ve Gazze’nin durumu görüşüldü"
+        : original?.title ?? `${service.title} – Saha fotoğrafı ${photos.length + 1}`;
       photos.push({ url, caption, alt: original?.alt ?? caption });
     } else if (videoExtensions.has(extension)) {
       if (hasOptimizedCataractVideo && baseName === "video insani (1).mp4") continue;
@@ -104,7 +128,17 @@ export function getServiceFieldMedia(service: ServiceCategory) {
     }
   }
 
-  return { photos, videos };
+  const ranks = readPhotoOrder(directory);
+  const photoFile = (url: string) => decodeURIComponent(path.posix.basename(url));
+  const rankOf = (url: string) => ranks.get(photoFile(url)) ?? Infinity;
+  photos.sort((left, right) => rankOf(left.url) - rankOf(right.url));
+
+  const firstPhoto = photos[0];
+  const firstListedPhotoFile = firstPhoto && ranks.has(photoFile(firstPhoto.url))
+    ? photoFile(firstPhoto.url)
+    : undefined;
+
+  return { photos, videos, firstListedPhotoFile };
 }
 
 export function getGalleryFieldMedia() {

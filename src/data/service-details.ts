@@ -39,15 +39,15 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
   "acil-yardim-calismalari": {
     slug: "acil-yardim-calismalari",
     heroSubtitle:
-      "Deprem, sel, yangın ve çatışma gibi ani krizlerde bölgeye ilk saatlerden itibaren gıda, barınma ve hijyen desteği ulaştırıyoruz.",
+      "Deprem, sel, yangın ve çatışma gibi krizlerde gıda, temiz su, barınma, hijyen ve acil tıbbi destek ulaştırıyoruz. Öğretmenlere ve öğrencilere eğitim desteği sağlıyoruz.",
     overviewParagraphs: [
       "Doğal afetler ve ani insani krizler, milyonlarca sivilin dakikalar içinde temel yaşam imkânlarından mahrum kalmasına yol açmaktadır. İnsan Hak-Der acil müdahale ekipleri, saha partnerleriyle birlikte bölgedeki en acil ihtiyaçları tespit ederek hızlı tedarik başlatır.",
-      "Gıda kolisi, sıcak yemek, battaniye, çadır, temiz içme suyu ve hijyen paketleri öncelik sırasına göre afetzede ailelere doğrudan teslim edilir.",
+      "Sahada belirlenen ihtiyaçlara göre ailelere gıda kolisi, un, sıcak yemek, temiz içme suyu, çadır, battaniye ve hijyen paketleri ulaştırıyoruz. Acil tıbbi destek sağlıyor, eğitimin devam edebilmesi için öğretmenlere ve öğrencilere destek oluyoruz.",
     ],
     scopes: [
       {
         title: "Acil Gıda & Sıcak Yemek",
-        description: "İlk müdahale aşamasında hazır kumanya ve sıcak yemek dağıtımları.",
+        description: "İhtiyaca göre gıda kolisi, un, hazır kumanya ve sıcak yemek dağıtımı.",
         iconKey: "siren",
       },
       {
@@ -59,6 +59,16 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
         title: "Temiz Su & Hijyen",
         description: "Salgın riskine karşı içme suyu ve temel hijyen kitleri.",
         iconKey: "droplet",
+      },
+      {
+        title: "Acil Tıbbi Destek",
+        description: "Krizden etkilenen kişilere acil tıbbi destek ulaştırıyoruz.",
+        iconKey: "shield-heart",
+      },
+      {
+        title: "Öğretmen ve Öğrenci Desteği",
+        description: "Eğitimin sürdürülebilmesi için öğretmenlere ve öğrencilere destek sağlıyoruz.",
+        iconKey: "book-open",
       },
       {
         title: "Yerinde Hasar & İhtiyaç Tespiti",
@@ -385,9 +395,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     relatedSlugs: [
-      "yetimhane-imari",
       "okul-ve-medrese-imari",
-      "yol-ve-kopru-imari",
     ],
   },
 
@@ -480,7 +488,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     relatedSlugs: [
-      "yetimhane-imari",
       "egitim-yardimlari",
       "okul-ve-medrese-imari",
     ],
@@ -1145,7 +1152,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       },
     ],
     relatedSlugs: [
-      "yetimhane-imari",
       "kuran-i-kerim-dagitimi",
       "egitim-yardimlari",
     ],
@@ -1344,7 +1350,6 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     relatedSlugs: [
       "su-kuyusu-calismalari",
       "okul-ve-medrese-imari",
-      "yetimhane-imari",
     ],
   },
 };

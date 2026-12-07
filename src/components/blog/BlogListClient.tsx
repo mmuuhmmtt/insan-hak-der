@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import {
   BLOG_CATEGORIES,
   BLOG_POSTS,
@@ -89,28 +89,25 @@ export function BlogListClient() {
       {/* Featured Horizontal Card */}
       {featuredPost ? (
         <article className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-border-warm bg-white shadow-xs transition-shadow hover:shadow-md lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <Link
+            href={`/blog/${featuredPost.slug}`}
+            aria-label={`${featuredPost.title} yazısını oku`}
+            className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-green lg:col-span-6"
+          >
             <ResponsiveMedia
               src={featuredPost.coverImageUrl}
               alt={featuredPost.coverImageAlt}
               aspectClass="aspect-[16/9] lg:h-full"
               sizes="(max-width: 1024px) 100vw, 50vw"
               eager
+              unoptimized={Boolean(featuredPost.videoUrl)}
               className="group-hover:[&_img]:scale-[1.03]"
             />
-          </div>
+          </Link>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted">
               <span className="rounded-full bg-brand-green-soft px-3 py-1 font-semibold text-brand-green-text">
                 {featuredPost.category}
-              </span>
-              <span className="inline-flex items-center gap-1 tabular-nums">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                {featuredPost.publishedDate}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {featuredPost.readingTime}
               </span>
             </div>
 
@@ -162,21 +159,24 @@ export function BlogListClient() {
               key={post.slug}
               className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <ResponsiveMedia
-                src={post.coverImageUrl}
-                alt={post.coverImageAlt}
-                aspectClass="aspect-[16/9]"
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="group-hover:[&_img]:scale-[1.03]"
-              />
+              <Link
+                href={`/blog/${post.slug}`}
+                aria-label={`${post.title} yazısını oku`}
+                className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-green"
+              >
+                <ResponsiveMedia
+                  src={post.coverImageUrl}
+                  unoptimized={Boolean(post.videoUrl)}
+                  alt={post.coverImageAlt}
+                  aspectClass="aspect-[16/9]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="group-hover:[&_img]:scale-[1.03]"
+                />
+              </Link>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
                   <span className="rounded-full bg-brand-green-soft px-2.5 py-0.5 font-semibold text-brand-green-text">
                     {post.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1 tabular-nums">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {post.publishedDate}
                   </span>
                 </div>
 

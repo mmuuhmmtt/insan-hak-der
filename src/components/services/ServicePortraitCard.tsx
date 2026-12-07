@@ -145,7 +145,7 @@ export function ServicePortraitCard({
       className="group flex min-w-0 flex-col items-center rounded-2xl sm:px-1 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-green-accent/40"
     >
       <div
-        className={`relative w-full overflow-hidden border border-border-warm/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg ${
+        className={`relative w-full overflow-hidden border border-border-warm/80 transition-[translate,scale,box-shadow] duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-active:scale-[0.98] motion-reduce:transition-none group-hover:shadow-lg ${
           isSlanted
             ? "aspect-[16/10] sm:-skew-x-[4deg] rounded-xl shadow-sm group-hover:ring-2 group-hover:ring-brand-green-accent"
             : isLandscape
@@ -172,7 +172,7 @@ export function ServicePortraitCard({
               onError={() => setImageFailed(true)}
               className={`object-cover ${
                 isLandscape ? "object-[center_24%]" : "object-center"
-              } transition-transform duration-500 group-hover:scale-[1.04]`}
+              } transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-reduce:transition-none`}
             />
           </div>
         ) : (

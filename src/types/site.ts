@@ -55,16 +55,6 @@ export interface BankAccount {
   accounts: Partial<Record<CurrencyCode, string>>;
 }
 
-export interface BlogPreviewItem {
-  slug: string;
-  title: string;
-  category: string;
-  publishedDate: string;
-  excerpt: string;
-  temporaryImageUrl: string | null;
-  imageAlt: string;
-}
-
 export interface GalleryPhotoItem {
   id: string;
   title: string;
@@ -108,4 +98,5 @@ export interface HeroSlideItem {
   imageAlt: string;
   objectPositionClass?: string;
   imageOnRight?: boolean;
+  wideImageOnRight?: boolean;
 }
