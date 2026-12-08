@@ -50,3 +50,7 @@ __pycache__/
 
 # Original footage. The site uses the compressed katarakt-saha.mp4 copy.
 /public/images/saha/katarakt-ameliyatlari/video insani (1).mp4
+
+# Large local-only videos excluded from remote deploy for now
+/public/images/saha/filistin-ve-gazze-yardimlari/IMG_9432.MOV
+/public/images/saha/yetim-hamiligi/YETIM-VIDEO.mp4

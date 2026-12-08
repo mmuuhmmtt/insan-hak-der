@@ -1,0 +1,7 @@
+# Django CMS is hosted separately (not deployed to Vercel)
+cms/
+
+# Large local-only videos excluded from Vercel deployment
+public/images/saha/katarakt-ameliyatlari/video insani (1).mp4
+public/images/saha/filistin-ve-gazze-yardimlari/IMG_9432.MOV
+public/images/saha/yetim-hamiligi/YETIM-VIDEO.mp4
