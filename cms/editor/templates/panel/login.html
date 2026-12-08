@@ -1,0 +1,11 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<section class="box narrow">
+  <h1>Panele giriş</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Giriş yap</button>
+  </form>
+</section>
+{% endblock %}

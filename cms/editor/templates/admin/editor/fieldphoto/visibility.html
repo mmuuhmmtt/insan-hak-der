@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+  <p><strong>{{ photo }}</strong></p>
+  <p>{{ description }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="submit-row">
+      <input type="submit" value="{{ label }}" class="default">
+      <a href="{{ list_url }}" class="closelink">Vazgeç</a>
+    </div>
+  </form>
+{% endblock %}

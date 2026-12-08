@@ -1,0 +1,21 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="{{ back }}">← Geri</a>
+<h1>{{ title }}</h1>
+{% if blog and post.pk %}<p><a href="{% url 'panel-blog-preview' post.pk %}">Kaydedilmiş yazıyı önizle</a></p>{% endif %}
+<div class="box form-box">
+  {% if image %}<img class="preview" src="{{ image }}" alt="Mevcut kapak görseli">{% endif %}
+  {% if video %}<video class="preview" src="{{ video }}" controls preload="metadata"></video>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}{{ form.as_p }}
+    <div class="actions">
+      {% if blog %}
+        <button name="status" value="publish">Yayınla</button>
+        <button class="secondary" name="status" value="draft">Taslak olarak kaydet</button>
+      {% else %}
+        <button>Değişiklikleri kaydet</button>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

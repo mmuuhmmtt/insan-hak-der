@@ -54,14 +54,4 @@ export const GALLERY_VIDEO_ITEMS: GalleryVideoEntry[] = [
     channelUrl: "https://www.youtube.com/@insanhakder",
     thumbnailUrl: "/images/kurumsal-video-kapak.jpg",
   },
-  {
-    id: "vid-2",
-    title: "Filistin ve Gazze İnsani Yardım Çağrıları",
-    category: "Acil Yardım & Savunuculuk",
-    description:
-      "Gazze halkı için yürütülen ortak STK çağrıları ve insani yardım bilgilendirme videoları.",
-    youtubeId: "",
-    channelUrl: "https://www.youtube.com/@insanhakder",
-    thumbnailUrl: null,
-  },
 ];

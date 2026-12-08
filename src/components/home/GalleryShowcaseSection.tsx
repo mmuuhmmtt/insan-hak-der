@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Play } from "lucide-react";
 import { FEATURED_VIDEO } from "@/data/homepage";
-import type { GalleryMediaItem } from "@/data/gallery";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
-export function GalleryShowcaseSection({ photos }: { photos: GalleryMediaItem[] }) {
+export function GalleryShowcaseSection({ photoGrid }: { photoGrid: ReactNode }) {
   const [videoActivated, setVideoActivated] = useState(false);
 
   return (
@@ -108,32 +107,7 @@ export function GalleryShowcaseSection({ photos }: { photos: GalleryMediaItem[] 
             </div>
           </div>
 
-          {/* 2x2 Photo Grid */}
-          <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-            {photos.map((photo) => (
-              <Link
-                key={photo.id}
-                href="/galeri"
-                className="group relative overflow-hidden rounded-xl border border-border-subtle bg-white shadow-xs"
-              >
-                <ResponsiveMedia
-                  src={photo.imageUrl}
-                  alt={photo.alt}
-                  aspectClass="aspect-[4/3]"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="group-hover:[&_img]:scale-[1.04]"
-                />
-                <div className="bg-white p-3">
-                  <span className="block text-[11px] font-semibold text-brand-green-text">
-                    {photo.category}
-                  </span>
-                  <span className="mt-0.5 block truncate text-xs font-semibold text-text-primary sm:text-sm">
-                    {photo.title}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {photoGrid}
         </div>
       </div>
     </section>

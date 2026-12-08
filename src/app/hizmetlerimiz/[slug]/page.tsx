@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { SERVICE_DETAILS_BY_SLUG } from "@/data/service-details";
 import { getServiceFieldCover, getServiceFieldMedia } from "@/data/field-media";
+import { getManagedCover, getManagedContent } from "@/data/cms-field-photos";
 import { ServiceDetailTemplate } from "@/components/services/ServiceDetailTemplate";
 
 export function generateStaticParams() {
@@ -68,13 +69,16 @@ async function HizmetDetayContent({
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const fieldMedia = getServiceFieldMedia(service);
   const preferredCoverFile = fieldMedia.firstListedPhotoFile ?? service.preferredFieldCoverFile;
-  const fieldCover = await getServiceFieldCover(fieldMedia.photos, preferredCoverFile);
+  const managedPhotos = (await getManagedContent())?.photos[slug];
+  const fieldCover = managedPhotos
+    ? getManagedCover(managedPhotos)
+    : await getServiceFieldCover(fieldMedia.photos, preferredCoverFile);
 
   return (
     <ServiceDetailTemplate
       service={service}
       detail={detail}
-      fieldMedia={fieldMedia}
+      fieldMedia={managedPhotos ? { ...fieldMedia, photos: managedPhotos } : fieldMedia}
       fieldCover={fieldCover}
       relatedServices={relatedServices}
     />

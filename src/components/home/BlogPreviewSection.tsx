@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_POSTS, type BlogPost } from "@/data/blog";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
-export function BlogPreviewSection() {
-  const fieldNews = BLOG_POSTS.filter((post) => post.category === "Saha Haberleri").slice(0, 4);
+export function BlogPreviewSection({ posts = BLOG_POSTS }: { posts?: BlogPost[] }) {
+  const fieldNews = posts.filter((post) => post.category === "Saha Haberleri").slice(0, 4);
 
   return (
     <section

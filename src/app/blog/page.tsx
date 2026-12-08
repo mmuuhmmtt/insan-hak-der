@@ -1,6 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { BlogListClient } from "@/components/blog/BlogListClient";
+import { getManagedContent } from "@/data/cms-field-photos";
+
+async function ManagedBlogList() {
+  return <BlogListClient posts={(await getManagedContent())?.blog} />;
+}
 
 export const metadata: Metadata = {
   title: "Blog ve Haberler",
@@ -26,7 +32,7 @@ export default function BlogPage() {
 
       <section className="py-10 lg:py-14">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <BlogListClient />
+          <Suspense fallback={<p role="status">Yazılar yükleniyor…</p>}><ManagedBlogList /></Suspense>
         </div>
       </section>
     </div>

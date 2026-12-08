@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -15,6 +16,7 @@ import { SITE_CONFIG } from "@/data/site-config";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
 import { AudioNarrativeCard } from "@/components/shared/AudioNarrativeCard";
+import { getManagedContent } from "@/data/cms-field-photos";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -23,6 +25,13 @@ export const metadata: Metadata = {
 };
 
 export default function HakkimizdaPage() {
+  return <Suspense fallback={<p role="status">Sayfa yükleniyor…</p>}><AboutContent /></Suspense>;
+}
+
+async function AboutContent() {
+  const about = (await getManagedContent())?.about;
+  const video = about?.video ?? CORPORATE_SUMMARY.videoUrl;
+  const story = about ? about.story.split(/\n\s*\n/).filter(Boolean) : CORPORATE_ABOUT.storyParagraphs;
   const president = BOARD_MEMBERS.find((member) => member.isPresident);
 
   return (
@@ -34,10 +43,10 @@ export default function HakkimizdaPage() {
             items={[{ label: "Kurumsal" }, { label: "Hakkımızda" }]}
           />
           <h1 className="font-display mt-5 max-w-3xl text-[30px] leading-tight font-bold text-text-primary sm:text-[38px] lg:text-[44px]">
-            {CORPORATE_ABOUT.title}
+            {about?.title ?? CORPORATE_ABOUT.title}
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-lg">
-            {CORPORATE_ABOUT.lead}
+            {about?.lead ?? CORPORATE_ABOUT.lead}
           </p>
         </div>
       </section>
@@ -47,10 +56,10 @@ export default function HakkimizdaPage() {
         <div className="mx-auto max-w-4xl space-y-6 px-4 sm:px-6 lg:space-y-8 lg:px-8">
           {/* 1. Video */}
           <CorporateVideoCard
-            src={CORPORATE_SUMMARY.videoUrl}
+            src={video}
             poster={CORPORATE_SUMMARY.videoPosterUrl}
             title={CORPORATE_SUMMARY.videoTitle}
-            durationLabel={CORPORATE_SUMMARY.videoDuration}
+            durationLabel={video === CORPORATE_SUMMARY.videoUrl ? CORPORATE_SUMMARY.videoDuration : ""}
           />
 
           {/* 2. Audio Narrative */}
@@ -88,7 +97,7 @@ export default function HakkimizdaPage() {
             </div>
 
             <div className="mt-6 space-y-4 border-l-2 border-brand-green-accent/35 pl-4 sm:pl-6">
-              {CORPORATE_ABOUT.storyParagraphs.map((paragraph) => (
+              {story.map((paragraph) => (
                 <p
                   key={paragraph}
                   className="text-base leading-[1.8] text-text-secondary"

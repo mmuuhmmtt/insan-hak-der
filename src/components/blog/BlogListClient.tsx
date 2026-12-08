@@ -6,18 +6,19 @@ import { ArrowRight, Search } from "lucide-react";
 import {
   BLOG_CATEGORIES,
   BLOG_POSTS,
+  type BlogPost,
   type BlogCategoryLabel,
 } from "@/data/blog";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
 type CategoryTab = "Tümü" | BlogCategoryLabel;
 
-export function BlogListClient() {
+export function BlogListClient({ posts = BLOG_POSTS }: { posts?: BlogPost[] }) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>("Tümü");
   const [query, setQuery] = useState("");
 
   const normalizedQuery = query.trim().toLocaleLowerCase("tr-TR");
-  const filteredPosts = BLOG_POSTS.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     const matchesCat =
       selectedCategory === "Tümü" || post.category === selectedCategory;
     const matchesSearch =
@@ -50,7 +51,7 @@ export function BlogListClient() {
                 : "border border-border-subtle bg-surface-neutral text-text-secondary hover:text-text-primary"
             }`}
           >
-            Tümü ({BLOG_POSTS.length})
+            Tümü ({posts.length})
           </button>
           {BLOG_CATEGORIES.map((cat) => (
             <button

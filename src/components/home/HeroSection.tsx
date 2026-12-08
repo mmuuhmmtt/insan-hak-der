@@ -11,17 +11,22 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { HERO_SLIDES } from "@/data/homepage";
+import type { HeroSlideItem } from "@/types/site";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 
 const AUTO_ADVANCE_MS = 7000;
 
-export function HeroSection() {
+export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  const totalSlides = HERO_SLIDES.length;
+  const totalSlides = slides.length;
+  const activeSlide = slides[activeIndex];
+  const mobilePhotoAspect = activeSlide?.wideImageOnRight
+    ? "aspect-[4/3]"
+    : "aspect-video";
 
   useEffect(() => {
     if (isHovered || hasFocus || totalSlides <= 1) return;
@@ -58,7 +63,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Framed Rounded Showcase Slider */}
         <div
-          className="hero-showcase-frame relative min-h-[350px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
+          className="hero-showcase-frame relative min-h-[350px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg max-lg:[container-type:inline-size] sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setHasFocus(true)}
@@ -67,8 +72,8 @@ export function HeroSection() {
           }}
         >
           {/* On narrow screens the photo sits above the campaign text. */}
-          <div className={`relative bg-[#091c0d] lg:absolute lg:inset-0 lg:aspect-auto ${HERO_SLIDES[activeIndex]?.wideImageOnRight ? "aspect-[4/3]" : "aspect-video"}`}>
-            {HERO_SLIDES.map((slide, index) => {
+          <div className={`absolute inset-x-0 top-0 bg-[#091c0d] lg:inset-0 lg:aspect-auto ${mobilePhotoAspect}`}>
+            {slides.map((slide, index) => {
               const isCurrent = index === activeIndex;
               const hasImage =
                 Boolean(slide.imageUrl) && !failedImages[slide.id];
@@ -146,9 +151,9 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Inactive slides reserve space for the tallest campaign at each width. */}
-          <div className="relative z-10 grid items-start px-4 pt-5 pb-14 sm:px-14 sm:pt-7 lg:min-h-[inherit] lg:items-center lg:px-20">
-            {HERO_SLIDES.map((slide, index) => {
+          {/* Each mobile slide reserves its own photo height before sharing one grid row. */}
+          <div className="relative z-10 grid px-4 pb-12 sm:px-14 lg:min-h-[inherit] lg:items-center lg:px-20 lg:pt-7 lg:pb-14">
+            {slides.map((slide, index) => {
               const isCurrent = index === activeIndex;
               const Heading = isCurrent ? "h1" : "p";
               const formattedIndex = String(index + 1).padStart(2, "0");
@@ -157,7 +162,9 @@ export function HeroSection() {
                 <div
                   key={slide.id}
                   inert={!isCurrent}
-                  className={`col-start-1 row-start-1 w-full max-w-xl ${isCurrent ? "hero-text-enter" : "invisible"}`}
+                  className={`col-start-1 row-start-1 w-full max-w-xl max-lg:flex max-lg:flex-col max-lg:items-start ${
+                    slide.wideImageOnRight ? "max-lg:pt-[calc(75cqw+1.25rem)]" : "max-lg:pt-[calc(56.25cqw+1.25rem)]"
+                  } ${isCurrent ? "hero-text-enter" : "invisible"}`}
                 >
                     {/* Glass Category Pill */}
                     <span
@@ -224,7 +231,7 @@ export function HeroSection() {
                     ) : null}
 
                     {/* Action Buttons */}
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                    <div className="flex flex-wrap items-center justify-center gap-3 max-lg:mt-auto max-lg:w-full max-lg:pt-4 lg:mt-4 lg:justify-start">
                       <Link
                         href={slide.primaryCtaHref}
                         prefetch={isCurrent ? null : false}
@@ -256,7 +263,7 @@ export function HeroSection() {
               aria-label="Slayt seçimi"
               className="absolute right-0 bottom-0 left-0 z-20 flex items-center justify-center"
             >
-              {HERO_SLIDES.map((slide, index) => {
+              {slides.map((slide, index) => {
                 const isCurrent = index === activeIndex;
                 return (
                   <button

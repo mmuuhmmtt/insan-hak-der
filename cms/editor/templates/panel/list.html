@@ -1,0 +1,8 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="{% url 'panel-home' %}">← Panel</a>
+<h1>{{ title }}</h1>
+<nav class="tiles" aria-label="{{ title }}">
+  {% for label, url in links %}<a class="box" href="{{ url }}"><strong>{{ label }}</strong></a>{% endfor %}
+</nav>
+{% endblock %}

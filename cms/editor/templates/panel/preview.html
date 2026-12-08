@@ -1,0 +1,12 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="{% url 'panel-blog-edit' post.pk %}">← Yazıyı düzenle</a>
+<article class="box form-box">
+  <p>Önizleme · {{ post.category }}</p>
+  <h1>{{ post.title }}</h1>
+  <p>{{ post.excerpt }}</p>
+  {% if image %}<img class="preview" src="{{ image }}" alt="{{ post.cover_alt }}">{% endif %}
+  {{ post.body|linebreaks }}
+  {% if post.video_url %}<a href="{{ post.video_url }}" target="_blank" rel="noopener noreferrer">YouTube’da izle</a>{% endif %}
+</article>
+{% endblock %}

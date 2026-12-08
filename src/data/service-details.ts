@@ -333,7 +333,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     heroSubtitle:
       "Kurak bölgelerde yaşayan yüz binlerce insanın temiz içme suyuna kavuşması için kalıcı su kuyuları açıyoruz.",
     overviewParagraphs: [
-      "Temiz içme suyuna erişememek; başta çocuklar ve kadınlar olmak üzere milyonlarca insan için hem hayati hastalık riski hem de her gün kilometrelerce yürüme zorunluluğu anlamına gelmektedir. İnsan Hak-Der, suya en çok ihtiyaç duyulan Afrika ve Asya bölgelerinde kalıcı su kuyuları açmaktadır.",
+      "Temiz içme suyuna erişim olmadığında, başta çocuklar ve kadınlar olmak üzere milyonlarca insan hastalık riskiyle karşılaşıyor ve su bulmak için her gün kilometrelerce yürümek zorunda kalıyor. İnsan Hak-Der olarak Afrika’da temiz suya erişimin kısıtlı olduğu bölgelerde kalıcı su kuyuları açıyoruz.",
       "Kuyular bölgenin jeolojik yapısına göre derin sondaj, tulumbalı sistem veya şadırvanlı olarak inşa edilmekte; açılış sonrasında bağışçı adına tabela asılarak fotoğraf ve video bilgilendirmesi yapılmaktadır.",
     ],
     scopes: [
@@ -635,13 +635,18 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
       "Sağlık hizmetlerine erişemeyen kriz ve yoksulluk bölgelerine ilaç, tıbbi ekipman, muayene ve tedavi desteği ulaştırıyoruz.",
     overviewParagraphs: [
       "Çatışma ve yoksulluk bölgelerinde hastaların en temel tedavi ve ilaçlara dahi ulaşamaması ciddi can kayıplarına yol açmaktadır. Derneğimiz hem acil tıbbi malzeme sevkiyatı hem de koruyucu sağlık taramaları yürütmektedir.",
-      "Katarakt ameliyatları, anne-çocuk sağlığı, engelli destek araçları ve hastane ekipmanı temini bu alandaki başlıca çalışmalarımızdır.",
+      "Katarakt ameliyatları, anne ve çocuk sağlığı çalışmaları, engelli destek araçları ve hastane ekipmanı temini bu alandaki başlıca çalışmalarımızdır. Sağlık kuruluşlarına ihtiyaçlarına göre oksijen tüpleri, hasta yatakları ve ilaç desteği de sağlıyoruz.",
     ],
     scopes: [
       {
         title: "İlaç & Tıbbi Sarf Malzemesi",
-        description: "Kriz bölgelerindeki klinik ve hastanelere acil tıbbi destek.",
+        description: "Kriz bölgelerindeki klinik ve hastanelere ihtiyaç duyulan ilaç ve tıbbi sarf malzemelerini ulaştırıyoruz.",
         iconKey: "stethoscope",
+      },
+      {
+        title: "Oksijen Tüpleri ve Hasta Yatakları",
+        description: "Sağlık kuruluşlarına ihtiyaç duyulan oksijen tüplerini ve hasta yataklarını temin ediyoruz.",
+        iconKey: "shield-heart",
       },
       {
         title: "Sağlık Taramaları",
@@ -966,6 +971,7 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     overviewParagraphs: [
       "İnsani yardım yalnızca maddi ihtiyaçları gidermek değil, aynı zamanda adalet, merhamet ve insan hakları bilincini toplumda diri tutmaktır. Kültürel Faaliyetler başlığı altında konferanslar, paneller, gençlik buluşmaları ve farkındalık programları düzenliyoruz.",
       "Özellikle Filistin bilinci, yetim dayanışması ve sivil toplum tecrübesinin yeni nesillere aktarılması hedeflenmektedir.",
+      "Yönetim Kurulu Başkanımız Mustafa Sinan, Türkiye’de bulunan yabancı uyruklu çocukların eğitimlerini sürdürebilmeleri için yardımcı oluyor. İhtiyaç hâlinde çocuklara konaklama ve diğer temel ihtiyaçları konusunda da destek sağlıyor.",
     ],
     scopes: [
       {
@@ -982,6 +988,11 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
         title: "Dayanışma Programları",
         description: "Dünya Yetimler Günü, Kudüs farkındalık etkinlikleri ve sergiler.",
         iconKey: "heart-handshake",
+      },
+      {
+        title: "Eğitim ve Konaklama Desteği",
+        description: "Türkiye’de bulunan yabancı uyruklu çocuklara eğitim, ihtiyaç hâlinde konaklama ve diğer temel ihtiyaçları konusunda destek sağlıyoruz.",
+        iconKey: "shield-heart",
       },
       {
         title: "Yayın & Bilgilendirme",

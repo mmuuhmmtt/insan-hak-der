@@ -1,0 +1,12 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="{% url 'panel-home' %}">← Panel</a>
+<div class="heading"><h1>{{ title }}</h1><a class="button" href="{% url 'panel-blog-new' %}">Yeni yazı</a></div>
+<div class="stack">
+{% for post in posts %}
+  <a class="box entry" href="{% url 'panel-blog-edit' post.pk %}">
+    <strong>{{ post.title }}</strong><span>{% if post.published %}Yayında{% else %}Taslak{% endif %}</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

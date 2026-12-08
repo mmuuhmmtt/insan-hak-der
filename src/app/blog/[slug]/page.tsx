@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, HeartHandshake, Play, Tag } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blog";
+import { getManagedContent } from "@/data/cms-field-photos";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 
@@ -17,7 +18,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((item) => item.slug === slug);
+  const posts = (await getManagedContent())?.blog ?? BLOG_POSTS;
+  const post = posts.find((item) => item.slug === slug);
   if (!post) {
     return { title: "Yazı Bulunamadı" };
   }
@@ -52,14 +54,15 @@ async function BlogDetayContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = BLOG_POSTS.findIndex((item) => item.slug === slug);
+  const posts = (await getManagedContent())?.blog ?? BLOG_POSTS;
+  const index = posts.findIndex((item) => item.slug === slug);
   if (index === -1) {
     notFound();
   }
 
-  const post = BLOG_POSTS[index];
-  const prevPost = index > 0 ? BLOG_POSTS[index - 1] : null;
-  const nextPost = index < BLOG_POSTS.length - 1 ? BLOG_POSTS[index + 1] : null;
+  const post = posts[index];
+  const prevPost = index > 0 ? posts[index - 1] : null;
+  const nextPost = index < posts.length - 1 ? posts[index + 1] : null;
 
   return (
     <article className="bg-background">

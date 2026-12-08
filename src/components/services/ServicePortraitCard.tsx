@@ -114,7 +114,7 @@ export function ServicePortraitCard({
   service,
   subLabel,
   variant = "portrait",
-  sizes = "(min-width: 1280px) 286px, (min-width: 1024px) 23vw, 46vw",
+  sizes = "(min-width: 1440px) 320px, (min-width: 1024px) calc(25vw - 40px), 46vw",
 }: {
   service: ServiceCategory;
   subLabel?: string;
@@ -168,6 +168,7 @@ export function ServicePortraitCard({
               src={service.temporaryImageUrl}
               alt={service.imageAlt}
               fill
+              quality={85}
               sizes={sizes}
               onError={() => setImageFailed(true)}
               className={`object-cover ${

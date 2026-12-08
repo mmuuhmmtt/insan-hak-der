@@ -112,7 +112,7 @@ export function getServiceFieldMedia(service: ServiceCategory) {
         baseName === "WhatsApp Image 2026-12-05 at 16.58.18.jpeg";
       const caption = isHaniyeMeeting
         ? "İsmail Haniye ile Filistin ve Gazze’nin durumu görüşüldü"
-        : original?.title ?? `${service.title} – Saha fotoğrafı ${photos.length + 1}`;
+        : original?.title ?? `${service.title} – Saha fotoğrafı`;
       photos.push({ url, caption, alt: original?.alt ?? caption });
     } else if (videoExtensions.has(extension)) {
       if (hasOptimizedCataractVideo && baseName === "video insani (1).mp4") continue;
@@ -141,12 +141,12 @@ export function getServiceFieldMedia(service: ServiceCategory) {
   return { photos, videos, firstListedPhotoFile };
 }
 
-export function getGalleryFieldMedia() {
+export function getGalleryFieldMedia(managed?: Record<string, { url: string; caption: string; alt: string }[]>) {
   const groups = SERVICE_CATEGORIES.map((service) => {
     const { photos, videos } = getServiceFieldMedia(service);
     return {
       videos,
-      photos: photos.map(({ url, caption, alt }) => ({
+      photos: (managed?.[service.slug] ?? photos).map(({ url, caption, alt }) => ({
         id: url,
         imageUrl: url,
         title: caption,

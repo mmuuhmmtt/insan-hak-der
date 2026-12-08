@@ -40,5 +40,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Local Django content panel
+/cms/.venv/
+/cms/.secret-key
+/cms/.editor-login.txt
+/cms/db.sqlite3*
+/cms/media/
+__pycache__/
+
 # Original footage. The site uses the compressed katarakt-saha.mp4 copy.
 /public/images/saha/katarakt-ameliyatlari/video insani (1).mp4

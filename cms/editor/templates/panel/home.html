@@ -1,0 +1,11 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<h1>Site içerikleri</h1>
+<nav class="tiles" aria-label="İçerik bölümleri">
+  <a class="box" href="{% url 'panel-photo-services' %}"><strong>Saha Fotoğrafları</strong><span>Ekle, sırala veya siteden kaldır.</span></a>
+  <a class="box" href="{% url 'panel-blogs' %}"><strong>Blog Yazıları</strong><span>Yazı hazırla, taslak kaydet veya yayınla.</span></a>
+  <a class="box" href="{% url 'panel-images' kind='slide' %}"><strong>Slider Görselleri</strong><span>Ana sayfa slayt fotoğraflarını değiştir.</span></a>
+  <a class="box" href="{% url 'panel-images' kind='service' %}"><strong>Hizmet Kartları</strong><span>Hizmet kartlarının görsellerini değiştir.</span></a>
+  <a class="box" href="{% url 'panel-about' %}"><strong>Hakkımızda</strong><span>Metni ve tanıtım videosunu düzenle.</span></a>
+</nav>
+{% endblock %}

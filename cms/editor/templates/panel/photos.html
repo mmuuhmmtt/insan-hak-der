@@ -1,0 +1,43 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="{% url 'panel-photo-services' %}">← Tüm hizmetler</a>
+<h1>{{ title }}</h1>
+<section class="box">
+  <h2>Fotoğraf ekle</h2>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Fotoğrafı ekle</button></form>
+</section>
+<h2>Yayındaki fotoğraflar</h2>
+<p>İlk fotoğraf, hizmet sayfasının detay kapağı olarak kullanılır.</p>
+<div class="photos">
+  {% for photo in published %}
+  <article class="box photo">
+    <img src="{{ photo.preview_url }}" alt="{{ photo.description|default:'Saha fotoğrafı' }}" loading="lazy">
+    <div>
+      <strong>{% if forloop.first %}1 · Detay kapağı{% else %}{{ forloop.counter }}{% endif %}</strong>
+      {% if photo.description %}<p>{{ photo.description }}</p>{% endif %}
+      <form method="post" action="{% url 'panel-photo-action' slug photo.pk %}" class="actions">{% csrf_token %}
+        {% if not forloop.first %}
+        <button class="secondary" name="action" value="first">İlk sıraya al</button>
+        <button class="secondary" name="action" value="up" aria-label="Fotoğrafı yukarı taşı">↑</button>
+        {% endif %}
+        {% if not forloop.last %}<button class="secondary" name="action" value="down" aria-label="Fotoğrafı aşağı taşı">↓</button>{% endif %}
+        <button class="danger" name="action" value="archive">Sil</button>
+      </form>
+    </div>
+  </article>
+  {% empty %}<p>Henüz yayında fotoğraf yok.</p>{% endfor %}
+</div>
+{% if archived %}
+<details class="box archive">
+  <summary>Kaldırılan fotoğraflar ({{ archived|length }})</summary>
+  <div class="photos">
+  {% for photo in archived %}
+    <article class="box photo">
+      <img src="{{ photo.preview_url }}" alt="{{ photo.description|default:'Saha fotoğrafı' }}" loading="lazy">
+      <div><form method="post" action="{% url 'panel-photo-action' slug photo.pk %}">{% csrf_token %}<button name="action" value="restore">Geri yükle</button></form></div>
+    </article>
+  {% endfor %}
+  </div>
+</details>
+{% endif %}
+{% endblock %}

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "İnsan Hakları ve Hizmet Derneği (İnsan Hak-Der); acil yardım, Filistin ve Gazze, su kuyusu, yetim hamiliği, yetimhane ve okul imarı başta olmak üzere birçok alanda insani yardım ve hak savunuculuğu yürütür.",
   icons: {
-    icon: "/images/logo/insan-hak-der-amblem.png",
+    icon: { url: "/images/logo/insan-hak-der-amblem.svg", type: "image/svg+xml", sizes: "any" },
     apple: "/images/logo/insan-hak-der-amblem.png",
   },
   openGraph: {

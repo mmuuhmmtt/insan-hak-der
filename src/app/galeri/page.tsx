@@ -1,7 +1,13 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageBreadcrumb } from "@/components/shared/PageBreadcrumb";
 import { GalleryPageClient } from "@/components/gallery/GalleryPageClient";
 import { getGalleryFieldMedia } from "@/data/field-media";
+import { getManagedContent } from "@/data/cms-field-photos";
+
+async function GalleryContent() {
+  return <GalleryPageClient {...getGalleryFieldMedia((await getManagedContent())?.photos)} />;
+}
 
 export const metadata: Metadata = {
   title: "Galeri",
@@ -27,7 +33,9 @@ export default function GaleriPage() {
 
       <section className="py-10 lg:py-14">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <GalleryPageClient {...getGalleryFieldMedia()} />
+          <Suspense fallback={<p role="status">Galeri yükleniyor…</p>}>
+            <GalleryContent />
+          </Suspense>
         </div>
       </section>
     </div>

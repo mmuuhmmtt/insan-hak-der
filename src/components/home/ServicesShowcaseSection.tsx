@@ -29,7 +29,7 @@ const pages = Array.from({ length: Math.ceil(orderedServices.length / cardsPerPa
   orderedServices.slice(index * cardsPerPage, (index + 1) * cardsPerPage),
 );
 
-export function ServicesShowcaseSection() {
+export function ServicesShowcaseSection({ images }: { images?: Record<string, string> }) {
   const [activePage, setActivePage] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const totalPages = pages.length;
@@ -59,7 +59,7 @@ export function ServicesShowcaseSection() {
       id="hizmetlerimiz"
       className="bg-background py-14 lg:py-20 scroll-mt-20"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         {/* Centered Header with Flanking Hairline Rules */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -104,7 +104,11 @@ export function ServicesShowcaseSection() {
                   >
                     <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-6 lg:grid-cols-4">
                       {pageItems.map((service) => (
-                        <ServicePortraitCard key={service.slug} service={service} />
+                        <ServicePortraitCard key={service.slug} service={
+                          images?.[`service:${service.slug}`]
+                            ? { ...service, temporaryImageUrl: images[`service:${service.slug}`] }
+                            : service
+                        } />
                       ))}
                     </div>
                   </div>
