@@ -4,6 +4,27 @@ import { cmsOrigin } from "./src/data/cms-config";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    const legacyRoutes = {
+      "/hakkimizda": "/kurumsal/hakkimizda",
+      "/yonetim-kurulu": "/kurumsal/yonetim-kurulu",
+      "/kurumsal": "/kurumsal/hakkimizda",
+      "/acil-yardim-calismalari": "/hizmetlerimiz/acil-yardim-calismalari",
+      "/filistin-calismalari": "/hizmetlerimiz/filistin-ve-gazze-yardimlari",
+      "/kurban-calismalari": "/hizmetlerimiz/kurban-calismalari",
+      "/ramazan-calismalari": "/hizmetlerimiz/ramazan-calismalari",
+      "/su-kuyusu-calismalari": "/hizmetlerimiz/su-kuyusu-calismalari",
+      "/yetim-hamiligi-calismalari": "/hizmetlerimiz/yetim-hamiligi",
+      "/yurtici-calismalar": "/hizmetlerimiz/yurtici-calismalar",
+      "/yurtdisi-calismalar": "/hizmetlerimiz/yurtdisi-calismalar",
+    };
+
+    return Object.entries(legacyRoutes).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+  },
   async rewrites() {
     return cmsOrigin ? [{ source: "/cms-media/:path*", destination: `${cmsOrigin}/cms-media/:path*` }] : [];
   },
