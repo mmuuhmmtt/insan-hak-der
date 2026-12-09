@@ -1,12 +1,17 @@
 {% extends "panel/base.html" %}
 {% block content %}
-<a href="{% url 'panel-home' %}">← Panel</a>
+<a class="back-link" href="{% url 'panel-home' %}">← Site içerikleri</a>
 <div class="heading"><h1>{{ title }}</h1><a class="button" href="{% url 'panel-blog-new' %}">Yeni yazı</a></div>
 <div class="stack">
 {% for post in posts %}
-  <a class="box entry" href="{% url 'panel-blog-edit' post.pk %}">
-    <strong>{{ post.title }}</strong><span>{% if post.published %}Yayında{% else %}Taslak{% endif %}</span>
-  </a>
+  {% url 'panel-blog-edit' post.pk as edit_url %}
+  {% if post.published %}
+    {% include "panel/partials/row.html" with href=edit_url label=post.title status="Yayında" published=True only %}
+  {% else %}
+    {% include "panel/partials/row.html" with href=edit_url label=post.title status="Taslak" only %}
+  {% endif %}
+{% empty %}
+  <p class="empty">Henüz blog yazısı yok.</p>
 {% endfor %}
 </div>
 {% endblock %}

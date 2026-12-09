@@ -1,11 +1,16 @@
 {% extends "panel/base.html" %}
 {% block content %}
 <h1>Site içerikleri</h1>
-<nav class="tiles" aria-label="İçerik bölümleri">
-  <a class="box" href="{% url 'panel-photo-services' %}"><strong>Saha Fotoğrafları</strong><span>Ekle, sırala veya siteden kaldır.</span></a>
-  <a class="box" href="{% url 'panel-blogs' %}"><strong>Blog Yazıları</strong><span>Yazı hazırla, taslak kaydet veya yayınla.</span></a>
-  <a class="box" href="{% url 'panel-images' kind='slide' %}"><strong>Slider Görselleri</strong><span>Ana sayfa slayt fotoğraflarını değiştir.</span></a>
-  <a class="box" href="{% url 'panel-images' kind='service' %}"><strong>Hizmet Kartları</strong><span>Hizmet kartlarının görsellerini değiştir.</span></a>
-  <a class="box" href="{% url 'panel-about' %}"><strong>Hakkımızda</strong><span>Metni ve tanıtım videosunu düzenle.</span></a>
+{% url 'panel-photo-services' as photos_url %}
+{% url 'panel-blogs' as blogs_url %}
+{% url 'panel-images' kind='slide' as slides_url %}
+{% url 'panel-images' kind='service' as cards_url %}
+{% url 'panel-about' as about_url %}
+<nav class="stack" aria-label="İçerik bölümleri">
+  {% include "panel/partials/row.html" with href=photos_url label="Saha Fotoğrafları" description="Fotoğraf ekle, sıralamayı değiştir veya siteden kaldır." icon="photo" only %}
+  {% include "panel/partials/row.html" with href=blogs_url label="Blog Yazıları" description="Yeni yazı ekle, taslak kaydet veya yayımla." icon="blog" only %}
+  {% include "panel/partials/row.html" with href=slides_url label="Slider Görselleri" description="Ana sayfa slaytlarının fotoğraflarını değiştir." icon="slides" only %}
+  {% include "panel/partials/row.html" with href=cards_url label="Hizmet Kartları" description="Hizmet kartlarının görsellerini değiştir." icon="cards" only %}
+  {% include "panel/partials/row.html" with href=about_url label="Hakkımızda" description="Metni ve tanıtım videosunu düzenle." icon="about" only %}
 </nav>
 {% endblock %}

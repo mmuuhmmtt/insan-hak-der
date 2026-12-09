@@ -2,7 +2,6 @@ from pathlib import Path
 
 from PIL import Image
 from django import forms
-from django.conf import settings
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
 from django.http import Http404
@@ -12,6 +11,7 @@ from django.urls import path, reverse
 from django.views.decorators.http import require_http_methods
 from django.utils.html import format_html
 
+from .media import preview_url
 from .models import FieldPhoto
 
 
@@ -112,10 +112,7 @@ class FieldPhotoAdmin(admin.ModelAdmin):
     def thumbnail(self, photo):
         if not photo or not photo.image_url:
             return "—"
-        url = photo.image_url
-        if not photo.upload:
-            url = settings.SITE_ORIGIN + url
-        return format_html('<img width="96" src="{}" alt="">', url)
+        return format_html('<img width="96" src="{}" alt="">', preview_url(photo.image_url))
 
     @admin.action(description="Seçilen fotoğrafları sil (geri alınabilir)", permissions=["change"])
     def archive(self, request, queryset):

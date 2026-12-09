@@ -1,0 +1,24 @@
+<article class="box photo">
+  <img src="{{ photo.preview_url }}" alt="{{ photo.description|default:'Saha fotoğrafı' }}" width="120" height="90" loading="lazy">
+  <div class="photo-body">
+    {% if not removed %}
+      <span class="badge{% if first %} badge-green{% endif %}">{{ position }}. sıra{% if first %} · Detay kapağı{% endif %}</span>
+    {% endif %}
+    {% if photo.description %}<p>{{ photo.description }}</p>{% endif %}
+    <form method="post" action="{% url 'panel-photo-action' slug photo.pk %}" class="actions">
+      {% csrf_token %}
+      {% if removed %}
+        <button class="secondary" name="action" value="restore">Geri yükle</button>
+      {% else %}
+        {% if not first %}
+          <button class="secondary" name="action" value="first">İlk sıraya al</button>
+          <button class="secondary move-button" name="action" value="up" aria-label="{{ position }}. fotoğrafı yukarı taşı" title="Yukarı taşı">↑</button>
+        {% endif %}
+        {% if not last %}
+          <button class="secondary move-button" name="action" value="down" aria-label="{{ position }}. fotoğrafı aşağı taşı" title="Aşağı taşı">↓</button>
+        {% endif %}
+        <button class="danger" name="action" value="archive">Sil</button>
+      {% endif %}
+    </form>
+  </div>
+</article>

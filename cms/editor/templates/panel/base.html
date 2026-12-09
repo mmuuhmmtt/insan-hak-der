@@ -5,12 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}İnsan Hak-Der Paneli</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'editor/insan-hak-der-amblem.svg' %}">
   <link rel="stylesheet" href="{% static 'editor/panel.css' %}">
 </head>
 <body>
   <header class="top">
     <div class="wrap header">
-      <a class="brand" href="{% url 'panel-home' %}">İnsan Hak-Der</a>
+      <a class="brand" href="{% url 'panel-home' %}">
+        <img src="{% static 'editor/insan-hak-der-amblem.svg' %}" width="44" height="44" alt="">
+        <span><strong>İnsan Hak-Der</strong><small>İçerik yönetimi</small></span>
+      </a>
       {% if user.is_authenticated %}
       <form action="{% url 'panel-logout' %}" method="post">{% csrf_token %}<button class="secondary">Çıkış yap</button></form>
       {% endif %}

@@ -1,6 +1,6 @@
 {% extends "panel/base.html" %}
 {% block content %}
-<a href="{% url 'panel-blog-edit' post.pk %}">← Yazıyı düzenle</a>
+<a class="back-link" href="{% url 'panel-blog-edit' post.pk %}">← Yazıyı düzenle</a>
 <article class="box form-box">
   <p>Önizleme · {{ post.category }}</p>
   <h1>{{ post.title }}</h1>

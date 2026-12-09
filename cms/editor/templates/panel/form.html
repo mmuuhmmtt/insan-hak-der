@@ -1,6 +1,6 @@
 {% extends "panel/base.html" %}
 {% block content %}
-<a href="{{ back }}">← Geri</a>
+<a class="back-link" href="{{ back }}">← Geri</a>
 <h1>{{ title }}</h1>
 {% if blog and post.pk %}<p><a href="{% url 'panel-blog-preview' post.pk %}">Kaydedilmiş yazıyı önizle</a></p>{% endif %}
 <div class="box form-box">

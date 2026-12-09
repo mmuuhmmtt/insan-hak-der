@@ -6,6 +6,8 @@ DEBUG = os.environ.get("CMS_DEBUG") == "1"
 SECRET_KEY = os.environ["CMS_SECRET_KEY"]
 ALLOWED_HOSTS = os.environ.get("CMS_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 SITE_ORIGIN = os.environ.get("CMS_SITE_ORIGIN", "http://127.0.0.1:3000").rstrip("/")
+LOCAL_SITE_ASSETS = DEBUG and not os.environ.get("CMS_SITE_ORIGIN")
+SITE_PUBLIC_ROOT = BASE_DIR.parent / "public"
 ROOT_URLCONF = "urls"
 INSTALLED_APPS = [
     "django.contrib.admin",

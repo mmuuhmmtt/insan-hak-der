@@ -1,11 +1,13 @@
 {% extends "panel/base.html" %}
+{% load static %}
 {% block content %}
-<section class="box narrow">
+<section class="box login">
+  <img class="login-logo" src="{% static 'editor/insan-hak-der-amblem.svg' %}" width="76" height="76" alt="">
   <h1>Panele giriş</h1>
   <form method="post">{% csrf_token %}
     {{ form.as_p }}
     <input type="hidden" name="next" value="{{ next }}">
-    <button>Giriş yap</button>
+    <button type="submit">Giriş yap</button>
   </form>
 </section>
 {% endblock %}

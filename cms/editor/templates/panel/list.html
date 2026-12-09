@@ -1,8 +1,8 @@
 {% extends "panel/base.html" %}
 {% block content %}
-<a href="{% url 'panel-home' %}">← Panel</a>
+<a class="back-link" href="{% url 'panel-home' %}">← Site içerikleri</a>
 <h1>{{ title }}</h1>
-<nav class="tiles" aria-label="{{ title }}">
-  {% for label, url in links %}<a class="box" href="{{ url }}"><strong>{{ label }}</strong></a>{% endfor %}
+<nav class="stack" aria-label="{{ title }}">
+  {% for label, url in links %}{% include "panel/partials/row.html" with href=url label=label only %}{% endfor %}
 </nav>
 {% endblock %}

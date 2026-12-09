@@ -3,7 +3,6 @@ from urllib.parse import urlparse
 from uuid import uuid4
 
 from django import forms
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
 from django.db import transaction
@@ -13,6 +12,7 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .admin import FieldPhotoForm
+from .media import preview_url
 from .models import BlogArticle, FieldPhoto, SiteContent
 
 
@@ -20,12 +20,6 @@ editor_required = user_passes_test(
     lambda user: user.is_active and user.is_staff and user.has_perm("editor.change_fieldphoto"),
     login_url="/panel/giris/",
 )
-
-
-def media_url(url):
-    if url and url.startswith("/") and not url.startswith("/cms-media/"):
-        return settings.SITE_ORIGIN + url
-    return url
 
 
 def check_image(upload):
@@ -107,7 +101,7 @@ def photos(request, slug=None):
         return redirect("panel-photos", slug=slug)
     items = list(FieldPhoto.objects.filter(service=slug))
     for item in items:
-        item.preview_url = media_url(item.image_url)
+        item.preview_url = preview_url(item.image_url)
     return render(request, "panel/photos.html", {
         "title": service.label, "slug": slug, "form": form,
         "published": [item for item in items if item.active],
@@ -156,7 +150,7 @@ def image_edit(request, kind, slug):
         messages.success(request, "Görsel güncellendi.")
         return redirect("panel-images", kind=kind)
     return render(request, "panel/form.html", {"title": item.label, "form": form,
-        "image": media_url(item.image_url), "back": f"/panel/gorseller/{kind}/"})
+        "image": preview_url(item.image_url), "back": f"/panel/gorseller/{kind}/"})
 
 
 @editor_required
@@ -169,7 +163,7 @@ def about(request):
         messages.success(request, "Hakkımızda sayfası güncellendi.")
         return redirect("panel-about")
     return render(request, "panel/form.html", {"title": "Hakkımızda", "form": form,
-        "video": media_url(item.video_url), "back": "/panel/"})
+        "video": preview_url(item.video_url), "back": "/panel/"})
 
 
 @editor_required
@@ -194,11 +188,11 @@ def blog_edit(request, post_id=None):
         return redirect("panel-blogs")
     image = post.cover.url if post.cover else post.original.get("coverImageUrl")
     return render(request, "panel/form.html", {"title": post.title or "Yeni Blog Yazısı", "form": form,
-        "image": media_url(image), "post": post, "back": "/panel/blog/", "blog": True})
+        "image": preview_url(image), "post": post, "back": "/panel/blog/", "blog": True})
 
 
 @editor_required
 def blog_preview(request, post_id):
     post = get_object_or_404(BlogArticle, pk=post_id)
     image = post.cover.url if post.cover else post.original.get("coverImageUrl")
-    return render(request, "panel/preview.html", {"title": post.title, "post": post, "image": media_url(image)})
+    return render(request, "panel/preview.html", {"title": post.title, "post": post, "image": preview_url(image)})

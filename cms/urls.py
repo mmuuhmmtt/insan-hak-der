@@ -28,3 +28,7 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+if settings.LOCAL_SITE_ASSETS:
+    urlpatterns += static("/images/", document_root=settings.SITE_PUBLIC_ROOT / "images")
+    urlpatterns += static("/videos/", document_root=settings.SITE_PUBLIC_ROOT / "videos")
