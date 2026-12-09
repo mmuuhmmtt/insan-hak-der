@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
     }));
   },
   async rewrites() {
+    const mediaOrigin = process.env.CMS_MEDIA_PUBLIC_URL?.replace(/\/$/, "");
+    if (mediaOrigin) {
+      return [{ source: "/cms-media/:path*", destination: `${mediaOrigin}/:path*` }];
+    }
     return cmsOrigin ? [{ source: "/cms-media/:path*", destination: `${cmsOrigin}/cms-media/:path*` }] : [];
   },
   images: {
