@@ -20,7 +20,7 @@ export const getManagedContent = cache(async (): Promise<ManagedContent | undefi
   try {
     const response = await fetch(`${cmsOrigin}/api/site-content/`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(1500),
+      signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) return undefined;
     const content = await response.json();
