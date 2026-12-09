@@ -394,7 +394,7 @@ export function SiteHeader() {
       />
 
       {/* Desktop Tier 1 & Tier 2: Utility Strip + Floating Rounded Card (Normal Flow, Zero Border Glitch) */}
-      <div className="relative z-40 hidden bg-surface-warm pb-2.5 lg:block">
+      <div className="relative z-40 hidden pb-2.5 lg:block">
         <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-end px-8">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5" aria-label="Sosyal medya hesaplarımız">
@@ -427,7 +427,7 @@ export function SiteHeader() {
         </div>
 
         <div className="mx-auto max-w-[1380px] px-8">
-          <div className="rounded-2xl border border-border-warm/90 bg-white px-5 shadow-[0_8px_28px_rgba(20,26,22,0.08)]">
+          <div className="rounded-2xl border border-border-warm/60 bg-white/20 px-5 shadow-[0_8px_28px_rgba(20,26,22,0.08)]">
             <DesktopHeaderBar
               idPrefix="floating"
               corporateOpen={!isStickyActive && corporateOpen}
@@ -448,7 +448,7 @@ export function SiteHeader() {
       {/* Desktop Scrolled Full-Width Sticky Header (Slides Smoothly Down Once Floating Card Scrolls Out) */}
       <header
         aria-hidden={!isStickyActive}
-        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-border-subtle bg-white shadow-sm transition-all duration-200 ease-out lg:block ${
+        className={`fixed inset-x-0 top-0 z-50 hidden border-b border-border-subtle bg-surface-warm/85 backdrop-blur-md shadow-sm transition-all duration-200 ease-out lg:block ${
           isStickyActive
             ? "translate-none opacity-100"
             : "-translate-y-full opacity-0 pointer-events-none"
@@ -473,7 +473,7 @@ export function SiteHeader() {
       </header>
 
       {/* Mobile Sticky Header */}
-      <header className="sticky top-0 z-50 border-b border-border-subtle bg-white lg:hidden">
+      <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface-warm/45 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:h-[92px] sm:px-6">
           <Link
             href="/"

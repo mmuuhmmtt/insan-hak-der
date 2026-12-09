@@ -174,7 +174,9 @@
     "must": [],
     "avoid": []
   },
-  "decisions": [],
+  "decisions": [
+    "Render the supplied sepia Piri Reis map as a single, softly tinted, viewport-fixed site background. Use subtle scroll parallax and a 108-second motion cycle with a static reduced-motion state."
+  ],
   "evidence": [
     {
       "fact": "design.colorMode:light",

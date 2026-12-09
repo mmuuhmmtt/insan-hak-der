@@ -13,6 +13,10 @@ const videoPosterSuffix = ".poster.webp";
 const fileOrder = new Intl.Collator("tr", { numeric: true });
 const orderPrefix = /^\d+[._ -]+/;
 const cataractVideoName = path.posix.basename(CATARACT_FIELD_VIDEO.src);
+const optimizedVideoSources: Record<string, { optimized: string; original: string }> = {
+  "katarakt-ameliyatlari": { optimized: cataractVideoName, original: "video insani (1).mp4" },
+  "kurban-calismalari": { optimized: "kurban-saha.mp4", original: "IMG_3411_1.mp4" },
+};
 
 function compareFieldFiles(left: string, right: string) {
   return Number(orderPrefix.test(right)) - Number(orderPrefix.test(left)) ||
@@ -93,8 +97,11 @@ export function getServiceFieldMedia(service: ServiceCategory) {
   }
 
   const isCataract = service.slug === "katarakt-ameliyatlari";
-  const hasOptimizedCataractVideo = isCataract &&
-    files.some((name) => name.replace(orderPrefix, "") === cataractVideoName);
+  const videoOverride = optimizedVideoSources[service.slug];
+  const skipOriginalVideo = videoOverride &&
+    files.some((name) => name.replace(orderPrefix, "") === videoOverride.optimized)
+    ? videoOverride.original
+    : undefined;
   const photos: (ServiceGalleryAsset & { url: string })[] = [];
   const videos: FieldVideo[] = [];
 
@@ -115,7 +122,7 @@ export function getServiceFieldMedia(service: ServiceCategory) {
         : original?.title ?? `${service.title} – Saha fotoğrafı`;
       photos.push({ url, caption, alt: original?.alt ?? caption });
     } else if (videoExtensions.has(extension)) {
-      if (hasOptimizedCataractVideo && baseName === "video insani (1).mp4") continue;
+      if (skipOriginalVideo && baseName === skipOriginalVideo) continue;
       const knownVideo = isCataract && baseName === cataractVideoName ? CATARACT_FIELD_VIDEO : undefined;
       const posterName = path.parse(name).name + videoPosterSuffix;
       const poster = files.includes(posterName) ? urlRoot + encodeURIComponent(posterName) : undefined;

@@ -49,8 +49,9 @@ next-env.d.ts
 /cms/staticfiles/
 __pycache__/
 
-# Original footage. The site uses the compressed katarakt-saha.mp4 copy.
+# Original footage. The site uses compressed *-saha.mp4 copies.
 /public/images/saha/katarakt-ameliyatlari/video insani (1).mp4
+/public/images/saha/kurban-calismalari/IMG_3411_1.mp4
 
 # Large local-only videos excluded from remote deploy for now
 /public/images/saha/filistin-ve-gazze-yardimlari/IMG_9432.MOV

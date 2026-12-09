@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { FloatingUtilityButtons } from "@/components/layout/FloatingUtilityButtons";
+import { SiteMapBackground } from "@/components/layout/SiteMapBackground";
 
 const lora = Lora({
   variable: "--font-lora",
@@ -45,7 +46,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${lora.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-background text-text-primary">
+      <body className="min-h-full flex flex-col site-map text-text-primary">
+        <SiteMapBackground />
         <Script id="return-home-on-reload" strategy="beforeInteractive">{`
           (() => {
             const [navigation] = performance.getEntriesByType("navigation");
