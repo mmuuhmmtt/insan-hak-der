@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -18,39 +18,56 @@ const AUTO_ADVANCE_MS = 7000;
 
 export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [imageStates, setImageStates] = useState<Record<string, "loaded" | "failed">>({});
 
   const totalSlides = slides.length;
   const activeSlide = slides[activeIndex];
+  const firstImage = slides[0]?.imageUrl;
+  const prepareOtherImages = !firstImage || Boolean(imageStates[firstImage]);
   const mobilePhotoAspect = activeSlide?.wideImageOnRight
     ? "aspect-[4/3]"
     : "aspect-video";
 
+  const selectSlide = useCallback((index: number) => {
+    const imageUrl = slides[index]?.imageUrl;
+    if (imageUrl && !imageStates[imageUrl]) {
+      setPendingIndex(index);
+    } else {
+      setActiveIndex(index);
+      setPendingIndex(null);
+    }
+  }, [imageStates, slides]);
+
   useEffect(() => {
-    if (isHovered || hasFocus || totalSlides <= 1) return;
+    if (isHovered || hasFocus || !prepareOtherImages || pendingIndex !== null || totalSlides <= 1) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const timer = window.setInterval(() => {
       if (!document.hidden && !reducedMotion.matches) {
-        setActiveIndex((prev) => (prev + 1) % totalSlides);
+        selectSlide((activeIndex + 1) % totalSlides);
       }
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearInterval(timer);
-  }, [hasFocus, isHovered, totalSlides]);
+  }, [activeIndex, hasFocus, isHovered, pendingIndex, prepareOtherImages, selectSlide, totalSlides]);
 
   function goToPrev() {
-    setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+    selectSlide(((pendingIndex ?? activeIndex) - 1 + totalSlides) % totalSlides);
   }
 
   function goToNext() {
-    setActiveIndex((prev) => (prev + 1) % totalSlides);
+    selectSlide(((pendingIndex ?? activeIndex) + 1) % totalSlides);
   }
 
-  function handleImageError(slideId: string) {
-    setFailedImages((prev) => ({ ...prev, [slideId]: true }));
+  function handleImageSettled(index: number, imageUrl: string, state: "loaded" | "failed") {
+    setImageStates((prev) => ({ ...prev, [imageUrl]: state }));
+    if (pendingIndex === index) {
+      setActiveIndex(index);
+      setPendingIndex(null);
+    }
   }
 
   const formattedTotal = String(totalSlides).padStart(2, "0");
@@ -75,8 +92,10 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
           <div className={`absolute inset-x-0 top-0 bg-[#091c0d] lg:inset-0 lg:aspect-auto ${mobilePhotoAspect}`}>
             {slides.map((slide, index) => {
               const isCurrent = index === activeIndex;
-              const hasImage =
-                Boolean(slide.imageUrl) && !failedImages[slide.id];
+              const isPending = index === pendingIndex;
+              const imageUrl = slide.imageUrl;
+              // Let the first image finish before starting the remaining background downloads.
+              const shouldLoad = index === 0 || isCurrent || isPending || prepareOtherImages;
 
               return (
                 <div
@@ -95,7 +114,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                     }`}
                   />
 
-                  {isCurrent && hasImage && slide.imageUrl ? (
+                  {shouldLoad && imageUrl && imageStates[imageUrl] !== "failed" ? (
                     <div
                       className={`absolute inset-0 overflow-hidden ${
                         slide.wideImageOnRight
@@ -106,7 +125,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                       }`}
                     >
                       <Image
-                        src={slide.imageUrl}
+                        src={imageUrl}
                         alt={slide.imageAlt}
                         fill
                         quality={85}
@@ -115,9 +134,11 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                           : slide.imageOnRight
                             ? "(min-width: 1380px) 844px, (min-width: 1024px) calc(64vw - 41px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                             : "(min-width: 1380px) 1316px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"}
-                        loading="eager"
-                        fetchPriority={index === 0 ? "high" : undefined}
-                        onError={() => handleImageError(slide.id)}
+                        preload={index === 0}
+                        loading={index === 0 ? undefined : "eager"}
+                        fetchPriority={index === 0 ? undefined : isPending ? "high" : "low"}
+                        onLoad={() => handleImageSettled(index, imageUrl, "loaded")}
+                        onError={() => handleImageSettled(index, imageUrl, "failed")}
                         className={`${slide.wideImageOnRight ? "object-contain" : "object-cover"} ${
                           slide.objectPositionClass ?? "object-center"
                         }`}
@@ -271,7 +292,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                     type="button"
                     aria-current={isCurrent ? "true" : undefined}
                     aria-label={`${slide.tabTitle} slaytına git`}
-                    onClick={() => setActiveIndex(index)}
+                    onClick={() => selectSlide(index)}
                     className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <span
