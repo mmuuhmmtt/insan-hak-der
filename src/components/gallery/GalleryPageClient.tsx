@@ -8,6 +8,7 @@ import {
 } from "@/data/gallery";
 import type { FieldVideo } from "@/data/field-media";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
+import { useHorizontalSwipe } from "@/lib/use-horizontal-swipe";
 import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
 
 type MediaTypeTab = "all" | "photos" | "videos";
@@ -55,6 +56,12 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
   const showPhotos = mediaTab === "all" || mediaTab === "photos";
   const showVideos = mediaTab === "all" || mediaTab === "videos";
   const activePhoto = lightboxIndex === null ? null : filteredPhotos[lightboxIndex];
+  const swipe = useHorizontalSwipe((direction) => {
+    const total = filteredPhotos.length;
+    if (total > 1) {
+      setLightboxIndex((index) => index === null ? null : (index + direction + total) % total);
+    }
+  });
 
   function selectCategory(category: string) {
     setSelectedCategory(category);
@@ -329,7 +336,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
               </div>
             </div>
 
-            <div className="relative bg-surface-footer">
+            <div className="relative touch-[pan-y_pinch-zoom] bg-surface-footer" {...swipe}>
               <ResponsiveMedia
                 key={activePhoto.id}
                 src={activePhoto.imageUrl}

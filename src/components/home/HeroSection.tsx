@@ -13,6 +13,7 @@ import {
 import { HERO_SLIDES } from "@/data/homepage";
 import type { HeroSlideItem } from "@/types/site";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
+import { useHorizontalSwipe } from "@/lib/use-horizontal-swipe";
 
 const AUTO_ADVANCE_MS = 7000;
 
@@ -21,9 +22,11 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
   const [imageStates, setImageStates] = useState<Record<string, "loaded" | "failed">>({});
 
   const totalSlides = slides.length;
+  const swipe = useHorizontalSwipe(stepSlide);
   const activeSlide = slides[activeIndex];
   const firstImage = slides[0]?.imageUrl;
   const prepareOtherImages = !firstImage || Boolean(imageStates[firstImage]);
@@ -42,7 +45,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
   }, [imageStates, slides]);
 
   useEffect(() => {
-    if (isHovered || hasFocus || !prepareOtherImages || pendingIndex !== null || totalSlides <= 1) return;
+    if (isHovered || hasFocus || isTouching || !prepareOtherImages || pendingIndex !== null || totalSlides <= 1) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const timer = window.setInterval(() => {
@@ -52,14 +55,12 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex, hasFocus, isHovered, pendingIndex, prepareOtherImages, selectSlide, totalSlides]);
+  }, [activeIndex, hasFocus, isHovered, isTouching, pendingIndex, prepareOtherImages, selectSlide, totalSlides]);
 
-  function goToPrev() {
-    selectSlide(((pendingIndex ?? activeIndex) - 1 + totalSlides) % totalSlides);
-  }
-
-  function goToNext() {
-    selectSlide(((pendingIndex ?? activeIndex) + 1) % totalSlides);
+  function stepSlide(direction: -1 | 1) {
+    if (totalSlides > 1) {
+      selectSlide(((pendingIndex ?? activeIndex) + direction + totalSlides) % totalSlides);
+    }
   }
 
   function handleImageSettled(index: number, imageUrl: string, state: "loaded" | "failed") {
@@ -80,7 +81,19 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Framed Rounded Showcase Slider */}
         <div
-          className="hero-showcase-frame relative min-h-[350px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg max-lg:[container-type:inline-size] sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
+          className="hero-showcase-frame relative min-h-[350px] w-full touch-[pan-y_pinch-zoom] overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg max-lg:[container-type:inline-size] sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
+          onTouchStart={(event) => {
+            setIsTouching(true);
+            swipe.onTouchStart(event);
+          }}
+          onTouchEnd={(event) => {
+            swipe.onTouchEnd(event);
+            setIsTouching(event.touches.length > 0);
+          }}
+          onTouchCancel={(event) => {
+            swipe.onTouchCancel();
+            setIsTouching(event.touches.length > 0);
+          }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setHasFocus(true)}
@@ -155,7 +168,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
             {/* Left / Right Glass Navigation Arrows (Desktop & Tablet) */}
             <button
               type="button"
-              onClick={goToPrev}
+              onClick={() => stepSlide(-1)}
               aria-label="Önceki slayt"
               className="absolute top-1/2 left-3 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer sm:inline-flex lg:left-4 lg:h-12 lg:w-12"
             >
@@ -164,7 +177,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
 
             <button
               type="button"
-              onClick={goToNext}
+              onClick={() => stepSlide(1)}
               aria-label="Sonraki slayt"
               className="absolute top-1/2 right-3 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer sm:inline-flex lg:right-4 lg:h-12 lg:w-12"
             >

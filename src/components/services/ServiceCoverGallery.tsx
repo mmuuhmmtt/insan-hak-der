@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
+import { useHorizontalSwipe } from "@/lib/use-horizontal-swipe";
 import type { ServiceGalleryAsset } from "@/data/service-details";
 import type { FieldCover } from "@/data/field-media";
 import type { ServiceCategory } from "@/types/site";
@@ -33,6 +34,9 @@ export function ServiceCoverGallery({ service, items, videos = [], cover, fieldC
     })),
   ];
   const active = activeIndex === null ? null : media[activeIndex];
+  const swipe = useHorizontalSwipe((direction) => {
+    if (media.length > 1) changeSlide(direction);
+  });
 
   useEffect(() => {
     if (activeIndex !== null && dialog.current && !dialog.current.open) {
@@ -148,17 +152,19 @@ export function ServiceCoverGallery({ service, items, videos = [], cover, fieldC
                     className="aspect-video max-h-[68dvh] w-full rounded-xl bg-black object-contain"
                   />
                 ) : (
-                  <ResponsiveMedia
-                    key={active.src}
-                    src={active.src}
-                    alt={active.alt}
-                    aspectClass="h-[min(66dvh,42rem)]"
-                    sizes="(min-width: 1048px) 990px, calc(100vw - 56px)"
-                    quality={85}
-                    eager
-                    objectFit="contain"
-                    className="rounded-xl bg-surface-warm-alt"
-                  />
+                  <div className="touch-[pan-y_pinch-zoom]" {...swipe}>
+                    <ResponsiveMedia
+                      key={active.src}
+                      src={active.src}
+                      alt={active.alt}
+                      aspectClass="h-[min(66dvh,42rem)]"
+                      sizes="(min-width: 1048px) 990px, calc(100vw - 56px)"
+                      quality={85}
+                      eager
+                      objectFit="contain"
+                      className="rounded-xl bg-surface-warm-alt"
+                    />
+                  </div>
                 )}
                 {media.length > 1 ? (
                   <div className="mt-2 flex items-center justify-center gap-4">
