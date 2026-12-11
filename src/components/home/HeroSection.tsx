@@ -27,12 +27,8 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
 
   const totalSlides = slides.length;
   const swipe = useHorizontalSwipe(stepSlide);
-  const activeSlide = slides[activeIndex];
   const firstImage = slides[0]?.imageUrl;
   const prepareOtherImages = !firstImage || Boolean(imageStates[firstImage]);
-  const mobilePhotoAspect = activeSlide?.wideImageOnRight
-    ? "aspect-[4/3]"
-    : "aspect-video";
 
   const selectSlide = useCallback((index: number) => {
     const imageUrl = slides[index]?.imageUrl;
@@ -102,7 +98,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
           }}
         >
           {/* On narrow screens the photo sits above the campaign text. */}
-          <div className={`absolute inset-x-0 top-0 bg-[#091c0d] lg:inset-0 lg:aspect-auto ${mobilePhotoAspect}`}>
+          <div className="absolute inset-x-0 top-0 h-[var(--hero-mobile-photo-height)] bg-[#091c0d] lg:inset-0 lg:h-auto">
             {slides.map((slide, index) => {
               const isCurrent = index === activeIndex;
               const isPending = index === pendingIndex;
@@ -152,7 +148,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                         fetchPriority={index === 0 ? undefined : isPending ? "high" : "low"}
                         onLoad={() => handleImageSettled(index, imageUrl, "loaded")}
                         onError={() => handleImageSettled(index, imageUrl, "failed")}
-                        className={`${slide.wideImageOnRight ? "object-contain" : "object-cover"} ${
+                        className={`object-contain max-lg:object-center ${slide.wideImageOnRight ? "" : "lg:object-cover"} ${
                           slide.objectPositionClass ?? "object-center"
                         }`}
                       />
@@ -185,8 +181,8 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
             </button>
           </div>
 
-          {/* Each mobile slide reserves its own photo height before sharing one grid row. */}
-          <div className="relative z-10 grid px-4 pb-12 sm:px-14 lg:min-h-[inherit] lg:items-center lg:px-20 lg:pt-7 lg:pb-14">
+          {/* Mobile slides share rows so their text and actions stay aligned. */}
+          <div className="relative z-10 grid px-4 pb-12 sm:px-14 max-lg:grid-rows-[repeat(7,auto)] max-lg:pt-[calc(var(--hero-mobile-photo-height)+1.25rem)] lg:min-h-[inherit] lg:items-center lg:px-20 lg:pt-7 lg:pb-14">
             {slides.map((slide, index) => {
               const isCurrent = index === activeIndex;
               const Heading = isCurrent ? "h1" : "p";
@@ -196,13 +192,11 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                 <div
                   key={slide.id}
                   inert={!isCurrent}
-                  className={`col-start-1 row-start-1 w-full max-w-xl max-lg:flex max-lg:flex-col max-lg:items-start ${
-                    slide.wideImageOnRight ? "max-lg:pt-[calc(75cqw+1.25rem)]" : "max-lg:pt-[calc(56.25cqw+1.25rem)]"
-                  } ${isCurrent ? "hero-text-enter" : "invisible"}`}
+                  className={`col-start-1 row-start-1 w-full max-w-xl max-lg:row-end-8 max-lg:grid max-lg:grid-rows-subgrid max-lg:items-start ${isCurrent ? "hero-text-enter" : "invisible"}`}
                 >
                     {/* Glass Category Pill */}
                     <span
-                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold backdrop-blur-md ${
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold backdrop-blur-md max-lg:justify-self-start ${
                         slide.badgeTone === "red"
                           ? "border-brand-red/60 bg-brand-red/85 text-white"
                           : "border-white/25 bg-white/12 text-white"
@@ -241,7 +235,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
 
                     {/* Optional Pricing Tiers (e.g. Gazze Yetimleri / Dünya Yetimleri) */}
                     {slide.pricingTiers && slide.pricingTiers.length > 0 ? (
-                      <div className="mt-3 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3">
+                      <div className="mt-3 grid max-w-md grid-cols-2 gap-2.5 sm:gap-3 max-lg:row-start-5 max-lg:justify-self-start">
                         {slide.pricingTiers.map((tier) => (
                           <div
                             key={tier.label}
@@ -258,31 +252,31 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
                       </div>
                     ) : null}
                     {slide.pricingNote ? (
-                      <p className="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/75 px-3 py-1.5 text-xs font-semibold text-emerald-50 sm:text-sm">
+                      <p className="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/75 px-3 py-1.5 text-xs font-semibold text-emerald-50 sm:text-sm max-lg:row-start-6">
                         <CheckCircle2 className="size-4 shrink-0 text-emerald-300" aria-hidden="true" />
                         {slide.pricingNote}
                       </p>
                     ) : null}
 
                     {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-center gap-3 max-lg:mt-auto max-lg:w-full max-lg:pt-4 lg:mt-4 lg:justify-start">
+                    <div className="flex flex-wrap items-center justify-center gap-3 max-lg:row-start-7 max-lg:grid max-lg:grid-cols-2 max-lg:items-stretch max-lg:gap-2 max-lg:self-stretch max-lg:pt-4 lg:mt-4 lg:justify-start">
                       <Link
                         href={slide.primaryCtaHref}
                         prefetch={isCurrent ? null : false}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:px-6 sm:text-base"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-green-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:px-6 sm:text-base max-lg:min-w-0 max-lg:gap-1.5 max-lg:px-2 max-lg:text-center"
                       >
-                        <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                        <HeartHandshake className="size-5 shrink-0" aria-hidden="true" />
                         <span>{slide.primaryCtaLabel}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="size-4 shrink-0 max-[420px]:hidden" aria-hidden="true" />
                       </Link>
 
                       <Link
                         href={slide.secondaryCtaHref}
                         prefetch={isCurrent ? null : false}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:text-base"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/60 sm:text-base max-lg:min-w-0 max-lg:gap-1.5 max-lg:px-2 max-lg:text-center"
                       >
                         <span>{slide.secondaryCtaLabel}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="size-4 shrink-0 max-[420px]:hidden" aria-hidden="true" />
                       </Link>
                     </div>
                 </div>

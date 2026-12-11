@@ -166,6 +166,17 @@ export function ServicePortraitCard({
               isSlanted && !theme.showFullImage ? "sm:skew-x-[4deg] sm:scale-[1.1]" : ""
             }`}
           >
+            {theme.showFullImage ? (
+              <Image
+                src={service.temporaryImageUrl}
+                alt=""
+                aria-hidden="true"
+                fill
+                quality={85}
+                sizes={sizes}
+                className="scale-110 object-cover opacity-75 blur-xl"
+              />
+            ) : null}
             <Image
               src={service.temporaryImageUrl}
               alt={service.imageAlt}

@@ -18,7 +18,7 @@ export function MobileBottomBar() {
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
         <Link
-          href="/#hizli-iban"
+          href="/bagis-yap#hesap-numaralari"
           className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-brand-green-accent/40 bg-brand-green-soft px-3 text-xs font-semibold text-brand-green-text"
         >
           <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />

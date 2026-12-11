@@ -110,6 +110,10 @@ body {
   animation: hero-text-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.hero-showcase-frame {
+  --hero-mobile-photo-height: min(75cqw, 42svh);
+}
+
 @media (min-width: 1024px) {
   .hero-showcase-frame {
     min-height: clamp(360px, calc(100svh - 225px), 540px);
@@ -150,16 +154,18 @@ body.site-map {
   background: color-mix(in srgb, var(--bg-warm-1) 63%, transparent);
 }
 
-.site-map-depth {
+.site-map-background::before {
   position: absolute;
   inset: -5vh 0;
-}
-
-.site-map-depth::before {
-  position: absolute;
-  inset: 0;
   content: "";
   background: url("/images/piri-reis-haritasi.webp") 60% center / cover no-repeat;
+}
+
+@media (width < 48rem) and (orientation: portrait) {
+  .site-map-background::before {
+    inset: 0;
+    background-position: 56% center;
+  }
 }
 
 #icerik > :is(.bg-background, .bg-surface-warm, .bg-surface-neutral, .bg-surface-warm-alt),
@@ -167,31 +173,4 @@ body.site-map {
 #icerik > div > .bg-surface-warm.border-b {
   background-color: transparent;
   border-block-color: transparent;
-}
-
-@keyframes site-map-drift {
-  from, to { transform: translateX(-1%) scale(1.03); }
-  50% { transform: translateX(1%) scale(1.08); }
-}
-
-@keyframes site-map-scroll {
-  from { transform: translateY(0); }
-  to { transform: translateY(-4vh); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-map-depth {
-    transform: translateY(var(--map-scroll-offset, 0px));
-  }
-
-  .site-map-depth::before {
-    animation: site-map-drift 108s ease-in-out infinite;
-  }
-
-  @supports (animation-timeline: scroll(root block)) {
-    .site-map-depth {
-      animation: site-map-scroll linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
 }

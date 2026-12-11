@@ -473,7 +473,7 @@ export function SiteHeader() {
       </header>
 
       {/* Mobile Sticky Header */}
-      <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface-warm/45 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface-warm/85 lg:hidden">
         <div className="mx-auto flex h-[82px] max-w-[1380px] items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:h-[92px] sm:px-6">
           <Link
             href="/"

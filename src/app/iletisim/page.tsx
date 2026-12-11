@@ -267,15 +267,15 @@ export default function IletisimPage() {
                     </h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
                       Resmi katılım bankası IBAN numaralarımıza doğrudan ulaşmak
-                      veya bağış kodlarını kopyalamak için hızlı IBAN bölümünü
+                      veya bağış kodlarını kopyalamak için Bağış Yap sayfasını
                       kullanabilirsiniz.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2.5">
                       <Link
-                        href="/#hizli-iban"
+                        href="/bagis-yap#hesap-numaralari"
                         className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-brand-green px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-green-hover sm:text-sm"
                       >
-                        <span>Hızlı IBAN Hesapları</span>
+                        <span>IBAN Hesapları</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                       <Link

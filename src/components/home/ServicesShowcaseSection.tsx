@@ -76,7 +76,7 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
             </>
           ) : null}
           <div
-            className="-mx-2 -my-4 touch-[pan-y_pinch-zoom] overflow-hidden px-2 py-4"
+            className="-mx-2 -my-4 touch-[pan-y_pinch-zoom] overflow-hidden py-4"
             {...swipe}
           >
             <div
@@ -92,7 +92,7 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
                     key={pageIdx}
                     aria-hidden={!isCurrent}
                     inert={!isCurrent}
-                    className={`w-full shrink-0 px-1 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                    className={`w-full shrink-0 px-3 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
                       isCurrent
                         ? "opacity-100"
                         : "pointer-events-none opacity-50"
@@ -120,33 +120,6 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
             </div>
           </div>
         </div>
-
-        {totalPages > 1 ? (
-        <div className="mt-7 flex justify-center">
-          <div
-            role="group"
-            aria-label="Tüm hizmetlerimiz sayfa seçimi"
-            className="flex items-center gap-2 rounded-full border border-border-warm/80 bg-white px-3 py-2 shadow-xs"
-          >
-            {pages.map((_, idx) => {
-              const isCurrent = idx === activePage;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-current={isCurrent ? "true" : undefined}
-                  aria-label={`${idx + 1}. sayfa projeleri`}
-                  onClick={() => goToPage(idx)}
-                  className="group grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-brand-green"
-                >
-                  <span aria-hidden="true" className={`h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none ${isCurrent ? "w-6 bg-brand-green" : "w-2.5 bg-brand-green/25 group-hover:bg-brand-green/55"}`} />
-                </button>
-              );
-            })}
-          </div>
-
-        </div>
-        ) : null}
 
       </div>
     </section>
