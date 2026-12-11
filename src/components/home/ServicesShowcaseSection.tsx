@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HIDDEN_SERVICE_LIST_SLUGS, SERVICE_CATEGORIES } from "@/data/services";
 import { ServicePortraitCard } from "@/components/services/ServicePortraitCard";
+import { useHorizontalSwipe } from "@/lib/use-horizontal-swipe";
 
 const FEATURED_SERVICE_SLUGS = [
   "filistin-ve-gazze-yardimlari",
@@ -28,31 +29,18 @@ const cardsPerPage = 4;
 const pages = Array.from({ length: Math.ceil(orderedServices.length / cardsPerPage) }, (_, index) =>
   orderedServices.slice(index * cardsPerPage, (index + 1) * cardsPerPage),
 );
+const arrowClass = "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border-2 border-white bg-brand-green text-white shadow-lg hover:bg-brand-green-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green";
 
 export function ServicesShowcaseSection({ images }: { images?: Record<string, string> }) {
   const [activePage, setActivePage] = useState(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const totalPages = pages.length;
-
   const goToPage = (pageIndex: number) => {
     const normalized = ((pageIndex % totalPages) + totalPages) % totalPages;
     setActivePage(normalized);
   };
-
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    const point = event.touches[0];
-    touchStart.current = point ? { x: point.clientX, y: point.clientY } : null;
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    const end = event.changedTouches[0];
-    touchStart.current = null;
-    if (!start || !end) return;
-    const deltaX = start.x - end.clientX;
-    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(start.y - end.clientY)) return;
-    goToPage(deltaX > 0 ? activePage + 1 : activePage - 1);
-  };
+  const swipe = useHorizontalSwipe((direction) => {
+    if (totalPages > 1) goToPage(activePage + direction);
+  });
 
   return (
     <section
@@ -76,12 +64,20 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
         </div>
 
         {/* Smooth Sliding 4-Column Portrait Showcase */}
-        <div className="relative mt-9">
+        <div className={`relative mt-9 ${totalPages > 1 ? "px-3 sm:px-12" : ""}`}>
+          {totalPages > 1 ? (
+            <>
+              <button type="button" onClick={() => goToPage(activePage - 1)} aria-label="Önceki hizmet sayfası" className={`${arrowClass} -left-2 sm:left-0`}>
+                <ChevronLeft className="size-6" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => goToPage(activePage + 1)} aria-label="Sonraki hizmet sayfası" className={`${arrowClass} -right-2 sm:right-0`}>
+                <ChevronRight className="size-6" aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
           <div
-            className="-mx-2 -my-4 touch-pan-y overflow-hidden px-2 py-4"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={() => { touchStart.current = null; }}
+            className="-mx-2 -my-4 touch-[pan-y_pinch-zoom] overflow-hidden px-2 py-4"
+            {...swipe}
           >
             <div
               className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
@@ -125,17 +121,8 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
           </div>
         </div>
 
-        {/* Navigation Controls: Compact Arrows + Pill Dots */}
-        <div className="mt-7 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => goToPage(activePage - 1)}
-            aria-label="Önceki hizmet sayfası"
-            className="inline-flex size-11 items-center justify-center sm:size-9 rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-
+        {totalPages > 1 ? (
+        <div className="mt-7 flex justify-center">
           <div
             role="group"
             aria-label="Tüm hizmetlerimiz sayfa seçimi"
@@ -158,15 +145,8 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => goToPage(activePage + 1)}
-            aria-label="Sonraki hizmet sayfası"
-            className="inline-flex size-11 items-center justify-center sm:size-9 rounded-full border border-border-warm bg-white text-brand-green-text shadow-xs transition-all duration-200 hover:border-brand-green hover:bg-brand-green-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
         </div>
+        ) : null}
 
       </div>
     </section>

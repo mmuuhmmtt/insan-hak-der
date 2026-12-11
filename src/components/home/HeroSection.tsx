@@ -13,6 +13,7 @@ import {
 import { HERO_SLIDES } from "@/data/homepage";
 import type { HeroSlideItem } from "@/types/site";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
+import { useHorizontalSwipe } from "@/lib/use-horizontal-swipe";
 
 const AUTO_ADVANCE_MS = 7000;
 
@@ -20,16 +21,22 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const totalSlides = slides.length;
+  const swipe = useHorizontalSwipe((direction) => {
+    if (totalSlides > 1) {
+      setActiveIndex((prev) => (prev + direction + totalSlides) % totalSlides);
+    }
+  });
   const activeSlide = slides[activeIndex];
   const mobilePhotoAspect = activeSlide?.wideImageOnRight
     ? "aspect-[4/3]"
     : "aspect-video";
 
   useEffect(() => {
-    if (isHovered || hasFocus || totalSlides <= 1) return;
+    if (isHovered || hasFocus || isTouching || totalSlides <= 1) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const timer = window.setInterval(() => {
@@ -39,7 +46,7 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearInterval(timer);
-  }, [hasFocus, isHovered, totalSlides]);
+  }, [hasFocus, isHovered, isTouching, totalSlides]);
 
   function goToPrev() {
     setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
@@ -63,7 +70,19 @@ export function HeroSection({ slides = HERO_SLIDES }: { slides?: HeroSlideItem[]
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Framed Rounded Showcase Slider */}
         <div
-          className="hero-showcase-frame relative min-h-[350px] w-full overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg max-lg:[container-type:inline-size] sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
+          className="hero-showcase-frame relative min-h-[350px] w-full touch-[pan-y_pinch-zoom] overflow-hidden rounded-2xl border border-border-warm/80 bg-[#0d2412] shadow-lg max-lg:[container-type:inline-size] sm:min-h-[380px] sm:rounded-3xl lg:min-h-0"
+          onTouchStart={(event) => {
+            setIsTouching(true);
+            swipe.onTouchStart(event);
+          }}
+          onTouchEnd={(event) => {
+            swipe.onTouchEnd(event);
+            setIsTouching(event.touches.length > 0);
+          }}
+          onTouchCancel={(event) => {
+            swipe.onTouchCancel();
+            setIsTouching(event.touches.length > 0);
+          }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setHasFocus(true)}

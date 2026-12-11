@@ -164,10 +164,10 @@ export const CORPORATE_SUMMARY = {
 };
 
 export const FEATURED_VIDEO: VideoShowcaseItem = {
-  id: "v-1",
-  title: "İnsan Hak-Der Saha Çalışmaları ve Faaliyetler",
-  subtitle: "Resmi YouTube kanalımızdaki saha kayıtlarını ve programları inceleyin.",
-  youtubeId: "",
+  id: "gazze-acil-cadir-yardimi",
+  title: "Gazze’de Acil Çadır Yardımı",
+  subtitle: "Gazze’de acil barınma desteği kapsamında 30 numaralı çadırın teslimi.",
+  youtubeId: "2S-bFgCL7J0",
   channelUrl: "https://www.youtube.com/@insanhakder",
-  thumbnailUrl: "/images/kurumsal-video-kapak.jpg",
+  thumbnailUrl: "https://i.ytimg.com/vi/2S-bFgCL7J0/maxresdefault.jpg",
 };
