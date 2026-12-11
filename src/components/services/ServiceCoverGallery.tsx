@@ -153,9 +153,11 @@ export function ServiceCoverGallery({ service, items, videos = [], cover, fieldC
                     src={active.src}
                     alt={active.alt}
                     aspectClass="h-[min(66dvh,42rem)]"
-                    sizes="(max-width: 1023px) 95vw, 990px"
-                    unoptimized={active.src.startsWith("/images/saha/")}
-                    className="rounded-xl bg-surface-warm-alt [&_img]:object-contain"
+                    sizes="(min-width: 1048px) 990px, calc(100vw - 56px)"
+                    quality={85}
+                    eager
+                    objectFit="contain"
+                    className="rounded-xl bg-surface-warm-alt"
                   />
                 )}
                 {media.length > 1 ? (

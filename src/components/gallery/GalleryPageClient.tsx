@@ -11,11 +11,14 @@ import { ResponsiveMedia } from "@/components/shared/ResponsiveMedia";
 import { CorporateVideoCard } from "@/components/shared/CorporateVideoCard";
 
 type MediaTypeTab = "all" | "photos" | "videos";
+const PHOTO_BATCH_SIZE = 24;
+
 export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem[]; videos: FieldVideo[] }) {
   const [mediaTab, setMediaTab] = useState<MediaTypeTab>("all");
   const [selectedCategory, setSelectedCategory] =
     useState("Tümü");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [visiblePhotoCount, setVisiblePhotoCount] = useState(PHOTO_BATCH_SIZE);
   const [activeVideoIds, setActiveVideoIds] = useState<Record<string, boolean>>(
     {}
   );
@@ -52,6 +55,11 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
   const showPhotos = mediaTab === "all" || mediaTab === "photos";
   const showVideos = mediaTab === "all" || mediaTab === "videos";
   const activePhoto = lightboxIndex === null ? null : filteredPhotos[lightboxIndex];
+
+  function selectCategory(category: string) {
+    setSelectedCategory(category);
+    setVisiblePhotoCount(PHOTO_BATCH_SIZE);
+  }
 
   return (
     <div className="space-y-10">
@@ -93,7 +101,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
             <button
               type="button"
               aria-pressed={selectedCategory === "Tümü"}
-              onClick={() => setSelectedCategory("Tümü")}
+              onClick={() => selectCategory("Tümü")}
               className={`min-h-11 rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedCategory === "Tümü"
                   ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
@@ -107,7 +115,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
                 key={cat}
                 type="button"
                 aria-pressed={selectedCategory === cat}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => selectCategory(cat)}
                 className={`min-h-11 rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-brand-green-soft text-brand-green-text border border-brand-green-accent/40"
@@ -134,7 +142,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPhotos.map((photo, index) => (
+            {filteredPhotos.slice(0, visiblePhotoCount).map((photo, index) => (
               <article
                 key={photo.id}
                 className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-2xs transition-shadow hover:shadow-md"
@@ -149,7 +157,7 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
                     src={photo.imageUrl}
                     alt={photo.alt}
                     aspectClass="aspect-[4/3]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc(33.3vw - 35px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 32px)"
                     objectFit="contain"
                     className="bg-surface-neutral"
                   />
@@ -175,6 +183,15 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
               </article>
             ))}
           </div>
+          {visiblePhotoCount < filteredPhotos.length ? (
+            <button
+              type="button"
+              onClick={() => setVisiblePhotoCount((count) => count + PHOTO_BATCH_SIZE)}
+              className="mx-auto mt-6 block min-h-11 cursor-pointer rounded-lg border border-border-subtle bg-white px-4 text-sm font-semibold text-brand-green-text hover:bg-brand-green-soft"
+            >
+              Daha fazla fotoğraf göster
+            </button>
+          ) : null}
         </div>
       ) : null}
 
@@ -319,6 +336,8 @@ export function GalleryPageClient({ photos, videos }: { photos: GalleryMediaItem
                 alt={activePhoto.alt}
                 aspectClass="h-[min(66dvh,42rem)]"
                 sizes="(min-width: 960px) 896px, calc(100vw - 32px)"
+                quality={85}
+                eager
                 objectFit="contain"
               />
 

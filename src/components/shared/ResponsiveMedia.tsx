@@ -11,6 +11,7 @@ interface ResponsiveMediaProps {
   aspectClass?: string;
   aspectRatio?: number;
   sizes?: string;
+  quality?: number;
   eager?: boolean;
   unoptimized?: boolean;
   objectFit?: "cover" | "contain";
@@ -31,6 +32,7 @@ export function ResponsiveMedia({
   aspectClass = "aspect-[16/10]",
   aspectRatio,
   sizes = "(max-width: 768px) 100vw, 33vw",
+  quality,
   eager = false,
   unoptimized = false,
   objectFit = "cover",
@@ -79,6 +81,7 @@ export function ResponsiveMedia({
           alt={alt}
           fill
           sizes={sizes}
+          quality={quality}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
           unoptimized={unoptimized}
