@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-site-images.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/build-field-covers.mjs",
-    "build": "next build",
+    "build": "node scripts/build-field-covers.mjs && node scripts/build-site-images.mjs && next build",
     "start": "next start",
     "lint": "eslint"
   },

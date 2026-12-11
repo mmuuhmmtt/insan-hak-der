@@ -76,7 +76,7 @@ export function ResponsiveMedia({
             </span>
           ) : null}
           <span className="mt-1 text-xs opacity-75">
-            Saha görseli güncellenecektir
+            {hasError ? "Görsel yüklenemedi" : "Saha görseli güncellenecektir"}
           </span>
         </div>
       ) : variants?.length ? (

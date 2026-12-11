@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
     return cmsOrigin ? [{ source: "/cms-media/:path*", destination: `${cmsOrigin}/cms-media/:path*` }] : [];
   },
   images: {
+    loader: "custom",
+    loaderFile: "./src/data/site-image-loader.ts",
     qualities: [75, 85],
     remotePatterns: [
       {
