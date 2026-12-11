@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICE_CATEGORIES } from "@/data/services";
@@ -57,6 +58,12 @@ async function HizmetDetayContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  return renderServiceDetail(slug);
+}
+
+async function renderServiceDetail(slug: string) {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 30, expire: 86400 });
   const service = SERVICE_CATEGORIES.find((item) => item.slug === slug);
   const detail = SERVICE_DETAILS_BY_SLUG[slug];
 

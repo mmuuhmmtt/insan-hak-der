@@ -36,6 +36,11 @@
       "image": "/images/kartlar/keci.png"
     },
     {
+      "slug": "gelir-destek-calismalari",
+      "title": "Gelir Desteği",
+      "image": "/images/kartlar/kulturel-faaliyetler-arakan.png"
+    },
+    {
       "slug": "yetim-hamiligi",
       "title": "Yetim Hamiliği",
       "image": "/images/kartlar/yetim-hamiligi-hediye.png"
@@ -63,7 +68,7 @@
     {
       "slug": "kulturel-faaliyetler",
       "title": "Kültürel Faaliyetler",
-      "image": "/images/kartlar/kulturel-faaliyetler-arakan.png"
+      "image": "/images/saha/kulturel-faaliyetler/WhatsApp%20Image%202026-12-05%20at%2016.44.00%20(6).jpeg"
     },
     {
       "slug": "insani-diplomasi",
@@ -95,12 +100,12 @@
     {
       "id": "slide-su-kuyusu",
       "title": "Su Kuyusu",
-      "image": "/images/saha/su-kuyusu-calismalari/WhatsApp%20Image%202026-12-01%20at%2010.52.24%20(1).jpeg"
+      "image": "/images/saha/su-kuyusu-calismalari/WhatsApp%20Image%202026-12-01%20at%2010.52.24%20(5).jpeg"
     },
     {
       "id": "slide-kurban",
       "title": "Kurban",
-      "image": "/images/hero/kurban-hero.png"
+      "image": "/images/hero/kurban-saha-hero.jpg"
     }
   ],
   "blog": [

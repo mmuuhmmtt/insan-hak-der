@@ -10,6 +10,7 @@ interface PortraitTheme {
   overlayTitle: string;
   gradientClass: string;
   backdropClass: string;
+  showFullImage?: boolean;
 }
 
 const SERVICE_PORTRAIT_THEMES: Record<string, PortraitTheme> = {
@@ -92,6 +93,7 @@ const SERVICE_PORTRAIT_THEMES: Record<string, PortraitTheme> = {
     overlayTitle: "KÜLTÜREL FAALİYET",
     gradientClass: "from-[#4d2f45]/95 via-[#6e4363]/55 to-transparent",
     backdropClass: "from-[#291724] via-[#47293f] to-[#170c14]",
+    showFullImage: true,
   },
   "insani-diplomasi": {
     overlayTitle: "İNSANİ DİPLOMASİ",
@@ -125,7 +127,7 @@ export function ServicePortraitCard({
   const isLandscape = variant === "landscape" || variant === "slanted";
   const isSlanted = variant === "slanted";
 
-  const theme = SERVICE_PORTRAIT_THEMES[service.slug] ?? {
+  const theme: PortraitTheme = SERVICE_PORTRAIT_THEMES[service.slug] ?? {
     overlayTitle: service.title.toLocaleUpperCase("tr-TR"),
     gradientClass:
       service.accentTone === "red"
@@ -161,7 +163,7 @@ export function ServicePortraitCard({
         {hasImage && service.temporaryImageUrl ? (
           <div
             className={`absolute inset-0 ${
-              isSlanted ? "sm:skew-x-[4deg] sm:scale-[1.1]" : ""
+              isSlanted && !theme.showFullImage ? "sm:skew-x-[4deg] sm:scale-[1.1]" : ""
             }`}
           >
             <Image
@@ -171,9 +173,11 @@ export function ServicePortraitCard({
               quality={85}
               sizes={sizes}
               onError={() => setImageFailed(true)}
-              className={`object-cover ${
-                isLandscape ? "object-[center_24%]" : "object-center"
-              } transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-reduce:transition-none`}
+              className={theme.showFullImage
+                ? "object-contain object-center"
+                : `object-cover ${
+                    isLandscape ? "object-[center_24%]" : "object-center"
+                  } transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-reduce:transition-none`}
             />
           </div>
         ) : (

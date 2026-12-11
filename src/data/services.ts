@@ -193,6 +193,21 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     preferredFieldCoverFile: KECI_PROJESI_KAPAK_DOSYASI,
   },
 
+  {
+    slug: "gelir-destek-calismalari",
+    title: "Gelir Desteği",
+    groupId: "kalici-imar",
+    groupLabel: "Kalıcı Eser & İmar",
+    shortSummary:
+      "Dikiş makineleri ve küçükbaş hayvan desteğiyle ihtiyaç sahibi ailelerin üretime katılmasına ve geçim kaynaklarını geliştirmesine destek oluyoruz.",
+    donationCode: "GELIR DESTEGI",
+    statusLabel: "Bağışa Açık / Aktif",
+    accentTone: "green",
+    iconKey: "sprout",
+    temporaryImageUrl: "/images/kartlar/kulturel-faaliyetler-arakan.png",
+    imageAlt: "Arakan kamplarında dikiş makinelerinin başındaki kadınlar",
+  },
+
   // Grup 3: Eğitim, Sağlık & Kültür
   {
     slug: "yetim-hamiligi",
@@ -276,8 +291,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     statusLabel: "Bağışa Açık / Aktif",
     accentTone: "green",
     iconKey: "palette",
-    temporaryImageUrl: "/images/kartlar/kulturel-faaliyetler-arakan.png",
-    imageAlt: "Arakan kamplarında dağıtılan dikiş makineleri",
+    temporaryImageUrl: "/images/saha/kulturel-faaliyetler/WhatsApp%20Image%202026-12-05%20at%2016.44.00%20(6).jpeg",
+    imageAlt: "Türk bayraklı balonlar tutan iki çocukla kültürel faaliyetten bir kare",
   },
 
   // Grup 4: Diplomasi & Bölgesel

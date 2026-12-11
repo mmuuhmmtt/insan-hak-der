@@ -964,6 +964,41 @@ export const SERVICE_DETAILS_BY_SLUG: Record<string, ServiceDetailContent> = {
     ],
   },
 
+  "gelir-destek-calismalari": {
+    slug: "gelir-destek-calismalari",
+    heroSubtitle:
+      "İhtiyaç sahibi ailelerin kendi emekleriyle gelir elde edebilmesi için üretim araçlarına erişmelerini destekliyoruz.",
+    overviewParagraphs: [
+      "Gelir Desteği çalışmalarıyla düzenli bir geçim kaynağına erişmekte zorlanan ailelerin üretime katılmasına yardımcı oluyoruz. Dikiş makinesi desteği, dikiş bilen kadınların becerilerini kullanarak üretim yapmalarına ve aile bütçelerine katkıda bulunmalarına imkân sağlıyor.",
+      "Küçükbaş hayvancılığın geçim kaynağı olduğu bölgelerde ise ihtiyaç sahibi ailelere hayvan desteği sunuyoruz. Destek türünü, ailelerin mevcut becerilerini ve bölgedeki üretim koşullarını dikkate alarak belirliyoruz.",
+    ],
+    scopes: [
+      {
+        title: "Dikiş Makinesi Desteği",
+        description: "Dikiş bilen kadınların üretim yapabilmesi için makineye erişim sağlanması.",
+        iconKey: "heart-handshake",
+      },
+      {
+        title: "Küçükbaş Hayvan Desteği",
+        description: "Hayvancılığa uygun koşulları olan ailelerin üretimine ve geçimine katkı.",
+        iconKey: "sprout",
+      },
+      {
+        title: "Aile Geçimine Katkı",
+        description: "Ailelerin kendi üretimlerinden gelir elde edebilmelerini destekleyen araçların ulaştırılması.",
+        iconKey: "heart-handshake",
+      },
+    ],
+    steps: [
+      { step: "01", title: "İhtiyacı Belirliyoruz", description: "Ailelerin geçim koşullarını ve hangi üretim aracını kullanabileceklerini değerlendiriyoruz." },
+      { step: "02", title: "Uygun Desteği Hazırlıyoruz", description: "Belirlenen ihtiyaca göre dikiş makinesi veya küçükbaş hayvan temin ediyoruz." },
+      { step: "03", title: "Desteği Ulaştırıyoruz", description: "Üretim araçlarını belirlenen ailelere teslim ediyoruz." },
+    ],
+    gallery: [],
+    faqs: [],
+    relatedSlugs: ["keci-projesi", "kulturel-faaliyetler", "egitim-yardimlari"],
+  },
+
   "kulturel-faaliyetler": {
     slug: "kulturel-faaliyetler",
     heroSubtitle:

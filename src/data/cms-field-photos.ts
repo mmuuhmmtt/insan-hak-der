@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import { cache } from "react";
 import type { FieldCover } from "@/data/field-media";
 import type { BlogPost } from "@/data/blog";
@@ -13,13 +13,17 @@ type ManagedContent = {
   about: { title: string; lead: string; story: string; video: string | null } | null;
 };
 
-export const getManagedContent = cache(async (): Promise<ManagedContent | undefined> => {
+const movedCulturalPhotos = new Set(
+  [2, 4].map((number) => "/images/saha/kulturel-faaliyetler/" +
+    encodeURIComponent(`WhatsApp Image 2026-12-01 at 10.52.23 (${number}).jpeg`)),
+);
+
+async function readManagedContent(): Promise<ManagedContent | undefined> {
   if (!cmsOrigin) return undefined;
-  await connection();
 
   try {
     const response = await fetch(`${cmsOrigin}/api/site-content/`, {
-      next: { revalidate: process.env.NODE_ENV === "production" ? 30 : 0 },
+      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) return undefined;
@@ -34,14 +38,27 @@ export const getManagedContent = cache(async (): Promise<ManagedContent | undefi
           !["/images/saha/", "/cms-media/"].some((prefix) => photo.url.startsWith(`${prefix}${slug}/`)) ||
           typeof photo.caption !== "string" || !Number.isFinite(photo.width) || !Number.isFinite(photo.height) ||
           photo.width <= 0 || photo.height <= 0) return undefined;
-        groups[slug].push({ url: photo.url, alt: photo.caption, caption: photo.caption, aspectRatio: photo.width / photo.height });
+        const url = photo.url.startsWith("/images/saha/")
+          ? photo.url.replace(/[^/]+$/, (name: string) => encodeURIComponent(decodeURIComponent(name)))
+          : photo.url;
+        if (!movedCulturalPhotos.has(url)) {
+          groups[slug].push({ url, alt: photo.caption, caption: photo.caption, aspectRatio: photo.width / photo.height });
+        }
       }
     }
     return { photos: groups, blog: content.blog, images: content.images, about: content.about };
   } catch {
     return undefined;
   }
-});
+}
+
+async function cachedManagedContent() {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 30, expire: 86400 });
+  return readManagedContent();
+}
+
+export const getManagedContent = cache(process.env.NODE_ENV === "production" ? cachedManagedContent : readManagedContent);
 
 export function getManagedCover(photos: ManagedPhoto[]): FieldCover | undefined {
   const first = photos[0];

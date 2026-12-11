@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import coverManifest from "@/data/field-covers.json";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
 import type { ServiceAccentTone, ServiceIconKey } from "@/types/site";
+
+const fieldCovers: Record<string, { src: string; width: number }[]> = coverManifest;
 
 interface ResponsiveMediaProps {
   src: string | null;
@@ -44,6 +47,7 @@ export function ResponsiveMedia({
 }: ResponsiveMediaProps) {
   const [hasError, setHasError] = useState(false);
 
+  const variants = eager && src && objectFit === "cover" ? fieldCovers[src] : undefined;
   const showPlaceholder = !src || hasError;
 
   const placeholderBg =
@@ -75,6 +79,15 @@ export function ResponsiveMedia({
             Saha görseli güncellenecektir
           </span>
         </div>
+      ) : variants?.length ? (
+        // Static variants are encoded before deployment, including on the first visit.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={variants[variants.length - 1].src}
+          srcSet={variants.map(item => item.src + " " + item.width + "w").join(", ")}
+          sizes={sizes} alt={alt} fetchPriority="high"
+          onError={() => setHasError(true)}
+          className={`absolute inset-0 size-full object-cover ${objectPositionClass}`}
+        />
       ) : (
         <Image
           src={src}

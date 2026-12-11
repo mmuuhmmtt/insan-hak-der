@@ -103,13 +103,20 @@ export function ServicesShowcaseSection({ images }: { images?: Record<string, st
                     }`}
                   >
                     <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-6 lg:grid-cols-4">
-                      {pageItems.map((service) => (
-                        <ServicePortraitCard key={service.slug} service={
-                          images?.[`service:${service.slug}`]
-                            ? { ...service, temporaryImageUrl: images[`service:${service.slug}`] }
-                            : service
-                        } />
-                      ))}
+                      {pageItems.map((service) => {
+                        const managedImage = images?.[`service:${service.slug}`];
+                        // Existing CMS installations can still return the previous seeded cover.
+                        const isOldCulturalCover = service.slug === "kulturel-faaliyetler" &&
+                          managedImage === "/images/kartlar/kulturel-faaliyetler-arakan.png";
+                        return (
+                          <ServicePortraitCard
+                            key={service.slug}
+                            service={managedImage && !isOldCulturalCover
+                              ? { ...service, temporaryImageUrl: managedImage }
+                              : service}
+                          />
+                        );
+                      })}
                     </div>
                   </div>
                 );

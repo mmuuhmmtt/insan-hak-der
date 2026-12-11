@@ -191,6 +191,24 @@ export const SERVICE_QUOTES_BY_SLUG: Record<string, ServiceSpiritualSection> = {
     ],
   },
 
+  "gelir-destek-calismalari": {
+    heading: "El Emeği ve Helal Kazanç",
+    quotes: [
+      {
+        kind: "ayet",
+        badgeLabel: "Kur'ân-ı Kerîm",
+        text: "İnsan için ancak çalıştığı vardır.",
+        source: "Necm Suresi, 39. Ayet",
+      },
+      {
+        kind: "hadis",
+        badgeLabel: "Hadîs-i Şerîf",
+        text: "Hiç kimse kendi elinin emeğinden daha hayırlı bir yemek yememiştir.",
+        source: "Buhârî, Büyû 15 (2072)",
+      },
+    ],
+  },
+
   "yetim-hamiligi": {
     heading: "Yetime Kol Kanat Germenin Mükâfatı",
     quotes: [
